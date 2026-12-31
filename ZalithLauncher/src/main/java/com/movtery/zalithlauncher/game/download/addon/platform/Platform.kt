@@ -19,6 +19,7 @@
 package com.movtery.zalithlauncher.game.download.addon.platform
 
 import android.os.Parcelable
+import com.movtery.zalithlauncher.BuildKeys
 import kotlinx.parcelize.Parcelize
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -34,3 +35,16 @@ enum class Platform(val displayName: String): Parcelable {
     @SerialName("MODRINTH")
     MODRINTH("Modrinth")
 }
+
+/**
+ * CurseForge solo responde si la app tiene su propia clave; sin ella contesta con un error 403.
+ * La clave se pone al compilar, con la variable CURSEFORGE_API_KEY.
+ */
+val isCurseForgeAvailable: Boolean = BuildKeys.CURSEFORGE_API.isNotBlank()
+
+/** Plataformas en las que esta versión de la app puede buscar */
+val searchablePlatforms: List<Platform> =
+    Platform.entries.filter { it != Platform.CURSEFORGE || isCurseForgeAvailable }
+
+/** Cambia a Modrinth cuando la plataforma guardada no se puede usar */
+fun Platform.orSearchable(): Platform = if (this in searchablePlatforms) this else Platform.MODRINTH

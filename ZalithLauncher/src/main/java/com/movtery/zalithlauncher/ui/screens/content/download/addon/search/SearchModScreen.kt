@@ -21,6 +21,7 @@ package com.movtery.zalithlauncher.ui.screens.content.download.addon.search
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import com.movtery.zalithlauncher.game.download.addon.platform.Platform
+import com.movtery.zalithlauncher.game.download.addon.platform.orSearchable
 import com.movtery.zalithlauncher.game.download.addon.platform.PlatformClasses
 import com.movtery.zalithlauncher.game.download.addon.platform.PlatformSearchData
 import com.movtery.zalithlauncher.game.download.addon.platform.curseforge.models.CurseForgeModCategory
@@ -45,7 +46,7 @@ fun SearchModScreen(
     onQuickDownload: ((PlatformSearchData) -> Unit)? = null,
 ) {
     val initialPlatform = remember {
-        MiscSettings.searchModPlatform.getValue()
+        MiscSettings.searchModPlatform.getValue().orSearchable()
     }
     SearchAddonScreen(
         mainScreenKey = mainScreenKey,

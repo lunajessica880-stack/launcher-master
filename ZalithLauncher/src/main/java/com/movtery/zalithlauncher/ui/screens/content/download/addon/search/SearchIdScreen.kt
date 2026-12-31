@@ -61,6 +61,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.game.download.addon.mapExceptionToMessage
 import com.movtery.zalithlauncher.game.download.addon.platform.Platform
+import com.movtery.zalithlauncher.game.download.addon.platform.orSearchable
 import com.movtery.zalithlauncher.game.download.addon.platform.PlatformClasses
 import com.movtery.zalithlauncher.game.download.addon.platform.PlatformProject
 import com.movtery.zalithlauncher.game.download.addon.platform.UnsupportedClassesException
@@ -123,7 +124,7 @@ private class SearchIdViewModel: ViewModel() {
     val defaultClasses = PlatformClasses.MOD
 
     var projectId by mutableStateOf("")
-    var platform by mutableStateOf(Platform.CURSEFORGE)
+    var platform by mutableStateOf(Platform.CURSEFORGE.orSearchable())
 
     /** 搜索页面操作状态 */
     var operation by mutableStateOf<SearchIdOperation>(SearchIdOperation.None)

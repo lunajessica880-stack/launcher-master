@@ -38,6 +38,9 @@ if home:
     for i, w in enumerate(["Versiones", "Descargas", "Cuentas", "Ajustes"]):
         ok = tap(w); time.sleep(5); shot(f"{5+i}_{w.lower()}"); print(w, ok)
         tap("Inicio"); time.sleep(3)
+    print("mods", tap("Mods")); time.sleep(20); shot("9_mods")
+    x = tree(); open("capturas/mods.xml", "w").write(x)
+    print("mods con error:", "Error al" in x, "| Sodium visible:", "Sodium" in x)
 log = adb("logcat", "-d", "-v", "brief").stdout.decode("utf8", "replace")
 crash = [l for l in log.splitlines() if "AndroidRuntime" in l or "FATAL" in l]
 open("capturas/errores.txt", "w").write("\n".join(crash) or "sin cierres inesperados\n")

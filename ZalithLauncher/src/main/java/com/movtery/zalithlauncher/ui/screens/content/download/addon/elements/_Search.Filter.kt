@@ -81,6 +81,7 @@ import androidx.compose.ui.unit.dp
 import com.movtery.layer_controller.utils.animateShapeAsState
 import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.game.download.addon.platform.Platform
+import com.movtery.zalithlauncher.game.download.addon.platform.searchablePlatforms
 import com.movtery.zalithlauncher.game.download.addon.platform.PlatformDisplayLabel
 import com.movtery.zalithlauncher.game.download.addon.platform.PlatformFilterCode
 import com.movtery.zalithlauncher.game.download.addon.platform.PlatformSortField
@@ -588,7 +589,7 @@ fun PlatformListLayout(
 ) {
     FilterListLayout(
         modifier = modifier,
-        items = Platform.entries,
+        items = searchablePlatforms,
         selectionMode = FilterSelectionMode.Single,
         selectedItems = listOfNotNull(searchPlatform),
         onSelectionChange = { new ->
