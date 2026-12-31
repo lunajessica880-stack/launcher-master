@@ -25,6 +25,7 @@ import com.movtery.zalithlauncher.game.renderer.renderers.MobileGluesRenderer
 import com.movtery.zalithlauncher.game.renderer.renderers.NGGL4ESRenderer
 import com.movtery.zalithlauncher.game.renderer.renderers.PanfrostRenderer
 import com.movtery.zalithlauncher.game.renderer.renderers.VirGLRenderer
+import com.movtery.zalithlauncher.game.version.installed.utils.isBiggerVer
 import com.movtery.zalithlauncher.utils.logging.Logger
 
 private const val TAG = "Renderers"
@@ -127,4 +128,20 @@ object Renderers {
      * 当前是否设置了渲染器
      */
     fun isCurrentRendererValid(): Boolean = isInitialized && currentRenderer != null
+
+    /**
+     * Devuelve el mismo renderizador si admite la versión de Minecraft; si no, MobileGlues,
+     * que es el incluido sin límite de versión.
+     */
+    fun compatibleOrFallback(uniqueIdentifier: String, minecraftVersion: String?): String {
+        if (minecraftVersion == null) return uniqueIdentifier
+        val renderer = renderers.find { it.getUniqueIdentifier() == uniqueIdentifier }
+            ?: renderers.firstOrNull()
+            ?: return uniqueIdentifier
+        val tooNew = renderer.getMaxMCVersion()?.let { minecraftVersion.isBiggerVer(it) } ?: false
+        if (!tooNew) return uniqueIdentifier
+
+        Logger.info(TAG, "${renderer.getRendererName()} does not support $minecraftVersion, using ${MobileGluesRenderer.getRendererName()}")
+        return MobileGluesRenderer.getUniqueIdentifier()
+    }
 }

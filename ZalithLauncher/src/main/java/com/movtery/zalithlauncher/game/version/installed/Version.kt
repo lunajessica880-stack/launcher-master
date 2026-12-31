@@ -30,6 +30,7 @@ import com.movtery.zalithlauncher.BuildKeys
 import com.movtery.zalithlauncher.context.GlobalContext
 import com.movtery.zalithlauncher.game.launch.LogName
 import com.movtery.zalithlauncher.game.path.getVersionsHome
+import com.movtery.zalithlauncher.game.renderer.Renderers
 import com.movtery.zalithlauncher.game.renderer.SimpleRendererInfo
 import com.movtery.zalithlauncher.game.support.touch_controller.VibrationHandler
 import com.movtery.zalithlauncher.path.PathManager
@@ -225,7 +226,15 @@ class Version(
 
     private fun String.getValueOrDefault(default: String): String = this.takeIf { it.isNotEmpty() } ?: default
 
-    fun getRenderer(): String = versionConfig.renderer.getValueOrDefault(RendererSettings.renderer.getValue())
+    /**
+     * Renderizador para esta versión. Si la persona escogió uno solo para ella, se respeta.
+     * Si se usa el global y no llega a esta versión de Minecraft, se cambia por uno que sí.
+     */
+    fun getRenderer(): String = versionConfig.renderer.takeIf { it.isNotEmpty() }
+        ?: Renderers.compatibleOrFallback(
+            uniqueIdentifier = RendererSettings.renderer.getValue(),
+            minecraftVersion = versionInfo?.minecraftVersion
+        )
 
     fun isSfpewPluginLayerEnabled(): Boolean = versionConfig.isSfpewPluginLayerEnabled()
 
