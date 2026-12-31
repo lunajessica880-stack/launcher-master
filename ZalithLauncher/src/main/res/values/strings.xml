@@ -3409,4 +3409,18 @@
     <string name="assistant_phone_ok_text">I found nothing that should prevent playing.</string>
     <string name="assistant_failed_title">I could not finish the check</string>
     <string name="assistant_failed_text">Try again.</string>
+    <string name="guide_mods_start">Guide me to add mods</string>
+    <string name="guide_mods_step">Step %1$d of %2$d.</string>
+    <string name="guide_mods_take_me">Take me there</string>
+    <string name="guide_mods_more">More mods</string>
+    <string name="guide_mods_close">Close guide</string>
+    <string name="guide_mods_install_title">Install a version with Fabric</string>
+    <string name="guide_mods_install_text">Choose your Minecraft version, tap Fabric, choose the first one and tap Install.</string>
+    <string name="guide_mods_choose_title">Choose your version with mods</string>
+    <string name="guide_mods_choose_text">The selected one cannot load mods. These can:</string>
+    <string name="guide_mods_get_title">Download your mods</string>
+    <string name="guide_mods_get_text">Find a mod and download it for this version: %s</string>
+    <string name="guide_mods_play_title">All set, open your world</string>
+    <string name="guide_mods_play_text">Mods in this version: %d. They load by themselves when you play.</string>
+    <string name="guide_mods_play_other_world">Mods in this version: %1$d. Your worlds are in another one, “%2$s”: make a copy before moving them.</string>
 </resources>

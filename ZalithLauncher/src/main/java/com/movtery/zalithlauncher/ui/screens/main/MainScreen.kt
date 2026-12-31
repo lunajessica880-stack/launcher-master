@@ -21,6 +21,7 @@ package com.movtery.zalithlauncher.ui.screens.main
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import com.movtery.zalithlauncher.ui.master.MasterAssistantDialog
 import com.movtery.zalithlauncher.ui.master.MasterMenuItem
+import com.movtery.zalithlauncher.ui.master.MasterModGuideBar
 import com.movtery.zalithlauncher.ui.master.MasterSideMenu
 import com.movtery.zalithlauncher.ui.master.VoxelScenery
 import com.movtery.zalithlauncher.ui.screens.content.MasterHomeScreen
@@ -64,6 +65,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -189,7 +191,14 @@ fun MainScreen(
             )
         }
         var showAssistant by remember { mutableStateOf(false) }
-        if (showAssistant) MasterAssistantDialog(onDismiss = { showAssistant = false })
+        var showModGuide by rememberSaveable { mutableStateOf(false) }
+        if (showAssistant) MasterAssistantDialog(
+            onDismiss = { showAssistant = false },
+            onGuideMods = {
+                showAssistant = false
+                showModGuide = true
+            }
+        )
         Row(modifier = Modifier.fillMaxSize()) {
         MasterSideMenu(
             expanded = inLauncherScreen,
@@ -317,6 +326,15 @@ fun MainScreen(
                 ) {
                     changeTasksExpandedState()
                 }
+            }
+
+            if (showModGuide) {
+                MasterModGuideBar(
+                    toInstallVersion = { screenBackStackModel.navigateToDownload() },
+                    toMods = { screenBackStackModel.navigateToDownload(screenBackStackModel.downloadModScreen) },
+                    onPlay = { eventViewModel.sendEvent(EventViewModel.Event.Launch.Game(null)) },
+                    onClose = { showModGuide = false }
+                )
             }
         }
         }

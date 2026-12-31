@@ -211,7 +211,10 @@ private suspend fun examinePhone(context: Context, version: Version?): List<Assi
 /** Menú del asistente: revisa el arranque, los mods y el teléfono */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun MasterAssistantDialog(onDismiss: () -> Unit) {
+fun MasterAssistantDialog(
+    onDismiss: () -> Unit,
+    onGuideMods: () -> Unit
+) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var answers by remember { mutableStateOf<List<AssistantAnswer>>(emptyList()) }
@@ -275,6 +278,7 @@ fun MasterAssistantDialog(onDismiss: () -> Unit) {
                     AssistantButton(R.drawable.ic_settings_filled, R.string.assistant_check_phone) {
                         check { examinePhone(context, VersionsManager.currentVersion.value) }
                     }
+                    AssistantButton(R.drawable.ic_help_outlined, R.string.guide_mods_start, onGuideMods)
                 }
                 if (working) LinearProgressIndicator(Modifier.fillMaxWidth())
                 Column(

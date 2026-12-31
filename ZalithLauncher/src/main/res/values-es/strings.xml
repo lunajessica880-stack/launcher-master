@@ -1173,4 +1173,18 @@
     <string name="assistant_phone_ok_text">No encontré nada que impida jugar.</string>
     <string name="assistant_failed_title">No pude terminar la revisión</string>
     <string name="assistant_failed_text">Prueba otra vez.</string>
+    <string name="guide_mods_start">Guíame para poner mods</string>
+    <string name="guide_mods_step">Paso %1$d de %2$d.</string>
+    <string name="guide_mods_take_me">Llévame</string>
+    <string name="guide_mods_more">Más mods</string>
+    <string name="guide_mods_close">Cerrar la guía</string>
+    <string name="guide_mods_install_title">Instala una versión con Fabric</string>
+    <string name="guide_mods_install_text">Escoge tu versión de Minecraft, toca Fabric, elige el primero de la lista y toca Instalar.</string>
+    <string name="guide_mods_choose_title">Escoge tu versión con mods</string>
+    <string name="guide_mods_choose_text">La que tienes escogida no carga mods. Estas sí:</string>
+    <string name="guide_mods_get_title">Baja tus mods</string>
+    <string name="guide_mods_get_text">Busca un mod y descárgalo para esta versión: %s</string>
+    <string name="guide_mods_play_title">Listo, abre tu mundo</string>
+    <string name="guide_mods_play_text">Mods en esta versión: %d. Se cargan solos al jugar.</string>
+    <string name="guide_mods_play_other_world">Mods en esta versión: %1$d. Tus mundos están en otra, «%2$s»: haz una copia antes de pasarlos.</string>
 </resources>
