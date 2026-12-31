@@ -31,6 +31,7 @@ import com.movtery.zalithlauncher.ui.theme.ColorThemeType
 import java.text.Normalizer
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import org.json.JSONObject
 
 data class ThemeArt(val id: Int, val category: Int, val color: Int, val name: String) {
     val image: String get() = "file:///android_asset/temas/%03d.webp".format(java.util.Locale.ROOT, id)
@@ -96,6 +97,19 @@ object ThemeCatalog {
     fun toggleFavorite(theme: ThemeArt) {
         favorites = if (theme.id in favorites) favorites - theme.id else favorites + theme.id
         launcherMMKV().putString(FAVORITES, favorites.joinToString(","))
+    }
+
+    fun export(): JSONObject = JSONObject()
+        .put("theme", selectedId)
+        .put("color", launcherMMKV().getInt(LauncherSettings.launcherCustomColor.key, LauncherSettings.launcherCustomColor.defaultValue))
+        .put("favorites", favorites.joinToString(","))
+
+    fun import(saved: JSONObject) {
+        favorites = favorites + saved.optString("favorites").split(',').mapNotNull { it.toIntOrNull() }
+        launcherMMKV().putString(FAVORITES, favorites.joinToString(","))
+        val theme = themes.find { it.id == saved.optInt("theme", -1) }
+        if (theme != null && theme.color == saved.optInt("color")) use(theme)
+        else if (saved.has("color")) saveColor(saved.optInt("color"))
     }
 
     /** Tema puesto ahora. Si cambiaste el color en el estudio, ya no es uno de la lista */

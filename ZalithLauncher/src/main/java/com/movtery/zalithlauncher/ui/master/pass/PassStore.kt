@@ -31,6 +31,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.withContext
+import org.json.JSONObject
 
 data class PassData(
     val xp: Int = 0,
@@ -41,7 +42,7 @@ data class PassData(
     val level: Int get() = PassRules.level(xp, seasonRewards.size)
 }
 
-/** Avance del pase. Se guarda solo en el teléfono */
+/** Avance del pase. Se guarda en el teléfono y, si la persona quiere, en su cuenta */
 object PassStore {
     private const val XP = "pass_s1_xp"
     private const val MISSIONS = "pass_s1_missions"
@@ -110,6 +111,29 @@ object PassStore {
     fun useTitle(id: String) {
         launcherMMKV().putString(TITLE, id)
         _data.value = _data.value.copy(titleId = id)
+    }
+
+    // --- Copia en la cuenta ---
+
+    fun export(): JSONObject = launcherMMKV().let { store ->
+        JSONObject()
+            .put(XP, store.getInt(XP, 0))
+            .put(MISSIONS, store.getString(MISSIONS, "").orEmpty())
+            .put(TITLE, store.getString(TITLE, "").orEmpty())
+            .put(OPEN_DAY, store.getString(OPEN_DAY, "").orEmpty())
+            .put(PLAYED_EVER, store.getBoolean(PLAYED_EVER, false))
+    }
+
+    /** Se queda con lo más avanzado, así traer una copia vieja nunca quita niveles */
+    fun import(saved: JSONObject) = synchronized(this) {
+        val store = launcherMMKV()
+        store.putInt(XP, maxOf(store.getInt(XP, 0), saved.optInt(XP, 0)))
+        val known = PassMission.entries.map { it.name }
+        val missions = (store.getString(MISSIONS, "").orEmpty().split(',') + saved.optString(MISSIONS).split(',')).filter { it in known }.toSet()
+        store.putString(MISSIONS, missions.joinToString(","))
+        saved.optString(TITLE).ifEmpty { null }?.let { store.putString(TITLE, it) }
+        store.putString(OPEN_DAY, maxOf(store.getString(OPEN_DAY, "").orEmpty(), saved.optString(OPEN_DAY)))
+        if (saved.optBoolean(PLAYED_EVER)) store.putBoolean(PLAYED_EVER, true)
     }
 
     // --- Tiempo de juego. Corre en el proceso del juego y lo lee el launcher ---
