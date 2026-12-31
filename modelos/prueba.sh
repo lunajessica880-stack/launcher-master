@@ -7,12 +7,12 @@ C=$PWD/fabric-26.4/run/config/yes_steve_model/custom; mkdir -p "$C/carpeta_prueb
 # Un modelo en carpeta y otro en zip, como los pondría una persona
 cp -r $B/2_steve/. "$C/carpeta_prueba/"; (cd $B/1_alex && zip -qr "$C/zip_prueba.zip" .)
 echo eula=true > fabric-26.4/run/eula.txt
-printf 'online-mode=false\nlevel-type=minecraft\\:flat\nspawn-protection=0\ndifficulty=peaceful\ngamemode=creative\nview-distance=4\n' > fabric-26.4/run/server.properties
+printf 'online-mode=false\nwhite-list=false\nenforce-whitelist=false\nlevel-type=minecraft\\:flat\nspawn-protection=0\ndifficulty=peaceful\ngamemode=creative\nview-distance=4\n' > fabric-26.4/run/server.properties
 (sleep 1500 | ./gradlew :fabric-26.4:runServer --args=nogui --console=plain > "$OUT/servidor.txt" 2>&1) &
 for i in $(seq 1 120); do grep -q 'Done (' "$OUT/servidor.txt" && break; sleep 5; done
 grep -E 'Loaded [0-9]+ models|Failed|ERROR' "$OUT/servidor.txt" | head
 export DISPLAY=:99 LIBGL_ALWAYS_SOFTWARE=1; Xvfb :99 -screen 0 1280x720x24 >/dev/null 2>&1 & sleep 3
-printf 'lang:es_mx\ntutorialStep:none\nonboardAccessibility:false\nskipMultiplayerWarning:true\npauseOnLostFocus:false\nguiScale:2\nrenderDistance:4\nmaxFps:30\n' > fabric-26.4/run/options.txt
+printf 'lang:es_mx\npreferredGraphicsBackend:"opengl"\ntutorialStep:none\nonboardAccessibility:false\nskipMultiplayerWarning:true\npauseOnLostFocus:false\nguiScale:2\nrenderDistance:4\nmaxFps:30\n' > fabric-26.4/run/options.txt
 (./gradlew :fabric-26.4:runClient --args="--username Prueba --width 1280 --height 720 --quickPlayMultiplayer localhost:25565" --console=plain > "$OUT/juego.txt" 2>&1) &
 for i in $(seq 1 100); do grep -q 'joined the game' "$OUT/servidor.txt" && break; sleep 5; done
 sleep 45; import -window root "$OUT/1_mundo.png"
