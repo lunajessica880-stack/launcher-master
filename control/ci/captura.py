@@ -9,7 +9,10 @@ def tap(w):
     if not m: print("no encontré", w, flush=True); return False
     a, b, c, d = map(int, m.groups()); adb("shell", "input", "tap", str((a+c)//2), str((b+d)//2)); time.sleep(3); return True
 print(adb("install", "-r", glob.glob("/tmp/apk/*.apk")[0]).stdout.decode())
-adb("logcat", "-c"); adb("shell", "monkey", "-p", P, "-c", "android.intent.category.LAUNCHER", "1"); time.sleep(12); shot("1_inicio")
+adb("shell", "settings", "put", "global", "hide_error_dialogs", "1"); time.sleep(40)
+adb("logcat", "-c"); adb("shell", "monkey", "-p", P, "-c", "android.intent.category.LAUNCHER", "1"); time.sleep(12)
+if "responding" in tree(): tap("Wait")
+shot("1_inicio")
 ok = tap("Ver un ejemplo"); shot("2_ejemplo")
 ok = ok and tap("Aprobar"); shot("3_confirmar"); ok = ok and tap("Sí, aprobar"); shot("4_aprobado"); ok = ok and "Por decidir (1)" in tree()
 adb("shell", "input", "swipe", "500", "1800", "500", "300", "400"); time.sleep(2); shot("5_abajo"); 
