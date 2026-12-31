@@ -3349,4 +3349,6 @@
     <string name="master_login_offline">Offline: just your player name</string>
     <string name="master_microsoft_pending_title">Not available yet</string>
     <string name="master_microsoft_pending_text">Launcher Master still has to be registered with Microsoft before you can sign in here.</string>
+    <string name="master_search_web">Search on CurseForge website</string>
+    <string name="master_search_web_hint">Download the file there, then import it from your version settings.</string>
 </resources>

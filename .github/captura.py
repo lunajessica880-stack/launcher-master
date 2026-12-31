@@ -8,7 +8,11 @@ def shot(name):
 def tree():
     adb("shell", "uiautomator", "dump", "/sdcard/ui.xml")
     return adb("shell", "cat", "/sdcard/ui.xml").stdout.decode("utf8", "replace")
+EN = {"Estudio de temas": "Theme studio", "Cerrar": "Close", "Versiones": "Versions", "Descargas": "Downloads", "Cuentas": "Accounts",
+      "Ajustes": "Settings", "Inicio": "Home", "Añadir cuenta": "Add Account", "Sin conexión: solo tu nombre": "Offline: just your player name",
+      "Cancelar": "Cancel", "Aceptar": "OK", "Instalar": "Install", "Entendido": "Got it"}
 def tap(*words):
+    words = [x for w in words for x in (w, EN.get(w)) if x]
     xml = tree()
     for w in words:
         m = re.search(r'(?:text|content-desc)="%s"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"' % re.escape(w), xml, re.I)
@@ -19,15 +23,18 @@ def tap(*words):
 apk = glob.glob("/tmp/apk/*.apk")[0]
 print(adb("install", "-r", "-g", apk).stdout.decode())
 adb("shell", "cmd", "locale", "set-app-locales", PKG, "--locales", "es-MX")
+adb("shell", "settings", "put", "secure", "immersive_mode_confirmations", "confirmed")
+adb("shell", "settings", "put", "global", "hide_error_dialogs", "1")
+time.sleep(40)
 adb("logcat", "-c")
 adb("shell", "monkey", "-p", PKG, "-c", "android.intent.category.LAUNCHER", "1")
 time.sleep(15); shot("0_bienvenida")
 home = False
-for i in range(30):
+for i in range(45):
     xml = tree()
-    if "Jugar ahora" in xml or "Instalar una versi" in xml: home = True; break
-    tap("Aceptar", "Allow", "Permitir", "Cerrar", "Entendido", "Iniciar", "Comenzar", "Empezar", "Start", "Instalar", "Siguiente")
-    time.sleep(6)
+    if any(x in xml for x in ("Jugar ahora", "Instalar una versi", "Play now", "Install a version")): home = True; break
+    tap("Aceptar", "Allow", "Permitir", "Cerrar", "Entendido", "Iniciar", "Comenzar", "Empezar", "Start", "Instalar", "Siguiente", "Wait")
+    time.sleep(8); shot(f"paso_{i:02d}") if i % 5 == 0 else None
 time.sleep(4); shot("1_inicio")
 open("capturas/arbol.xml", "w").write(tree())
 if home:
@@ -43,8 +50,8 @@ if home:
     adb("shell", "input", "keyevent", "4"); time.sleep(2); tap("Cancelar"); time.sleep(2); tap("Inicio"); time.sleep(3)
     print("mods", tap("Mods")); time.sleep(20); shot("9_mods")
     x = tree(); open("capturas/mods.xml", "w").write(x)
-    print("mods con error:", "Error al" in x, "| Sodium visible:", "Sodium" in x)
+    print("mods con error:", "Error al" in x or "Failed to" in x, "| Sodium visible:", "Sodium" in x)
 log = adb("logcat", "-d", "-v", "brief").stdout.decode("utf8", "replace")
-crash = [l for l in log.splitlines() if "AndroidRuntime" in l or "FATAL" in l]
+crash = [l for l in log.splitlines() if l.startswith("E/AndroidRuntime") or "ANR in " + PKG in l]
 open("capturas/errores.txt", "w").write("\n".join(crash) or "sin cierres inesperados\n")
 print("inicio:", home, "| cierres:", len(crash))

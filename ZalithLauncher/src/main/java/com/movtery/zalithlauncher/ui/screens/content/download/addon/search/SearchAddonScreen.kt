@@ -18,6 +18,15 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.download.addon.search
 
+import android.net.Uri
+import com.movtery.zalithlauncher.R
+import com.movtery.zalithlauncher.ui.master.MasterCard
+import com.movtery.zalithlauncher.game.download.addon.platform.isCurseForgeAvailable
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.material3.Text
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -413,8 +422,52 @@ fun SearchAddonScreen(
                         viewModel.searchFilter.copy(modloader = it)
                     )
                 },
-                extraFilter = extraFilter
+                extraFilter = {
+                    extraFilter?.invoke(this)
+                    //Sin clave de CurseForge, se abre su página web para descargar a mano
+                    if (!isCurseForgeAvailable) {
+                        item {
+                            CurseForgeWebButton(
+                                searchName = viewModel.searchFilter.searchName,
+                                platformClasses = platformClasses
+                            )
+                        }
+                    }
+                }
             )
         }
+    }
+}
+
+/** Abre la búsqueda en la página web de CurseForge; el archivo se descarga y se importa a mano */
+@Composable
+private fun CurseForgeWebButton(
+    searchName: String,
+    platformClasses: PlatformClasses
+) {
+    val uriHandler = LocalUriHandler.current
+    MasterCard(
+        modifier = Modifier.fillMaxWidth(),
+        onClick = {
+            val category = when (platformClasses) {
+                PlatformClasses.MOD_PACK -> "modpacks"
+                PlatformClasses.RESOURCE_PACK -> "texture-packs"
+                PlatformClasses.SHADERS -> "shaders"
+                PlatformClasses.SAVES -> "worlds"
+                else -> "mc-mods"
+            }
+            uriHandler.openUri(
+                "https://www.curseforge.com/minecraft/search?class=$category&search=${Uri.encode(searchName.trim())}"
+            )
+        }
+    ) {
+        Text(
+            text = stringResource(R.string.master_search_web),
+            style = MaterialTheme.typography.titleSmall
+        )
+        Text(
+            text = stringResource(R.string.master_search_web_hint),
+            style = MaterialTheme.typography.bodySmall
+        )
     }
 }

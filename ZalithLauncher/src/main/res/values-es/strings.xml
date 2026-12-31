@@ -1113,4 +1113,6 @@
     <string name="master_microsoft_pending_text">Falta registrar Launcher Master con Microsoft para que puedas entrar con tu cuenta.</string>
     <string name="account_type_local">Sin conexión</string>
     <string name="page_title_account_manage">Cuentas</string>
+    <string name="master_search_web">Buscar en la página de CurseForge</string>
+    <string name="master_search_web_hint">Descarga ahí el archivo y luego impórtalo en los ajustes de tu versión.</string>
 </resources>
