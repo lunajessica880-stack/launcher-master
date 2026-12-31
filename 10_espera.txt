@@ -1,0 +1,4 @@
+('Error al instalar', 843, 271, 1267, 355)
+('Ocurrió una excepción durante la instalación de tu juego:', 843, 397, 1557, 503)
+('Error al descargar algunos archivos, quizás por problemas de red.', 843, 514, 1557, 620)
+('Confirmar', 1329, 720, 1494, 773)
