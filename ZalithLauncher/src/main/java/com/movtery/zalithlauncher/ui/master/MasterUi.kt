@@ -94,7 +94,8 @@ fun masterNeon(): Color =
 @Composable
 fun masterBrush(): Brush {
     val neon = masterNeon()
-    return Brush.verticalGradient(listOf(lerp(neon, DeepNight, 0.30f), lerp(neon, DeepNight, 0.62f)))
+    val extra = neon.luminance() * 0.35f
+    return Brush.verticalGradient(listOf(lerp(neon, DeepNight, 0.30f + extra), lerp(neon, DeepNight, 0.62f + extra / 2)))
 }
 
 /** Tarjeta oscura translúcida con borde luminoso */

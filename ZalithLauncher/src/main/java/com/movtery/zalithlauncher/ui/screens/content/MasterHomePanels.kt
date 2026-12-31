@@ -19,7 +19,6 @@
 
 package com.movtery.zalithlauncher.ui.screens.content
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -30,6 +29,7 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
@@ -72,40 +72,34 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
+import coil3.compose.AsyncImage
 import com.movtery.zalithlauncher.BuildConfig
 import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.game.account.AccountsManager
 import com.movtery.zalithlauncher.game.version.installed.Version
 import com.movtery.zalithlauncher.setting.GameSettings
-import com.movtery.zalithlauncher.setting.LauncherSettings
 import com.movtery.zalithlauncher.setting.RendererSettings
 import com.movtery.zalithlauncher.setting.enums.ActionMenuSide
 import com.movtery.zalithlauncher.setting.unit.BooleanSettingUnit
+import com.movtery.zalithlauncher.ui.master.FavoriteThemeButton
 import com.movtery.zalithlauncher.ui.master.MasterButton
 import com.movtery.zalithlauncher.ui.master.MasterCard
 import com.movtery.zalithlauncher.ui.master.MasterCardShape
 import com.movtery.zalithlauncher.ui.master.MasterCrown
-import com.movtery.zalithlauncher.ui.master.MasterTheme
+import com.movtery.zalithlauncher.ui.master.ThemeCatalog
 import com.movtery.zalithlauncher.ui.master.VoxelScenery
 import com.movtery.zalithlauncher.ui.master.masterNeon
 import com.movtery.zalithlauncher.ui.master.neon
 import com.movtery.zalithlauncher.ui.master.pass.PassReward
 import com.movtery.zalithlauncher.ui.master.pass.PassStore
 import com.movtery.zalithlauncher.ui.master.pass.seasonRewards
-import com.movtery.zalithlauncher.ui.master.saveColor
 import com.movtery.zalithlauncher.ui.screens.content.elements.PlayerFace
-import com.movtery.zalithlauncher.ui.theme.ColorThemeType
 import com.movtery.zalithlauncher.utils.network.isNetworkAvailable
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 private val RowShape = CutCornerShape(6.dp)
 private val Online = Color(0xFF36E06A)
-
-@Composable
-private fun isAnimeBlue(): Boolean =
-    LauncherSettings.launcherColorTheme.state == ColorThemeType.CUSTOM &&
-            LauncherSettings.launcherCustomColor.state == MasterTheme.AnimeBlue.color
 
 /** Nombre inclinado, con halo y corona */
 @Composable
@@ -134,7 +128,7 @@ internal fun MasterLogo(modifier: Modifier = Modifier) {
     }
 }
 
-/** Con el tema Anime Blue sale su personaje; con los demás, tu propia skin en 3D */
+/** Dibujo del tema puesto; con un color hecho por ti, tu propia skin en 3D */
 @Composable
 internal fun HeroBanner(modifier: Modifier = Modifier) {
     val neon = masterNeon()
@@ -144,10 +138,11 @@ internal fun HeroBanner(modifier: Modifier = Modifier) {
             .clip(MasterCardShape)
             .border(1.5.dp, neon, MasterCardShape)
     ) {
-        if (isAnimeBlue()) {
-            Image(
+        val theme = ThemeCatalog.active()
+        if (theme != null) {
+            AsyncImage(
                 modifier = Modifier.matchParentSize(),
-                painter = painterResource(R.drawable.master_anime_blue),
+                model = theme.image,
                 contentDescription = null,
                 contentScale = ContentScale.Crop
             )
@@ -282,52 +277,40 @@ private fun ColumnScope.PanelFooter(text: Int, onClick: () -> Unit) {
     }
 }
 
+/** El tema que tienes puesto, para guardarlo en favoritos o cambiarle el color */
 @Composable
 internal fun ThemesPanel(modifier: Modifier = Modifier, onStudio: () -> Unit) {
-    val custom = LauncherSettings.launcherColorTheme.state == ColorThemeType.CUSTOM
-    val current = LauncherSettings.launcherCustomColor.state
+    val theme = ThemeCatalog.active()
     MasterCard(modifier) {
         PanelTitle(R.drawable.ic_format_paint_outlined, R.string.home_themes)
-        listOf(MasterTheme.AnimeBlue, MasterTheme.Night, MasterTheme.Berry, MasterTheme.Lava).forEach { theme ->
-            val color = Color(theme.color)
-            val active = custom && current == theme.color
-            Row(
-                modifier = Modifier
-                    .padding(top = 6.dp)
-                    .fillMaxWidth()
-                    .clip(RowShape)
-                    .background(color.copy(alpha = if (active) 0.35f else 0.10f))
-                    .border(if (active) 1.5.dp else 1.dp, color.copy(alpha = if (active) 1f else 0.35f), RowShape)
-                    .clickable(role = Role.Button) { saveColor(theme.color) }
-                    .heightIn(min = 48.dp)
-                    .padding(horizontal = 6.dp, vertical = 4.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                val preview = Modifier
-                    .size(width = 52.dp, height = 34.dp)
-                    .clip(RowShape)
-                if (theme == MasterTheme.AnimeBlue) {
-                    Image(painterResource(R.drawable.master_anime_blue), null, preview, contentScale = ContentScale.Crop)
-                } else {
-                    Box(preview.background(Brush.linearGradient(listOf(Color(0xFF030818), color, Color.White))))
-                }
-                Column {
-                    Text(
-                        text = stringResource(theme.nameRes),
-                        style = MaterialTheme.typography.labelLarge,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        maxLines = 1
-                    )
-                    Text(
-                        text = stringResource(if (active) R.string.home_theme_active else R.string.home_theme_tap),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = if (active) Online else MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
+        val preview = Modifier
+            .padding(top = 6.dp)
+            .fillMaxWidth()
+            .height(130.dp)
+            .clip(RowShape)
+            .border(1.5.dp, masterNeon(), RowShape)
+        if (theme != null) {
+            AsyncImage(modifier = preview, model = theme.image, contentDescription = null, contentScale = ContentScale.Crop)
+        } else {
+            VoxelScenery(preview, seed = 3, columns = 12)
+        }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text(
+                    text = theme?.name ?: stringResource(R.string.themes_custom),
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Text(
+                    text = stringResource(R.string.home_theme_active),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = Online
+                )
             }
+            theme?.let { FavoriteThemeButton(it) }
         }
         PanelFooter(R.string.master_theme_studio, onStudio)
     }

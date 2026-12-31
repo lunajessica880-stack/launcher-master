@@ -64,6 +64,7 @@ import com.movtery.zalithlauncher.ui.components.animated
 import com.movtery.zalithlauncher.ui.components.rememberAnimatedContext
 import com.movtery.zalithlauncher.ui.master.MasterButton
 import com.movtery.zalithlauncher.ui.master.MasterCard
+import com.movtery.zalithlauncher.ui.master.MasterThemeGallery
 import com.movtery.zalithlauncher.ui.master.MasterThemeStudio
 import com.movtery.zalithlauncher.ui.screens.NestedNavKey
 import com.movtery.zalithlauncher.ui.screens.NormalNavKey
@@ -167,6 +168,11 @@ fun MasterHomeScreen(
                     onPlay = { onLaunchGame(null) },
                     onInstall = toDownload,
                     onOptions = { current?.let(navigateToVersions) ?: toVersions() }
+                )
+
+                MasterThemeGallery(
+                    modifier = Modifier.fillMaxWidth(),
+                    onCreate = { showStudio = true }
                 )
 
                 Row(

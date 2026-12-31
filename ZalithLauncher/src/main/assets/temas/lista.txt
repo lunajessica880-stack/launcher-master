@@ -1,0 +1,301 @@
+0;0;1F7BFF;Anime Blue
+1;0;1F7BFF;Luna Gatuna
+2;0;FF7A1A;Zorrita de Otoño
+3;0;BFE3FF;Conejita Nevada
+4;0;A855F7;Bruja Lila
+5;0;F4588B;Capitana Coral
+6;0;3FBF5F;Elfa del Río
+7;0;4F5BFF;Guardián Azul
+8;0;C81E4A;Diablilla Dulce
+9;0;38BDF8;Ángel de Nube
+10;0;7C4DFF;Chico Tormenta
+11;0;FF6FC8;Flor de Cerezo
+12;0;C5CEDD;Lobo Plateado
+13;0;19D3E0;Maga de Cristal
+14;0;34E0A1;Ninja Esmeralda
+15;0;E83EDB;Chica Gamer
+16;0;FFB020;Princesa Solar
+17;0;14B8A6;Sirena Turquesa
+18;0;EF3B3B;Vampiro Nocturno
+19;0;4F5BFF;Estudiante Estelar
+20;0;E0B57A;Panadera Feliz
+21;0;EF3B3B;Dragoncita Roja
+22;0;19D3E0;Médica Espacial
+23;0;1F7BFF;Pintor de Mareas
+24;0;3FBF5F;Exploradora Jade
+25;0;7C4DFF;Gatita Negra
+26;0;FF6FC8;Rockera Rosa
+27;0;BFE3FF;Reina de Hielo
+28;0;FF7A1A;Monje del Amanecer
+29;0;A855F7;Hada de Medianoche
+30;0;1F7BFF;Héroe de Barrio
+31;1;1F7BFF;Mando Azul
+32;1;FF6FC8;Mando Rosa
+33;1;FF7A1A;Mando Lava
+34;1;1F7BFF;Cuarto Gamer Azul
+35;1;EF3B3B;Cuarto Gamer Rojo
+36;1;3FBF5F;Cuarto Gamer Verde
+37;1;E83EDB;Arcade Retro
+38;1;34E0A1;Arcade Menta
+39;1;A3E635;Final del Nivel
+40;1;FFB020;Moneda Extra
+41;1;C81E4A;Jefe Final
+42;1;EF3B3B;Última Vida
+43;1;19D3E0;Partida Rápida
+44;1;7C4DFF;Pista Nocturna
+45;1;FFB020;Torneo Dorado
+46;1;C5CEDD;Campeones
+47;1;FFB020;Cofre Legendario
+48;1;14B8A6;Botín Marino
+49;1;FACC15;Llave Secreta
+50;1;1F7BFF;Portal Zafiro
+51;1;FF7A1A;Portal Ámbar
+52;1;7C4DFF;Audífonos Pro
+53;1;3FBF5F;Sonido Verde
+54;1;19D3E0;Espada Pixel
+55;1;FF7A1A;Espada de Fuego
+56;1;1F7BFF;Escudo Real
+57;1;3FBF5F;Escudo Vital
+58;1;19D3E0;Robot Aliado
+59;1;FF6FC8;Robot Rosa
+60;1;4F5BFF;Modo Noche
+61;2;3FBF5F;Valle Cuadrado
+62;2;1F7BFF;Noche Cuadrada
+63;2;FF7A1A;Bloques al Atardecer
+64;2;BFE3FF;Bloques de Nieve
+65;2;E0B57A;Desierto de Bloques
+66;2;FF6FC8;Cerezo de Bloques
+67;2;3FBF5F;Roble Viejo
+68;2;19D3E0;Árbol Azul
+69;2;19D3E0;Mina de Diamante
+70;2;34E0A1;Mina de Esmeralda
+71;2;EF3B3B;Mina de Rubí
+72;2;FFB020;Mina de Oro
+73;2;FF7A1A;Pico y Antorcha
+74;2;38BDF8;Pico de Hielo
+75;2;A3E635;Casa del Prado
+76;2;1F7BFF;Casa Azul
+77;2;A855F7;Casa Encantada
+78;2;38BDF8;Isla Flotante
+79;2;7C4DFF;Islas del Crepúsculo
+80;2;A855F7;Islas del Vacío
+81;2;E83EDB;Portal de Piedra
+82;2;EF3B3B;Fuego Infinito
+83;2;FF7A1A;Fogata
+84;2;34E0A1;Aurora Cuadrada
+85;2;4F5BFF;Tormenta Cuadrada
+86;2;A3E635;Huerto
+87;2;14B8A6;Granja de Noche
+88;2;EF3B3B;Champiñón Rojo
+89;2;1F7BFF;Champiñón Azul
+90;2;C5CEDD;Torre de Bloques
+91;3;EF3B3B;Luna de Sangre
+92;3;34E0A1;Cementerio
+93;3;A855F7;Cementerio Violeta
+94;3;1F7BFF;Calavera Azul
+95;3;FF7A1A;Calavera de Fuego
+96;3;A3E635;Calavera Tóxica
+97;3;FF7A1A;Calabaza Maldita
+98;3;A3E635;Calabaza Verde
+99;3;BFE3FF;Fantasma Amable
+100;3;FF6FC8;Fantasma Rosa
+101;3;C81E4A;Mansión Roja
+102;3;C5CEDD;Mansión Olvidada
+103;3;3FBF5F;Bosque sin Salida
+104;3;EF3B3B;Miradas en la Niebla
+105;3;A855F7;Ojos Morados
+106;3;C5CEDD;Cuervos
+107;3;4F5BFF;Cuervo Azul
+108;3;14B8A6;Hora Tres
+109;3;FFB020;Reloj Roto
+110;3;E0B57A;Pueblo Vacío
+111;3;1F7BFF;Lobo de Medianoche
+112;3;EF3B3B;Lobo Carmesí
+113;3;A3E635;Pantano Verde
+114;3;7C4DFF;Torre Maldita
+115;3;F4588B;Muñeca de Trapo
+116;3;C81E4A;Vampiresa
+117;3;19D3E0;Espectro Azul
+118;3;FFB020;Vela Final
+119;3;34E0A1;Vela Verde
+120;3;C5CEDD;Araña de Seda
+121;4;1F7BFF;Dragón Azul
+122;4;EF3B3B;Dragón Rojo
+123;4;34E0A1;Dragón Jade
+124;4;A855F7;Dragón Violeta
+125;4;38BDF8;Castillo de Nubes
+126;4;FFB020;Castillo Dorado
+127;4;19D3E0;Castillo de Cristal
+128;4;FF6FC8;Castillo Rosa
+129;4;7C4DFF;Bola de Cristal
+130;4;FFB020;Vidente Dorada
+131;4;A855F7;Libro de Hechizos
+132;4;3FBF5F;Libro del Bosque
+133;4;C5CEDD;Espada en la Piedra
+134;4;4F5BFF;Espada Lunar
+135;4;FFB020;Árbol Sagrado
+136;4;F4588B;Árbol de Corazones
+137;4;1F7BFF;Mariposa Azul
+138;4;FF7A1A;Mariposa Solar
+139;4;FF6FC8;Mariposa Rosa
+140;4;14B8A6;Orbe de Deseos
+141;4;FFB020;Corona Perdida
+142;4;BFE3FF;Corona de Hielo
+143;4;38BDF8;Ballena del Cielo
+144;4;4F5BFF;Ballena Estelar
+145;4;FFB020;Faroles Mágicos
+146;4;FF7A1A;Faroles del Río
+147;4;34E0A1;Setas Luminosas
+148;4;A855F7;Setas Púrpuras
+149;4;3FBF5F;Reino Escondido
+150;4;FF7A1A;Fénix
+151;5;1F7BFF;Órbita Azul
+152;5;F4588B;Órbita Coral
+153;5;34E0A1;Órbita Verde
+154;5;FFB020;Anillos de Oro
+155;5;C5CEDD;Base Lunar
+156;5;FF7A1A;Base Marciana
+157;5;BFE3FF;Base Helada
+158;5;FF7A1A;Despegue
+159;5;FF6FC8;Cohete Rosa
+160;5;1F7BFF;Cohete Azul
+161;5;A3E635;Visita Verde
+162;5;19D3E0;Visita al Pueblo
+163;5;E83EDB;Nave Magenta
+164;5;19D3E0;Ciudad del Mañana
+165;5;FFB020;Ciudad Ámbar
+166;5;4F5BFF;Ciudad Lluviosa
+167;5;C5CEDD;Androide Centinela
+168;5;3FBF5F;Androide de Jardín
+169;5;7C4DFF;Androide Violeta
+170;5;BFE3FF;Astronauta
+171;5;FFB020;Astronauta Dorado
+172;5;14B8A6;Astronauta de Mar
+173;5;19D3E0;Puerta Estelar
+174;5;FF7A1A;Agujero Negro
+175;5;38BDF8;Agujero Azul
+176;5;C5CEDD;Satélite
+177;5;EF3B3B;Satélite Rojo
+178;5;1F7BFF;Piloto Nova
+179;5;3FBF5F;Hacker Verde
+180;5;3FBF5F;Lluvia de Datos
+181;6;38BDF8;Cielo de Mayo
+182;6;EF3B3B;Globo Rojo
+183;6;7C4DFF;Globo Violeta
+184;6;FF7A1A;Globos al Alba
+185;6;34E0A1;Aurora Verde
+186;6;FF6FC8;Aurora Rosa
+187;6;38BDF8;Aurora Azul
+188;6;FFB020;Aurora Dorada
+189;6;7C4DFF;Vía Láctea
+190;6;FF6FC8;Nebulosa Rosa
+191;6;14B8A6;Nebulosa Turquesa
+192;6;EF3B3B;Nebulosa Roja
+193;6;C5CEDD;Luna Llena
+194;6;FFB020;Luna de Miel
+195;6;BFE3FF;Luna Creciente
+196;6;FFB020;Sol Naciente
+197;6;FACC15;Sol de Verano
+198;6;C81E4A;Sol de Medianoche
+199;6;FF6FC8;Nubes de Algodón
+200;6;BFE3FF;Mar de Nubes
+201;6;7C4DFF;Tormenta Eléctrica
+202;6;1F7BFF;Rayo Azul
+203;6;14B8A6;Lluvia Suave
+204;6;38BDF8;Arcoíris
+205;6;4F5BFF;Arcoíris Nocturno
+206;6;19D3E0;Cometa
+207;6;1F7BFF;Lluvia de Estrellas
+208;6;FF7A1A;Eclipse
+209;6;A855F7;Eclipse Violeta
+210;6;38BDF8;Avión de Papel
+211;7;1F7BFF;Neón Azul
+212;7;FF6FC8;Neón Rosa
+213;7;3FBF5F;Neón Verde
+214;7;EF3B3B;Neón Rojo
+215;7;A855F7;Neón Morado
+216;7;FFB020;Neón Solar
+217;7;E83EDB;Autopista
+218;7;19D3E0;Playa Neón
+219;7;7C4DFF;Palmeras Violeta
+220;7;19D3E0;Gema Neón
+221;7;FF6FC8;Gema Rosa
+222;7;FFB020;Corona Neón
+223;7;1F7BFF;Corona Azul
+224;7;F4588B;Corazón Neón
+225;7;38BDF8;Corazón Azul
+226;7;FACC15;Rayo Neón
+227;7;A855F7;Rayo Morado
+228;7;E83EDB;Gato Neón
+229;7;1F7BFF;Gato Azul
+230;7;A3E635;Gato Verde
+231;7;19D3E0;Lobo Neón
+232;7;E83EDB;Dragón Neón
+233;7;FF6FC8;Calavera Neón
+234;7;1F7BFF;Triángulo Azul
+235;7;FFB020;Triángulo Dorado
+236;7;14B8A6;Hexágonos
+237;7;EF3B3B;Hexágonos Rojos
+238;7;7C4DFF;Hexágonos Violeta
+239;7;3FBF5F;Circuito
+240;7;EF3B3B;Pulso
+241;8;3FBF5F;Bosque de Pinos
+242;8;BFE3FF;Bosque Helado
+243;8;FF7A1A;Bosque Otoñal
+244;8;FFB020;Bosque Dorado
+245;8;A855F7;Bosque Lila
+246;8;1F7BFF;Montaña Azul
+247;8;F4588B;Montaña Rosa
+248;8;A3E635;Montaña Verde
+249;8;A9714B;Volcán Dormido
+250;8;EF3B3B;Volcán Despierto
+251;8;FFB020;Dunas de Oro
+252;8;4F5BFF;Dunas de Luna
+253;8;14B8A6;Oasis
+254;8;FF6FC8;Cactus Rosado
+255;8;3FBF5F;Cactus Nocturno
+256;8;A3E635;Gran Roble
+257;8;BFE3FF;Cerezo del Templo
+258;8;FF7A1A;Gato del Bosque
+259;8;BFE3FF;Gato de Nieve
+260;8;38BDF8;Lobo del Norte
+261;8;FACC15;Mariposa del Prado
+262;8;E0B57A;Aldea de Montaña
+263;8;1F7BFF;Aldea Azul
+264;8;7C4DFF;Cueva de Cristal
+265;8;19D3E0;Cueva Turquesa
+266;8;3FBF5F;Templo Perdido
+267;8;EF3B3B;Templo Rojo
+268;8;C5CEDD;Niebla Matinal
+269;8;A3E635;Luciérnagas
+270;8;FFB020;Cuervo del Trigo
+271;9;1F7BFF;Ola Azul
+272;9;4F5BFF;Ola Nocturna
+273;9;FF6FC8;Ola Rosa
+274;9;34E0A1;Ola Esmeralda
+275;9;1F7BFF;Fondo Azul
+276;9;F4588B;Fondo Coral
+277;9;FFB020;Fondo Dorado
+278;9;3FBF5F;Arrecife Verde
+279;9;7C4DFF;Arrecife Violeta
+280;9;FF6FC8;Medusa Rosa
+281;9;19D3E0;Medusa Azul
+282;9;A3E635;Medusa Lima
+283;9;1F7BFF;Ballena Azul
+284;9;F4588B;Ballena Rosa
+285;9;EF3B3B;Barco Pirata
+286;9;34E0A1;Barco Fantasma
+287;9;BFE3FF;Barco de Papel
+288;9;EF3B3B;Faro Rojo
+289;9;FFB020;Faro Nocturno
+290;9;C5CEDD;Faro en Tormenta
+291;9;FFB020;Tesoro Hundido
+292;9;38BDF8;Ancla
+293;9;FF7A1A;Ancla Oxidada
+294;9;14B8A6;Isla Tropical
+295;9;FF7A1A;Isla al Atardecer
+296;9;FACC15;Pez Farol
+297;9;FACC15;Submarino
+298;9;EF3B3B;Submarino Rojo
+299;9;FF7A1A;Buzo Curioso
+300;9;BFE3FF;Perla

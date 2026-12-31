@@ -24,6 +24,10 @@ import com.movtery.zalithlauncher.ui.master.MasterAssistantDialog
 import com.movtery.zalithlauncher.ui.master.MasterMenuItem
 import com.movtery.zalithlauncher.ui.master.MasterModGuideBar
 import com.movtery.zalithlauncher.ui.master.MasterSideMenu
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.layout.ContentScale
+import coil3.compose.AsyncImage
+import com.movtery.zalithlauncher.ui.master.ThemeCatalog
 import com.movtery.zalithlauncher.ui.master.VoxelScenery
 import com.movtery.zalithlauncher.ui.master.pass.MasterPassDialog
 import com.movtery.zalithlauncher.ui.master.update.MasterUpdateBar
@@ -186,11 +190,23 @@ fun MainScreen(
     ) {
         if (!isBackgroundValid) {
             //Fondo propio de Launcher Master; se oscurece fuera del inicio para leer mejor
-            VoxelScenery(Modifier.fillMaxSize())
+            val context = LocalContext.current
+            LaunchedEffect(Unit) { ThemeCatalog.load(context) }
+            val theme = ThemeCatalog.active()
+            if (theme != null) {
+                AsyncImage(
+                    modifier = Modifier.fillMaxSize(),
+                    model = theme.image,
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop
+                )
+            } else {
+                VoxelScenery(Modifier.fillMaxSize())
+            }
             Box(
                 Modifier
                     .fillMaxSize()
-                    .background(backgroundColor().copy(alpha = if (inLauncherScreen) 0.25f else 0.8f))
+                    .background(backgroundColor().copy(alpha = if (inLauncherScreen) 0.45f else 0.82f))
             )
         }
         var showAssistant by remember { mutableStateOf(false) }

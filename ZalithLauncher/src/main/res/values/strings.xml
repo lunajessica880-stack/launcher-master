@@ -3497,7 +3497,6 @@
     <string name="home_options">Options</string>
     <string name="home_themes">Theme style</string>
     <string name="home_theme_active">In use</string>
-    <string name="home_theme_tap">Tap to use it</string>
     <string name="home_players">Your players</string>
     <string name="home_player_active">Playing with this one</string>
     <string name="home_player_use">Use</string>
@@ -3514,4 +3513,24 @@
     <string name="home_need_version">Install a version to play</string>
     <string name="home_online">Connected to the internet</string>
     <string name="home_offline">No internet</string>
+    <string name="themes_title">Themes (%d)</string>
+    <string name="themes_search">Search theme…</string>
+    <string name="themes_create">Create theme</string>
+    <string name="themes_all">All</string>
+    <string name="themes_favorites">Favorites</string>
+    <string name="themes_no_favorites">Choose a theme and tap the heart to save it here</string>
+    <string name="themes_empty">I found no theme with that name</string>
+    <string name="themes_custom">Your own color</string>
+    <string name="themes_favorite_add">Add to favorites</string>
+    <string name="themes_favorite_remove">Remove from favorites</string>
+    <string name="themes_cat_anime">Anime</string>
+    <string name="themes_cat_gaming">Gaming</string>
+    <string name="themes_cat_blocks">Blocks</string>
+    <string name="themes_cat_terror">Horror</string>
+    <string name="themes_cat_fantasy">Fantasy</string>
+    <string name="themes_cat_scifi">Sci-Fi</string>
+    <string name="themes_cat_sky">Sky</string>
+    <string name="themes_cat_neon">Neon</string>
+    <string name="themes_cat_nature">Nature</string>
+    <string name="themes_cat_sea">Sea</string>
 </resources>

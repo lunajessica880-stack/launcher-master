@@ -1261,7 +1261,6 @@
     <string name="home_options">Opciones</string>
     <string name="home_themes">Estilo de temas</string>
     <string name="home_theme_active">En uso</string>
-    <string name="home_theme_tap">Toca para ponerlo</string>
     <string name="home_players">Tus jugadores</string>
     <string name="home_player_active">Juegas con este</string>
     <string name="home_player_use">Usar</string>
@@ -1278,4 +1277,24 @@
     <string name="home_need_version">Instala una versión para jugar</string>
     <string name="home_online">Conectado a internet</string>
     <string name="home_offline">Sin internet</string>
+    <string name="themes_title">Temas (%d)</string>
+    <string name="themes_search">Buscar tema…</string>
+    <string name="themes_create">Crear tema</string>
+    <string name="themes_all">Todos</string>
+    <string name="themes_favorites">Favoritos</string>
+    <string name="themes_no_favorites">Pon un tema y toca el corazón para guardarlo aquí</string>
+    <string name="themes_empty">No encontré un tema con ese nombre</string>
+    <string name="themes_custom">Tu propio color</string>
+    <string name="themes_favorite_add">Guardar en favoritos</string>
+    <string name="themes_favorite_remove">Quitar de favoritos</string>
+    <string name="themes_cat_anime">Anime</string>
+    <string name="themes_cat_gaming">Gaming</string>
+    <string name="themes_cat_blocks">Bloques</string>
+    <string name="themes_cat_terror">Terror</string>
+    <string name="themes_cat_fantasy">Fantasía</string>
+    <string name="themes_cat_scifi">Sci-Fi</string>
+    <string name="themes_cat_sky">Cielo</string>
+    <string name="themes_cat_neon">Neón</string>
+    <string name="themes_cat_nature">Naturaleza</string>
+    <string name="themes_cat_sea">Mar</string>
 </resources>

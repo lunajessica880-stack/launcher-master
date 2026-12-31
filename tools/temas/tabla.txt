@@ -1,0 +1,310 @@
+#Anime
+Luna Gatuna;blue;ice;s;city;@ice,long,cat,phones,wink
+Zorrita de Otoño;orange;gold;u;trees;@orange,pony,fox,none,smile
+Conejita Nevada;ice;sky;s;pines;@white,bob,bunny,scarf,smile
+Bruja Lila;purple;pink;m;castle;@purple,long,none,witch,smile
+Capitana Coral;rose;orange;u;waves;@red,pony,none,captain,wink
+Elfa del Río;green;mint;d;trees;@yellow,long,elf,flower,calm
+Guardián Azul;indigo;cyan;s;ruins;@navy,short,none,hood,calm
+Diablilla Dulce;crimson;pink;c;castle;@pink,twin,horns,none,wink
+Ángel de Nube;sky;ice;d;islands;@yellow,bob,halo,none,smile
+Chico Tormenta;violet;cyan;r;city;@black,short,none,phones,calm
+Flor de Cerezo;pink;rose;c;torii;@pink,long,none,flower,smile
+Lobo Plateado;silver;blue;s;pines;@silver,short,cat,none,calm
+Maga de Cristal;cyan;purple;a;crystals;@sky,bob,none,crown,smile
+Ninja Esmeralda;mint;green;m;torii;@black,pony,none,mask,calm
+Chica Gamer;magenta;violet;g;room;@magenta,bob,cat,phones,wink
+Princesa Solar;gold;yellow;u;castle;@yellow,long,none,crown,smile
+Sirena Turquesa;teal;cyan;s;waves;@teal,long,elf,flower,smile
+Vampiro Nocturno;red;violet;b;castle;@black,short,elf,none,calm
+Estudiante Estelar;indigo;gold;n;city;@brown,bob,none,glasses,smile
+Panadera Feliz;sand;orange;d;village;@brown,pony,none,beret,smile
+Dragoncita Roja;red;gold;u;volcano;@red,bob,horns,none,wink
+Médica Espacial;cyan;silver;n;domes;@silver,bob,none,glasses,calm
+Pintor de Mareas;blue;orange;u;waves;@orange,short,none,beret,smile
+Exploradora Jade;green;sand;d;ruins;@green,pony,none,scarf,smile
+Gatita Negra;violet;gold;b;city;@black,bob,cat,none,wink
+Rockera Rosa;pink;red;r;city;@pink,short,none,phones,wink
+Reina de Hielo;ice;blue;a;crystals;@white,long,none,crown,calm
+Monje del Amanecer;orange;rose;u;mount;@brown,short,none,hood,calm
+Hada de Medianoche;purple;mint;s;mushrooms;@mint,twin,elf,flower,smile
+Héroe de Barrio;blue;red;u;city;@red,short,none,scarf,wink
+#Gaming
+Mando Azul;blue;cyan;g;none;pad
+Mando Rosa;pink;magenta;c;none;pad
+Mando Lava;orange;red;m;volcano;pad
+Cuarto Gamer Azul;blue;violet;s;room;none
+Cuarto Gamer Rojo;red;orange;s;room;none
+Cuarto Gamer Verde;green;lime;s;room;none
+Arcade Retro;magenta;yellow;g;none;arcade
+Arcade Menta;mint;blue;s;city;arcade
+Final del Nivel;lime;gold;d;blocks;flag
+Moneda Extra;gold;yellow;d;blocks;coin
+Jefe Final;crimson;purple;r;castle;dragon
+Última Vida;red;pink;g;mount;heart
+Partida Rápida;cyan;indigo;g;city;car
+Pista Nocturna;violet;orange;g;mount;car
+Torneo Dorado;gold;orange;s;ruins;trophy
+Campeones;silver;gold;c;city;trophy
+Cofre Legendario;gold;purple;m;ruins;chest
+Botín Marino;teal;gold;s;waves;chest
+Llave Secreta;yellow;brown;m;castle;key
+Portal Zafiro;blue;sky;n;ruins;portal
+Portal Ámbar;orange;gold;n;dunes;portal
+Audífonos Pro;violet;cyan;s;city;phones
+Sonido Verde;green;mint;g;none;phones
+Espada Pixel;cyan;blue;s;blocks;sword
+Espada de Fuego;orange;red;b;volcano;sword
+Escudo Real;blue;gold;d;castle;shield
+Escudo Vital;green;gold;u;trees;shield
+Robot Aliado;cyan;orange;n;domes;robot
+Robot Rosa;pink;ice;c;city;robot
+Modo Noche;indigo;violet;s;room;moon
+#Bloques
+Valle Cuadrado;green;sky;d;blocks;none
+Noche Cuadrada;blue;indigo;s;blocks;none
+Bloques al Atardecer;orange;rose;u;blocks;none
+Bloques de Nieve;ice;sky;d;blocks;pine
+Desierto de Bloques;sand;gold;u;blocks;cactus
+Cerezo de Bloques;pink;rose;d;blocks;bigtree
+Roble Viejo;green;brown;u;blocks;bigtree
+Árbol Azul;cyan;blue;s;blocks;bigtree
+Mina de Diamante;cyan;ice;m;crystals;gem
+Mina de Esmeralda;mint;green;m;crystals;gem
+Mina de Rubí;red;rose;m;crystals;gem
+Mina de Oro;gold;yellow;m;crystals;gem
+Pico y Antorcha;orange;gold;m;blocks;pickaxe
+Pico de Hielo;sky;ice;a;blocks;pickaxe
+Casa del Prado;lime;sand;d;blocks;house
+Casa Azul;blue;mint;s;blocks;house
+Casa Encantada;purple;lime;b;blocks;house
+Isla Flotante;sky;green;d;islands;bigtree
+Islas del Crepúsculo;violet;pink;u;islands;none
+Islas del Vacío;purple;magenta;n;islands;portal
+Portal de Piedra;magenta;violet;m;blocks;portal
+Fuego Infinito;red;orange;m;blocks;fire
+Fogata;orange;yellow;s;blocks;fire
+Aurora Cuadrada;mint;violet;a;blocks;none
+Tormenta Cuadrada;indigo;silver;r;blocks;none
+Huerto;lime;orange;d;blocks;pumpkin
+Granja de Noche;teal;gold;s;blocks;house
+Champiñón Rojo;red;ice;d;mushrooms;none
+Champiñón Azul;blue;mint;s;mushrooms;none
+Torre de Bloques;silver;blue;m;blocks;tower
+#Terror
+Luna de Sangre;red;crimson;b;pines;none
+Cementerio;mint;silver;m;graves;none
+Cementerio Violeta;purple;lime;b;graves;ghost
+Calavera Azul;blue;cyan;m;graves;skull
+Calavera de Fuego;orange;red;b;volcano;skull
+Calavera Tóxica;lime;green;m;pines;skull
+Calabaza Maldita;orange;purple;b;graves;pumpkin
+Calabaza Verde;lime;orange;s;village;pumpkin
+Fantasma Amable;ice;violet;s;graves;ghost
+Fantasma Rosa;pink;purple;m;castle;ghost
+Mansión Roja;crimson;red;r;castle;none
+Mansión Olvidada;silver;teal;r;castle;ghost
+Bosque sin Salida;green;silver;m;pines;eyes
+Miradas en la Niebla;red;silver;m;trees;eyes
+Ojos Morados;purple;magenta;s;pines;eyes
+Cuervos;silver;red;b;graves;crow
+Cuervo Azul;indigo;ice;s;ruins;crow
+Hora Tres;teal;red;r;village;clock
+Reloj Roto;gold;crimson;m;ruins;clock
+Pueblo Vacío;sand;red;m;village;none
+Lobo de Medianoche;blue;silver;s;mount;wolf
+Lobo Carmesí;red;gold;b;pines;wolf
+Pantano Verde;lime;teal;m;trees;ghost
+Torre Maldita;violet;red;r;mount;tower
+Muñeca de Trapo;rose;crimson;m;village;@red,twin,none,none,calm
+Vampiresa;crimson;purple;b;castle;@black,long,elf,none,calm
+Espectro Azul;cyan;indigo;m;ruins;@white,short,none,hood,calm
+Vela Final;gold;red;m;castle;candle
+Vela Verde;mint;purple;s;graves;candle
+Araña de Seda;silver;violet;m;ruins;spider
+#Fantasía
+Dragón Azul;blue;sky;s;mount;dragon
+Dragón Rojo;red;gold;u;volcano;dragon
+Dragón Jade;mint;green;a;pines;dragon
+Dragón Violeta;purple;pink;s;castle;dragon
+Castillo de Nubes;sky;pink;d;castle;none
+Castillo Dorado;gold;orange;u;castle;crown
+Castillo de Cristal;cyan;ice;a;castle;gem
+Castillo Rosa;pink;purple;c;castle;none
+Bola de Cristal;violet;cyan;m;village;orb
+Vidente Dorada;gold;purple;s;dunes;orb
+Libro de Hechizos;purple;gold;s;ruins;book
+Libro del Bosque;green;gold;m;mushrooms;book
+Espada en la Piedra;silver;sky;d;ruins;sword
+Espada Lunar;indigo;ice;s;mount;sword
+Árbol Sagrado;gold;mint;s;ruins;bigtree
+Árbol de Corazones;rose;pink;c;islands;bigtree
+Mariposa Azul;blue;violet;s;trees;butterfly
+Mariposa Solar;orange;yellow;u;trees;butterfly
+Mariposa Rosa;pink;ice;c;mushrooms;butterfly
+Orbe de Deseos;teal;gold;s;village;orb
+Corona Perdida;gold;red;m;ruins;crown
+Corona de Hielo;ice;blue;a;mount;crown
+Ballena del Cielo;sky;violet;d;islands;whale
+Ballena Estelar;indigo;pink;n;islands;whale
+Faroles Mágicos;gold;violet;s;village;lantern
+Faroles del Río;orange;teal;u;torii;lantern
+Setas Luminosas;mint;cyan;s;mushrooms;none
+Setas Púrpuras;purple;gold;m;mushrooms;none
+Reino Escondido;green;sky;d;castle;bigtree
+Fénix;orange;gold;u;mount;phoenix
+#Sci-Fi
+Órbita Azul;blue;cyan;n;none;planet
+Órbita Coral;rose;orange;n;none;planet
+Órbita Verde;mint;lime;n;none;planet
+Anillos de Oro;gold;sand;n;mount;planet
+Base Lunar;silver;blue;n;domes;none
+Base Marciana;orange;red;n;domes;none
+Base Helada;ice;teal;a;domes;none
+Despegue;orange;sky;s;domes;rocket
+Cohete Rosa;pink;yellow;n;islands;rocket
+Cohete Azul;blue;red;n;mount;rocket
+Visita Verde;lime;violet;s;dunes;ufo
+Visita al Pueblo;cyan;gold;s;village;ufo
+Nave Magenta;magenta;blue;n;city;ufo
+Ciudad del Mañana;cyan;magenta;n;city;none
+Ciudad Ámbar;gold;orange;m;city;none
+Ciudad Lluviosa;indigo;pink;r;city;none
+Androide Centinela;silver;red;m;city;robot
+Androide de Jardín;green;ice;d;trees;robot
+Androide Violeta;violet;lime;g;none;robot
+Astronauta;ice;indigo;n;mount;astro
+Astronauta Dorado;gold;indigo;n;dunes;astro
+Astronauta de Mar;teal;ice;n;waves;astro
+Puerta Estelar;cyan;violet;n;ruins;portal
+Agujero Negro;orange;violet;n;none;blackhole
+Agujero Azul;sky;blue;n;none;blackhole
+Satélite;silver;cyan;n;mount;satellite
+Satélite Rojo;red;silver;n;dunes;satellite
+Piloto Nova;blue;orange;n;domes;@orange,short,none,glasses,wink
+Hacker Verde;green;lime;g;city;@black,bob,none,hood,calm
+Lluvia de Datos;green;mint;x;city;none
+#Cielo
+Cielo de Mayo;sky;ice;d;none;balloon
+Globo Rojo;red;gold;d;mount;balloon
+Globo Violeta;violet;pink;u;mount;balloon
+Globos al Alba;orange;sky;u;trees;balloon
+Aurora Verde;mint;green;a;mount;none
+Aurora Rosa;pink;violet;a;pines;none
+Aurora Azul;sky;indigo;a;waves;none
+Aurora Dorada;gold;mint;a;village;none
+Vía Láctea;violet;blue;n;pines;none
+Nebulosa Rosa;pink;indigo;n;mount;none
+Nebulosa Turquesa;teal;purple;n;waves;none
+Nebulosa Roja;red;purple;n;dunes;none
+Luna Llena;silver;indigo;s;mount;none
+Luna de Miel;gold;rose;s;waves;moon
+Luna Creciente;ice;violet;s;islands;moon
+Sol Naciente;gold;orange;u;torii;none
+Sol de Verano;yellow;orange;u;palms;none
+Sol de Medianoche;crimson;gold;u;pines;none
+Nubes de Algodón;pink;sky;d;islands;none
+Mar de Nubes;ice;gold;u;islands;none
+Tormenta Eléctrica;violet;yellow;r;mount;none
+Rayo Azul;blue;ice;r;waves;none
+Lluvia Suave;teal;silver;r;trees;none
+Arcoíris;sky;rose;d;trees;rainbow
+Arcoíris Nocturno;indigo;magenta;s;waves;rainbow
+Cometa;cyan;gold;s;dunes;comet
+Lluvia de Estrellas;blue;pink;s;village;comet
+Eclipse;orange;indigo;e;mount;none
+Eclipse Violeta;purple;silver;e;waves;none
+Avión de Papel;sky;silver;d;mount;plane
+#Neón
+Neón Azul;blue;cyan;g;mount;none
+Neón Rosa;pink;cyan;g;mount;none
+Neón Verde;green;yellow;g;mount;none
+Neón Rojo;red;pink;g;city;none
+Neón Morado;purple;blue;g;city;none
+Neón Solar;gold;magenta;g;city;none
+Autopista;magenta;orange;g;palms;car
+Playa Neón;cyan;pink;g;palms;none
+Palmeras Violeta;violet;rose;g;palms;moon
+Gema Neón;cyan;magenta;x;none;gem
+Gema Rosa;pink;violet;g;none;gem
+Corona Neón;gold;pink;x;none;crown
+Corona Azul;blue;ice;g;none;crown
+Corazón Neón;rose;magenta;x;none;heart
+Corazón Azul;sky;violet;g;none;heart
+Rayo Neón;yellow;cyan;x;none;bolt
+Rayo Morado;purple;yellow;g;none;bolt
+Gato Neón;magenta;cyan;x;none;cat
+Gato Azul;blue;pink;g;city;cat
+Gato Verde;lime;purple;g;none;cat
+Lobo Neón;cyan;blue;g;mount;wolf
+Dragón Neón;magenta;blue;g;mount;dragon
+Calavera Neón;pink;lime;x;none;skull
+Triángulo Azul;blue;magenta;g;none;triangle
+Triángulo Dorado;gold;red;x;none;triangle
+Hexágonos;teal;blue;h;none;none
+Hexágonos Rojos;red;orange;h;none;none
+Hexágonos Violeta;violet;pink;h;none;gem
+Circuito;green;cyan;h;none;bolt
+Pulso;red;violet;x;none;pulse
+#Naturaleza
+Bosque de Pinos;green;teal;d;pines;none
+Bosque Helado;ice;blue;s;pines;none
+Bosque Otoñal;orange;brown;u;trees;none
+Bosque Dorado;gold;lime;d;trees;none
+Bosque Lila;purple;ice;m;trees;none
+Montaña Azul;blue;silver;d;mount;none
+Montaña Rosa;rose;gold;u;mount;none
+Montaña Verde;lime;sky;d;mount;none
+Volcán Dormido;brown;orange;u;volcano;none
+Volcán Despierto;red;yellow;r;volcano;none
+Dunas de Oro;gold;sand;u;dunes;none
+Dunas de Luna;indigo;sand;s;dunes;none
+Oasis;teal;sand;d;palms;none
+Cactus Rosado;pink;green;u;dunes;cactus
+Cactus Nocturno;green;indigo;s;dunes;cactus
+Gran Roble;lime;brown;d;none;bigtree
+Cerezo del Templo;ice;rose;d;torii;bigtree
+Gato del Bosque;orange;green;m;trees;cat
+Gato de Nieve;ice;silver;s;village;cat
+Lobo del Norte;sky;silver;a;mount;wolf
+Mariposa del Prado;yellow;green;d;trees;butterfly
+Aldea de Montaña;sand;green;u;village;none
+Aldea Azul;blue;gold;s;village;none
+Cueva de Cristal;violet;ice;m;crystals;none
+Cueva Turquesa;cyan;teal;m;crystals;none
+Templo Perdido;green;gold;m;ruins;none
+Templo Rojo;red;sand;u;torii;none
+Niebla Matinal;silver;sky;m;mount;none
+Luciérnagas;lime;gold;f;trees;none
+Cuervo del Trigo;gold;brown;u;village;crow
+#Mar
+Ola Azul;blue;sky;d;waves;none
+Ola Nocturna;indigo;cyan;s;waves;none
+Ola Rosa;pink;orange;u;waves;none
+Ola Esmeralda;mint;teal;d;waves;none
+Fondo Azul;blue;cyan;w;corals;fish
+Fondo Coral;rose;teal;w;corals;fish
+Fondo Dorado;gold;blue;w;corals;fish
+Arrecife Verde;green;cyan;w;corals;none
+Arrecife Violeta;violet;pink;w;corals;jelly
+Medusa Rosa;pink;purple;w;none;jelly
+Medusa Azul;cyan;indigo;w;corals;jelly
+Medusa Lima;lime;teal;w;corals;jelly
+Ballena Azul;blue;silver;w;none;whale
+Ballena Rosa;rose;violet;w;corals;whale
+Barco Pirata;red;gold;u;waves;ship
+Barco Fantasma;mint;silver;m;waves;ship
+Barco de Papel;ice;rose;d;waves;ship
+Faro Rojo;red;sky;d;waves;lighthouse
+Faro Nocturno;gold;indigo;s;waves;lighthouse
+Faro en Tormenta;silver;blue;r;waves;lighthouse
+Tesoro Hundido;gold;teal;w;corals;chest
+Ancla;sky;gold;w;none;anchor
+Ancla Oxidada;orange;blue;w;corals;anchor
+Isla Tropical;teal;lime;d;palms;none
+Isla al Atardecer;orange;violet;u;palms;none
+Pez Farol;yellow;indigo;w;none;fish
+Submarino;yellow;cyan;w;corals;sub
+Submarino Rojo;red;blue;w;none;sub
+Buzo Curioso;orange;cyan;w;corals;astro
+Perla;ice;pink;w;corals;orb
