@@ -33,7 +33,7 @@ jobs:
           echo "ANDROID_NDK_HOME=$(ls -d "$ANDROID_HOME"/ndk/* | sort -V | tail -1)" >> "$GITHUB_ENV"
           export ANDROID_NDK_HOME=$(ls -d "$ANDROID_HOME"/ndk/* | sort -V | tail -1)
           chmod +x gradlew
-          ./gradlew ZalithLauncher:assembleDebug ZalithLauncher:testDebugUnitTest --tests "*LogDoctorTest" --tests "*ModGuideStepTest" --tests "*AutoModsTest" -Darch=x86_64
+          ./gradlew ZalithLauncher:assembleDebug ZalithLauncher:testDebugUnitTest --tests "*LogDoctorTest" --tests "*ModGuideStepTest" --tests "*AutoModsTest" --tests "*PassRulesTest" -Darch=x86_64
       - name: Liberar espacio
         run: |
           mkdir -p /tmp/apk && cp ZalithLauncher/build/outputs/apk/debug/*.apk /tmp/apk/

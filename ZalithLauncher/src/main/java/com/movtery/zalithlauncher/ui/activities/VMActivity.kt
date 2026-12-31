@@ -128,6 +128,7 @@ import com.movtery.zalithlauncher.setting.MiscSettings
 import com.movtery.zalithlauncher.setting.RendererSettings
 import com.movtery.zalithlauncher.setting.enums.ResolutionRule
 import com.movtery.zalithlauncher.terracotta.TerracottaVPNService
+import com.movtery.zalithlauncher.ui.master.pass.PassStore
 import com.movtery.zalithlauncher.ui.base.BaseAppCompatActivity
 import com.movtery.zalithlauncher.ui.base.ObserveFullScreenSetting
 import com.movtery.zalithlauncher.ui.components.rememberBoxSize
@@ -757,6 +758,7 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener {
         nativeWindowFocused = 1
         nativeWindowHovered = 1
         vmViewModel.currentLayout?.session?.handler?.onResume()
+        PassStore.onGameResumed()
         applyNativeWindowState()
         tryStartGame()
     }
@@ -766,7 +768,11 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener {
         cancelPendingSurfaceLaunch()
         nativeWindowFocused = 0
         nativeWindowHovered = 0
-        vmViewModel.currentLayout?.session?.handler?.onPause()
+        vmViewModel.currentLayout?.session?.handler?.let { handler ->
+            handler.onPause()
+            //Solo cuenta el tiempo dentro de Minecraft, no el de los instaladores
+            if (handler is GameHandler) PassStore.onGamePaused()
+        }
         if (vmViewModel.currentLayout != null) {
             CallbackBridge.resetInputState()
         }

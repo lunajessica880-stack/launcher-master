@@ -25,6 +25,7 @@ import com.movtery.zalithlauncher.ui.master.MasterMenuItem
 import com.movtery.zalithlauncher.ui.master.MasterModGuideBar
 import com.movtery.zalithlauncher.ui.master.MasterSideMenu
 import com.movtery.zalithlauncher.ui.master.VoxelScenery
+import com.movtery.zalithlauncher.ui.master.pass.MasterPassDialog
 import com.movtery.zalithlauncher.ui.screens.content.MasterHomeScreen
 import com.movtery.zalithlauncher.ui.screens.content.FirstLoginMenu
 import androidx.compose.foundation.background
@@ -205,6 +206,8 @@ fun MainScreen(
                 showAutoMods = true
             }
         )
+        var showPass by rememberSaveable { mutableStateOf(false) }
+        if (showPass) MasterPassDialog(onDismiss = { showPass = false })
         if (showAutoMods) AutoModsDialog(
             onDismiss = { showAutoMods = false },
             submitError = submitError
@@ -264,6 +267,12 @@ fun MainScreen(
                             )
                         }
                     }
+                ),
+                MasterMenuItem(
+                    icon = painterResource(R.drawable.ic_star_filled),
+                    text = stringResource(R.string.pass_menu),
+                    selected = showPass,
+                    onClick = { showPass = true }
                 ),
                 MasterMenuItem(
                     icon = painterResource(R.drawable.ic_help_outlined),

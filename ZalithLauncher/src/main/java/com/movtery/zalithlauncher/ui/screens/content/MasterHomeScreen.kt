@@ -60,7 +60,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.lifecycleScope
 import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.game.account.AccountsManager
 import com.movtery.zalithlauncher.game.account.getAccountTypeName
@@ -75,10 +77,14 @@ import com.movtery.zalithlauncher.ui.master.MasterCard
 import com.movtery.zalithlauncher.ui.master.MasterCardShape
 import com.movtery.zalithlauncher.ui.master.MasterThemeStudio
 import com.movtery.zalithlauncher.ui.master.VoxelScenery
+import com.movtery.zalithlauncher.ui.master.pass.PassReward
+import com.movtery.zalithlauncher.ui.master.pass.PassStore
+import com.movtery.zalithlauncher.ui.master.pass.seasonRewards
 import com.movtery.zalithlauncher.ui.screens.NestedNavKey
 import com.movtery.zalithlauncher.ui.screens.NormalNavKey
 import com.movtery.zalithlauncher.ui.screens.content.elements.VersionIconImage
 import com.movtery.zalithlauncher.viewmodel.ScreenBackStackViewModel
+import kotlinx.coroutines.launch
 
 /** Pantalla de inicio de Launcher Master */
 @Composable
@@ -229,6 +235,13 @@ private fun WelcomeCard(
     modifier: Modifier = Modifier
 ) {
     val account by AccountsManager.currentAccountFlow.collectAsStateWithLifecycle()
+    val pass by PassStore.data.collectAsStateWithLifecycle()
+    val titleRes = seasonRewards.filterIsInstance<PassReward.Title>().find { it.id == pass.titleId }?.nameRes
+    //Al volver del juego también suma lo jugado
+    LifecycleResumeEffect(version) {
+        val job = lifecycleScope.launch { PassStore.refresh() }
+        onPauseOrDispose { job.cancel() }
+    }
 
     Box(
         modifier = modifier
@@ -261,6 +274,13 @@ private fun WelcomeCard(
                 color = Color.White,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
+            )
+            Text(
+                text = stringResource(R.string.pass_level, pass.level) +
+                        titleRes?.let { " · " + stringResource(it) }.orEmpty(),
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.primary
             )
             Text(
                 text = version?.getVersionName() ?: stringResource(R.string.versions_manage_no_versions),

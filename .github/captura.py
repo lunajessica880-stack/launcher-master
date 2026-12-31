@@ -10,7 +10,7 @@ def tree():
     return adb("shell", "cat", "/sdcard/ui.xml").stdout.decode("utf8", "replace")
 EN = {"Estudio de temas": "Theme studio", "Cerrar": "Close", "Versiones": "Versions", "Descargas": "Downloads", "Cuentas": "Accounts",
       "Ajustes": "Settings", "Inicio": "Home", "Añadir cuenta": "Add Account", "Sin conexión: solo tu nombre": "Offline: just your player name",
-      "Cancelar": "Cancel", "Aceptar": "OK", "Instalar": "Install", "Entendido": "Got it", "Asistente": "Assistant", "Arranque del juego": "Game launch", "Mi teléfono": "My phone", "Guíame para poner mods": "Guide me to add mods", "Llévame": "Take me there", "Poner mods automático": "Add mods automatically", "Hazlo tú": "Do it for me", "Cerrar la guía": "Close guide"}
+      "Cancelar": "Cancel", "Aceptar": "OK", "Instalar": "Install", "Entendido": "Got it", "Asistente": "Assistant", "Arranque del juego": "Game launch", "Mi teléfono": "My phone", "Guíame para poner mods": "Guide me to add mods", "Llévame": "Take me there", "Poner mods automático": "Add mods automatically", "Hazlo tú": "Do it for me", "Pase": "Pass", "Cerrar la guía": "Close guide"}
 def tap(*words):
     words = [x for w in words for x in (w, EN.get(w)) if x]
     xml = tree()
@@ -51,6 +51,9 @@ if home:
     print("asistente", tap("Asistente")); time.sleep(3)
     for n, w in [("c", "Arranque del juego"), ("d", "Mi teléfono")]:
         tap(w); time.sleep(4); shot(f"{n}_asistente")
+    tap("Cerrar"); time.sleep(2); print("pase", tap("Pase")); time.sleep(8); shot("r_pase")
+    adb("shell", "input", "swipe", "1900", "600", "700", "600", "500"); time.sleep(5); shot("s_pase_premios")
+    tap("Cerrar"); time.sleep(2); tap("Asistente"); time.sleep(3)
     print("automatico", tap("Poner mods automático")); time.sleep(3); shot("g_auto")
     tap("Hazlo tú"); time.sleep(5); shot("h_auto_sin_version"); tap("Cerrar"); time.sleep(2); tap("Asistente"); time.sleep(3)
     print("guia", tap("Guíame para poner mods")); time.sleep(4); shot("e_guia")
