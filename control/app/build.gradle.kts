@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.plugin.compose")
@@ -18,7 +20,7 @@ android {
         buildConfigField("String", "SUPABASE_KEY", "\"sb_publishable_bwsSXbWtRa6WukJJa4qHaA_anVcoSuW\"")
     }
     signingConfigs {
-        val names = java.util.Properties().apply { file("../../ZalithLauncher/gradle.properties").inputStream().use { load(it) } }
+        val names = Properties().apply { file("../../ZalithLauncher/gradle.properties").inputStream().use { load(it) } }
         create("prueba") {
             storeFile = file("../../ZalithLauncher/zalith_launcher_debug.jks")
             storePassword = names.getProperty("default_store_password")
