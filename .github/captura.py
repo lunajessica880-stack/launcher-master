@@ -10,7 +10,7 @@ def tree():
     return adb("shell", "cat", "/sdcard/ui.xml").stdout.decode("utf8", "replace")
 EN = {"Estudio de temas": "Theme studio", "Cerrar": "Close", "Versiones": "Versions", "Descargas": "Downloads", "Cuentas": "Accounts",
       "Ajustes": "Settings", "Inicio": "Home", "Añadir cuenta": "Add Account", "Sin conexión: solo tu nombre": "Offline: just your player name",
-      "Cancelar": "Cancel", "Aceptar": "OK", "Instalar": "Install", "Entendido": "Got it"}
+      "Cancelar": "Cancel", "Aceptar": "OK", "Instalar": "Install", "Entendido": "Got it", "Asistente": "Assistant", "Arranque del juego": "Game launch", "Mi teléfono": "My phone"}
 def tap(*words):
     words = [x for w in words for x in (w, EN.get(w)) if x]
     xml = tree()
@@ -48,6 +48,10 @@ if home:
     tap("Cuentas"); time.sleep(4); tap("Añadir cuenta"); time.sleep(3); shot("a_cuentas_menu")
     tap("Sin conexión: solo tu nombre"); time.sleep(3); shot("b_sin_conexion")
     adb("shell", "input", "keyevent", "4"); time.sleep(2); tap("Cancelar"); time.sleep(2); tap("Inicio"); time.sleep(3)
+    print("asistente", tap("Asistente")); time.sleep(3)
+    for n, w in [("c", "Arranque del juego"), ("d", "Mi teléfono")]:
+        tap(w); time.sleep(4); shot(f"{n}_asistente")
+    tap("Cerrar"); time.sleep(3)
     print("mods", tap("Mods")); time.sleep(20); shot("9_mods")
     x = tree(); open("capturas/mods.xml", "w").write(x)
     print("mods con error:", "Error al" in x or "Failed to" in x, "| Sodium visible:", "Sodium" in x)

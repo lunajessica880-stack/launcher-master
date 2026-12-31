@@ -19,6 +19,7 @@
 package com.movtery.zalithlauncher.ui.screens.main
 
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
+import com.movtery.zalithlauncher.ui.master.MasterAssistantDialog
 import com.movtery.zalithlauncher.ui.master.MasterMenuItem
 import com.movtery.zalithlauncher.ui.master.MasterSideMenu
 import com.movtery.zalithlauncher.ui.master.VoxelScenery
@@ -187,6 +188,8 @@ fun MainScreen(
                     .background(backgroundColor().copy(alpha = if (inLauncherScreen) 0.25f else 0.8f))
             )
         }
+        var showAssistant by remember { mutableStateOf(false) }
+        if (showAssistant) MasterAssistantDialog(onDismiss = { showAssistant = false })
         Row(modifier = Modifier.fillMaxSize()) {
         MasterSideMenu(
             expanded = inLauncherScreen,
@@ -242,6 +245,12 @@ fun MainScreen(
                             )
                         }
                     }
+                ),
+                MasterMenuItem(
+                    icon = painterResource(R.drawable.ic_help_outlined),
+                    text = stringResource(R.string.assistant_menu),
+                    selected = showAssistant,
+                    onClick = { showAssistant = true }
                 )
             )
         )
