@@ -1,0 +1,51 @@
+name: Modelos
+
+on:
+  push:
+    branches: [modelos]
+    paths:
+      - "modelos/**"
+      - ".github/workflows/modelos.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  Modelos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: "temurin"
+          java-version: "25"
+      - name: Traer el código original y poner los cambios
+        run: |
+          git init -q /tmp/ysm && cd /tmp/ysm
+          git fetch -q --depth 1 https://github.com/hongshaoluobotou/ModernYSM "$(cat "$GITHUB_WORKSPACE/modelos/ORIGEN")"
+          git checkout -q FETCH_HEAD
+          python3 "$GITHUB_WORKSPACE/modelos/aplicar.py" /tmp/ysm
+      - name: Compilar y probar
+        working-directory: /tmp/ysm
+        run: |
+          bash ./gradlew :fabric-26.4:build --console=plain --stacktrace
+          mkdir /tmp/jar && cp fabric-26.4/build/libs/openysm-*.jar /tmp/jar/ && rm -f /tmp/jar/*-sources.jar
+          mv /tmp/jar/*.jar "/tmp/jar/ModelosLauncherMaster-1.0.0+mc26.4.jar"; ls -l /tmp/jar; sha256sum /tmp/jar/*
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Modelos Launcher Master
+          path: /tmp/jar/*.jar
+      - name: Abrir el juego con el mod
+        run: |
+          sudo apt-get update -q && sudo apt-get install -qy xvfb xdotool imagemagick libgl1-mesa-dri mesa-vulkan-drivers >/dev/null
+          bash modelos/prueba.sh /tmp/ysm /tmp/c
+      - name: Guardar capturas
+        if: always()
+        run: |
+          [ -d /tmp/c ] || exit 0
+          cd /tmp/c; git init -q -b capturas-modelos
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add . && git commit -q -m "Capturas de $GITHUB_SHA"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" capturas-modelos
