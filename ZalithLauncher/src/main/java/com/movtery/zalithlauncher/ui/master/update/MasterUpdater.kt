@@ -109,8 +109,11 @@ object MasterUpdater {
             Logger.warning(TAG, "Could not check for updates", e)
             return
         }
-        store.putLong(LAST_CHECK, System.currentTimeMillis())
-        if (release == null || store.getString(SKIPPED, "") == release.version) return
+        if (release == null || store.getString(SKIPPED, "") == release.version) {
+            //Con una versión pendiente se vuelve a avisar en cada inicio
+            store.putLong(LAST_CHECK, System.currentTimeMillis())
+            return
+        }
 
         if (isUsingMobileData(context)) _state.value = UpdateState.Available(release)
         else download(release)

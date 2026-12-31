@@ -303,7 +303,7 @@ private fun RewardCard(level: Int, reward: PassReward, unlocked: Boolean, data: 
                     text = stringResource(
                         if (reward is PassReward.Title && data.titleId == reward.id) R.string.pass_remove else R.string.pass_use
                     ),
-                    color = scheme.onPrimary,
+                    color = Color.White,
                     fontWeight = FontWeight.Bold
                 )
             }

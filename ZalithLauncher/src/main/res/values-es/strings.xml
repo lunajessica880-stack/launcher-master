@@ -1089,7 +1089,7 @@
     <string name="master_menu_accounts">Cuentas</string>
     <string name="master_welcome_back">Bienvenido de vuelta,</string>
     <string name="master_player">Jugador</string>
-    <string name="master_play_now">Jugar ahora</string>
+    <string name="master_play_now">Jugar</string>
     <string name="master_install_version">Instalar una versión</string>
     <string name="master_your_versions">Tus versiones</string>
     <string name="master_see_all">Ver todas</string>
@@ -1256,4 +1256,26 @@
     <string name="update_later">Después</string>
     <string name="update_install">Instalar</string>
     <string name="update_download">Descargar</string>
+    <string name="master_theme_anime">Anime Blue</string>
+    <string name="home_slogan">Juega sin límites</string>
+    <string name="home_options">Opciones</string>
+    <string name="home_themes">Estilo de temas</string>
+    <string name="home_theme_active">En uso</string>
+    <string name="home_theme_tap">Toca para ponerlo</string>
+    <string name="home_players">Tus jugadores</string>
+    <string name="home_player_active">Juegas con este</string>
+    <string name="home_player_use">Usar</string>
+    <string name="home_player_add">Agregar jugador</string>
+    <string name="home_quick">Configuraciones rápidas</string>
+    <string name="home_version">Versión</string>
+    <string name="home_none">Ninguna</string>
+    <string name="home_auto_java">Java automático</string>
+    <string name="home_fullscreen">Pantalla completa</string>
+    <string name="home_stable">Rendimiento estable</string>
+    <string name="home_fps">Máximos FPS de pantalla</string>
+    <string name="home_reset">Restablecer</string>
+    <string name="home_ready">Listo para jugar</string>
+    <string name="home_need_version">Instala una versión para jugar</string>
+    <string name="home_online">Conectado a internet</string>
+    <string name="home_offline">Sin internet</string>
 </resources>

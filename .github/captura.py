@@ -1,5 +1,6 @@
 """Abre Launcher Master en el emulador, recorre las pantallas y guarda capturas."""
-import re, subprocess, sys, time, glob, os
+import re, subprocess, sys, time, glob, os, functools
+print = functools.partial(print, flush=True)
 PKG = "com.launchermaster.app.debug"
 os.makedirs("capturas", exist_ok=True)
 def adb(*a, **k): return subprocess.run(["adb", *a], capture_output=True, timeout=120, **k)
@@ -32,13 +33,22 @@ time.sleep(15); shot("0_bienvenida")
 home = False
 for i in range(45):
     xml = tree()
-    if any(x in xml for x in ("Jugar ahora", "Instalar una versi", "Play now", "Install a version")): home = True; break
+    if any(x in xml for x in ("Opciones", "Options")): home = True; break
     tap("Aceptar", "Allow", "Permitir", "Cerrar", "Entendido", "Iniciar", "Comenzar", "Empezar", "Start", "Instalar", "Siguiente", "Retry", "Reintentar", "Wait")
     time.sleep(8); shot(f"paso_{i:02d}") if i % 5 == 0 else None
 time.sleep(4); shot("1_inicio")
+for n in "bc": adb("shell", "input", "swipe", "1300", "800", "1300", "300", "600"); time.sleep(2); shot("1_inicio_" + n)
+for _ in range(3): adb("shell", "input", "swipe", "1300", "300", "1300", "850", "400"); time.sleep(1)
 open("capturas/arbol.xml", "w").write(tree())
+def baja(n=1):
+    for _ in range(n): adb("shell", "input", "swipe", "1300", "800", "1300", "350", "500"); time.sleep(1)
+def busca(w):
+    for _ in range(5):
+        if tap(w): return True
+        baja()
+    return False
 if home:
-    if tap("Estudio de temas"):
+    if busca("Estudio de temas"):
         time.sleep(3); shot("2_estudio")
         tap("Lava"); time.sleep(3); shot("3_estudio_lava")
         tap("Cerrar"); time.sleep(2); shot("4_inicio_lava")
@@ -58,7 +68,7 @@ if home:
     tap("Hazlo tú"); time.sleep(5); shot("h_auto_sin_version"); tap("Cerrar"); time.sleep(2); tap("Asistente"); time.sleep(3)
     print("guia", tap("Guíame para poner mods")); time.sleep(4); shot("e_guia")
     tap("Llévame"); time.sleep(8); shot("f_guia_llevame"); tap("Cerrar la guía"); time.sleep(2); tap("Inicio"); time.sleep(3)
-    print("mods", tap("Mods")); time.sleep(20); shot("9_mods")
+    print("mods", busca("Mods")); time.sleep(20); shot("9_mods")
     x = tree(); open("capturas/mods.xml", "w").write(x)
     print("mods con error:", "Error al" in x or "Failed to" in x, "| Sodium visible:", "Sodium" in x)
 # Recorrido completo del modo automático: Minecraft sin mods -> Fabric + Sodium
@@ -72,7 +82,9 @@ def automatico():
     print("1.21.11", tap("1.21.11")); time.sleep(10); shot("j_version")
     print("instalar", tap("Instalar"))
     listo = False
+    fin_t = time.time() + 14 * 60
     for i in range(70):
+        if time.time() > fin_t: break
         if has("Installation Successful", "Instalación exitosa", "successfully installed", "se ha instalado"): listo = True; break
         tap("Usar de cualquier forma", "Anyway", "Proceed Anyway", "Ignore", "Ignorar"); time.sleep(7)
         if i % 15 == 0: shot(f"k_instalando_{i:02d}")
@@ -83,7 +95,9 @@ def automatico():
     if not has("Do it for me", "Hazlo tú"): adb("shell", "input", "keyevent", "4"); time.sleep(2)
     print("empezar", tap("Hazlo tú")); time.sleep(12); shot("n_auto_trabajando")
     fin = False
+    fin_t = time.time() + 12 * 60
     for i in range(70):
+        if time.time() > fin_t: break
         if has("Version ready", "Versión lista", "I could not finish", "No pude terminar"): fin = True; break
         time.sleep(7)
     shot("o_auto_resultado"); print("automático terminó", fin); time.sleep(40); tap("Cerrar"); time.sleep(4); shot("p_inicio_final")

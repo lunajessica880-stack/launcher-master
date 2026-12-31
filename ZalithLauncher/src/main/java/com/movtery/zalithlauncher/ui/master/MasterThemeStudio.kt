@@ -60,9 +60,11 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.setting.LauncherSettings
+import com.movtery.zalithlauncher.setting.launcherMMKV
 import com.movtery.zalithlauncher.ui.theme.ColorThemeType
 
 enum class MasterTheme(val nameRes: Int, val color: Int) {
+    AnimeBlue(R.string.master_theme_anime, 0xFF1F7BFF.toInt()),
     Sea(R.string.master_theme_sea, 0xFF19B5D8.toInt()),
     Lava(R.string.master_theme_lava, 0xFFFF7A1A.toInt()),
     Forest(R.string.master_theme_forest, 0xFF4FBF5F.toInt()),
@@ -71,7 +73,15 @@ enum class MasterTheme(val nameRes: Int, val color: Int) {
     Gold(R.string.master_theme_gold, 0xFFFFC83D.toInt())
 }
 
-private fun saveColor(color: Int) {
+/** Pone una vez el estilo neón al actualizar; después manda lo que elija la persona */
+fun applyNeonStyleOnce() {
+    val store = launcherMMKV()
+    if (store.getBoolean("master_neon_applied", false)) return
+    store.putBoolean("master_neon_applied", true)
+    saveColor(MasterTheme.AnimeBlue.color)
+}
+
+internal fun saveColor(color: Int) {
     LauncherSettings.launcherCustomColor.save(color)
     LauncherSettings.launcherColorTheme.save(ColorThemeType.CUSTOM)
 }
@@ -177,7 +187,7 @@ fun MasterThemeStudio(onDismiss: () -> Unit) {
                         ) {
                             Text(
                                 text = stringResource(R.string.main_launch_game),
-                                color = MaterialTheme.colorScheme.onPrimary,
+                                color = Color.White,
                                 fontWeight = FontWeight.Bold
                             )
                         }

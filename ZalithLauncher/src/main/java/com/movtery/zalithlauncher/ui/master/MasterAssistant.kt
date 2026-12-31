@@ -50,6 +50,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -340,7 +341,7 @@ fun MasterCrashAdvice(logFile: File) {
 @Composable
 private fun AssistantButton(icon: Int, text: Int, onClick: () -> Unit) {
     MasterButton(onClick = onClick) {
-        val color = MaterialTheme.colorScheme.onPrimary
+        val color = Color.White
         Icon(
             modifier = Modifier.size(20.dp),
             painter = painterResource(icon),
@@ -387,7 +388,7 @@ private fun AssistantAnswerCard(answer: AssistantAnswer) {
                     fix.apply()
                     fixed = true
                 }) {
-                    Text(stringResource(fix.labelRes), color = scheme.onPrimary, fontWeight = FontWeight.Bold)
+                    Text(stringResource(fix.labelRes), color = Color.White, fontWeight = FontWeight.Bold)
                 }
             }
         }

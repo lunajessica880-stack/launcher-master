@@ -27,7 +27,6 @@ import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -45,7 +44,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.shape.CutCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -61,6 +60,10 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.drawOutline
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.semantics.Role
@@ -69,21 +72,29 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.movtery.zalithlauncher.setting.LauncherSettings
+import com.movtery.zalithlauncher.ui.theme.ColorThemeType
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.floor
 import kotlin.math.sin
 
-private val ButtonShape = RoundedCornerShape(16.dp)
-val MasterCardShape = RoundedCornerShape(22.dp)
+//Esquinas cortadas, como un panel de videojuego
+private val ButtonShape = CutCornerShape(8.dp)
+val MasterCardShape = CutCornerShape(topStart = 14.dp, topEnd = 8.dp, bottomEnd = 14.dp, bottomStart = 8.dp)
+private val DeepNight = Color(0xFF030818)
 
-/** Degradado principal: del color del tema hacia su color terciario */
+/** Color neón del tema, sin aclarar: el que eligió la persona */
+@Composable
+fun masterNeon(): Color =
+    if (LauncherSettings.launcherColorTheme.state == ColorThemeType.CUSTOM) Color(LauncherSettings.launcherCustomColor.state)
+    else MaterialTheme.colorScheme.primary
+
+/** Fondo de botones: el neón oscurecido, para que el texto blanco siempre se lea */
 @Composable
 fun masterBrush(): Brush {
-    val scheme = MaterialTheme.colorScheme
-    return Brush.horizontalGradient(
-        listOf(scheme.primary, lerp(scheme.primary, scheme.tertiary, 0.65f))
-    )
+    val neon = masterNeon()
+    return Brush.verticalGradient(listOf(lerp(neon, DeepNight, 0.30f), lerp(neon, DeepNight, 0.62f)))
 }
 
 /** Tarjeta oscura translúcida con borde luminoso */
@@ -94,23 +105,14 @@ fun MasterCard(
     content: @Composable ColumnScope.() -> Unit
 ) {
     val scheme = MaterialTheme.colorScheme
+    val neon = masterNeon()
+    val panel = if (scheme.surface.luminance() < 0.5f) lerp(DeepNight, neon, 0.08f) else scheme.surfaceContainerLow
     Column(
         modifier = modifier
+            .neon(neon, MasterCardShape)
             .clip(MasterCardShape)
-            .background(scheme.surfaceContainerLow.copy(alpha = 0.84f))
-            .border(
-                BorderStroke(
-                    1.dp,
-                    Brush.linearGradient(
-                        listOf(
-                            scheme.primary.copy(alpha = 0.75f),
-                            scheme.primary.copy(alpha = 0.12f),
-                            scheme.tertiary.copy(alpha = 0.45f)
-                        )
-                    )
-                ),
-                MasterCardShape
-            )
+            .background(panel.copy(alpha = 0.88f))
+            .border(1.5.dp, neon, MasterCardShape)
             .then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier)
             .padding(14.dp),
         content = content
@@ -124,13 +126,13 @@ fun MasterButton(
     modifier: Modifier = Modifier,
     content: @Composable RowScope.() -> Unit
 ) {
-    val scheme = MaterialTheme.colorScheme
+    val neon = masterNeon()
     Row(
         modifier = modifier
-            .glow(scheme.primary)
+            .neon(neon, ButtonShape)
             .clip(ButtonShape)
             .background(masterBrush())
-            .border(1.dp, Color.White.copy(alpha = 0.35f), ButtonShape)
+            .border(2.dp, lerp(neon, Color.White, 0.45f), ButtonShape)
             .clickable(role = Role.Button, onClick = onClick)
             .heightIn(min = 48.dp)
             .padding(horizontal = 18.dp, vertical = 8.dp),
@@ -140,19 +142,35 @@ fun MasterButton(
     )
 }
 
-/** Halo dibujado con capas, sin desenfoque, para no gastar GPU */
-private fun Modifier.glow(color: Color): Modifier = drawWithCache {
-    val step = 2.5.dp.toPx()
-    val radius = 16.dp.toPx()
+/** Halo de neón: trazos anchos y transparentes, sin desenfoque, para no gastar GPU */
+fun Modifier.neon(color: Color, shape: Shape): Modifier = drawWithCache {
+    val outline = shape.createOutline(size, layoutDirection, this)
+    val strokes = listOf(9.dp to 0.08f, 6.dp to 0.12f, 3.5.dp to 0.20f).map { (width, alpha) -> Stroke(width.toPx()) to alpha }
     onDrawBehind {
-        for (i in 3 downTo 1) {
-            val grow = step * i
-            drawRoundRect(
-                color = color.copy(alpha = 0.10f),
-                topLeft = Offset(-grow, -grow),
-                size = Size(size.width + grow * 2, size.height + grow * 2),
-                cornerRadius = androidx.compose.ui.geometry.CornerRadius(radius + grow)
-            )
+        strokes.forEach { (stroke, alpha) -> drawOutline(outline, color, alpha = alpha, style = stroke) }
+    }
+}
+
+/** Corona original de Launcher Master */
+@Composable
+fun MasterCrown(modifier: Modifier = Modifier, color: Color = Color(0xFFFFCF3F)) {
+    Canvas(modifier = modifier) {
+        val w = size.width
+        val h = size.height
+        val crown = Path().apply {
+            moveTo(w * 0.14f, h * 0.76f)
+            lineTo(w * 0.04f, h * 0.30f)
+            lineTo(w * 0.29f, h * 0.50f)
+            lineTo(w * 0.50f, h * 0.10f)
+            lineTo(w * 0.71f, h * 0.50f)
+            lineTo(w * 0.96f, h * 0.30f)
+            lineTo(w * 0.86f, h * 0.76f)
+            close()
+        }
+        drawPath(crown, Brush.verticalGradient(listOf(lerp(color, Color.White, 0.45f), color)))
+        drawRect(lerp(color, Color.Black, 0.15f), Offset(w * 0.14f, h * 0.82f), Size(w * 0.72f, h * 0.12f))
+        listOf(0.04f to 0.28f, 0.50f to 0.09f, 0.96f to 0.28f).forEach { (x, y) ->
+            drawCircle(lerp(color, Color.White, 0.6f), h * 0.07f, Offset(w * x, h * y))
         }
     }
 }
@@ -173,6 +191,7 @@ fun MasterSideMenu(
 ) {
     val width by animateDpAsState(if (expanded) 148.dp else 64.dp, label = "MasterMenuWidth")
     val scheme = MaterialTheme.colorScheme
+    val neon = masterNeon()
 
     Column(
         modifier = modifier
@@ -185,21 +204,21 @@ fun MasterSideMenu(
     ) {
         items.forEach { item ->
             val content by animateColorAsState(
-                if (item.selected) scheme.onPrimary else scheme.onSurface,
+                if (item.selected) Color.White else scheme.onSurface,
                 label = "MasterMenuContent"
             )
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .then(if (item.selected) Modifier.glow(scheme.primary) else Modifier)
+                    .then(if (item.selected) Modifier.neon(neon, ButtonShape) else Modifier)
                     .clip(ButtonShape)
                     .then(
                         if (item.selected) Modifier.background(masterBrush())
                         else Modifier.background(scheme.surfaceContainerHigh.copy(alpha = 0.75f))
                     )
                     .border(
-                        1.dp,
-                        scheme.primary.copy(alpha = if (item.selected) 0.9f else 0.28f),
+                        if (item.selected) 2.dp else 1.dp,
+                        if (item.selected) lerp(neon, Color.White, 0.45f) else neon.copy(alpha = 0.35f),
                         ButtonShape
                     )
                     .semantics { selected = item.selected }

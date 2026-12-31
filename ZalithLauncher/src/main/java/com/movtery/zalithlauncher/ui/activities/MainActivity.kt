@@ -95,6 +95,7 @@ import com.movtery.zalithlauncher.utils.copyText
 import com.movtery.zalithlauncher.utils.device.VulkanCheckRequest
 import com.movtery.zalithlauncher.utils.festival.getTodayFestivals
 import com.movtery.zalithlauncher.utils.file.shareFile
+import com.movtery.zalithlauncher.ui.master.applyNeonStyleOnce
 import com.movtery.zalithlauncher.utils.isChinese
 import com.movtery.zalithlauncher.utils.logging.Logger
 import com.movtery.zalithlauncher.utils.network.openLink
@@ -229,6 +230,8 @@ class MainActivity : BaseAppCompatActivity() {
 
         //初始化通知管理（创建渠道）
         NotificationManager.initManager(this)
+
+        applyNeonStyleOnce()
 
         //Escoge el controlador Vulkan del teléfono cuando el incluido no admite su gráfica
         lifecycleScope.launch(Dispatchers.IO) {
