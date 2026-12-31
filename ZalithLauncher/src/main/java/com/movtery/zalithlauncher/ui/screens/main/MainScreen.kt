@@ -26,6 +26,7 @@ import com.movtery.zalithlauncher.ui.master.MasterModGuideBar
 import com.movtery.zalithlauncher.ui.master.MasterSideMenu
 import com.movtery.zalithlauncher.ui.master.VoxelScenery
 import com.movtery.zalithlauncher.ui.master.pass.MasterPassDialog
+import com.movtery.zalithlauncher.ui.master.update.MasterUpdateBar
 import com.movtery.zalithlauncher.ui.screens.content.MasterHomeScreen
 import com.movtery.zalithlauncher.ui.screens.content.FirstLoginMenu
 import androidx.compose.foundation.background
@@ -346,6 +347,8 @@ fun MainScreen(
                     changeTasksExpandedState()
                 }
             }
+
+            MasterUpdateBar()
 
             if (showModGuide) {
                 MasterModGuideBar(

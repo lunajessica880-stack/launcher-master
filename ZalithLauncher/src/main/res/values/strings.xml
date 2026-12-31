@@ -3484,4 +3484,12 @@
     <string name="pass_skin_night">Night traveler</string>
     <string name="pass_skin_lava">Lava guardian</string>
     <string name="pass_skin_cube">Cube master</string>
+    <string name="update_available">Version %s is available</string>
+    <string name="update_downloading">Downloading version %s…</string>
+    <string name="update_ready">Version %s is ready to install</string>
+    <string name="update_failed">I could not download version %s</string>
+    <string name="update_skip">Skip this one</string>
+    <string name="update_later">Later</string>
+    <string name="update_install">Install</string>
+    <string name="update_download">Download</string>
 </resources>

@@ -176,7 +176,8 @@ fun File.ensureDirectory(): File {
     if (exists()) {
         if (!canWrite()) throw IOException("Target directory is not writable, path = $this")
     } else {
-        if (!mkdirs()) throw IOException("Unable to create target directory, path = $this")
+        // Otra tarea puede crear la misma carpeta al mismo tiempo: eso no es un error
+        if (!mkdirs() && !isDirectory) throw IOException("Unable to create target directory, path = $this")
     }
     return this
 }

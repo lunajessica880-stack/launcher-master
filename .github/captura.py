@@ -33,7 +33,7 @@ home = False
 for i in range(45):
     xml = tree()
     if any(x in xml for x in ("Jugar ahora", "Instalar una versi", "Play now", "Install a version")): home = True; break
-    tap("Aceptar", "Allow", "Permitir", "Cerrar", "Entendido", "Iniciar", "Comenzar", "Empezar", "Start", "Instalar", "Siguiente", "Wait")
+    tap("Aceptar", "Allow", "Permitir", "Cerrar", "Entendido", "Iniciar", "Comenzar", "Empezar", "Start", "Instalar", "Siguiente", "Retry", "Reintentar", "Wait")
     time.sleep(8); shot(f"paso_{i:02d}") if i % 5 == 0 else None
 time.sleep(4); shot("1_inicio")
 open("capturas/arbol.xml", "w").write(tree())
@@ -94,5 +94,7 @@ try:
 except Exception as e: print("PARO", repr(e))
 log = adb("logcat", "-d", "-v", "brief").stdout.decode("utf8", "replace")
 crash = [l for l in log.splitlines() if l.startswith("E/AndroidRuntime") or "ANR in " + PKG in l]
-open("capturas/errores.txt", "w").write("\n".join(crash) or "sin cierres inesperados\n")
+errs = [l for l in log.splitlines() if l.startswith("E/AppLog")][:200]
+open("capturas/errores.txt", "w").write(("\n".join(crash) or "sin cierres inesperados") + "\n--- errores de la app\n" + "\n".join(errs) + "\n")
 print("inicio:", home, "| cierres:", len(crash))
+if not home or crash: sys.exit("La app no llegó al inicio o se cerró sola")

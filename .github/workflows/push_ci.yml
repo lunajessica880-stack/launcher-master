@@ -33,7 +33,7 @@ jobs:
           echo "ANDROID_NDK_HOME=$(ls -d "$ANDROID_HOME"/ndk/* | sort -V | tail -1)" >> "$GITHUB_ENV"
           export ANDROID_NDK_HOME=$(ls -d "$ANDROID_HOME"/ndk/* | sort -V | tail -1)
           chmod +x gradlew
-          ./gradlew ZalithLauncher:assembleDebug ZalithLauncher:testDebugUnitTest --tests "*LogDoctorTest" --tests "*ModGuideStepTest" --tests "*AutoModsTest" --tests "*PassRulesTest" -Darch=x86_64
+          ./gradlew ZalithLauncher:assembleDebug ZalithLauncher:testDebugUnitTest --tests "*LogDoctorTest" --tests "*ModGuideStepTest" --tests "*AutoModsTest" --tests "*PassRulesTest" --tests "*UpdateRulesTest" -Darch=x86_64
       - name: Liberar espacio
         run: |
           mkdir -p /tmp/apk && cp ZalithLauncher/build/outputs/apk/debug/*.apk /tmp/apk/
@@ -65,3 +65,26 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add . && git commit -q -m "Capturas de $GITHUB_SHA"
           git push -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" capturas
+
+  # Con el repositorio público, publica la APK para que la app se actualice sola
+  Publicar:
+    needs: [Build, Capturas]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v7
+        with:
+          name: debug apk (arm64)
+          path: apk
+      - name: Publicar versión
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(gh api "repos/$GITHUB_REPOSITORY" --jq .private)" != "false" ]; then echo "Repositorio privado: no se publica"; exit 0; fi
+          v=$(sed -n 's/^launcher_version_name=//p' ZalithLauncher/gradle.properties)
+          if gh release view "v$v" >/dev/null 2>&1; then echo "v$v ya existe"; exit 0; fi
+          mv apk/*.apk "LauncherMaster-$v.apk"
+          gh release create "v$v" "LauncherMaster-$v.apk" --target "$GITHUB_SHA" --title "Launcher Master $v" --notes "$(git log -1 --format=%s | sed 's/^[^:]*: //')"
