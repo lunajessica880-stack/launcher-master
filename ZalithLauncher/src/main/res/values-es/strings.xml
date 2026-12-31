@@ -1083,4 +1083,28 @@
     <string name="game_vulkan_check_dep_optional">Opcional:</string>
     <!-- Notice required for modified versions -->
     <string name="unofficial_modified_notice">Versión modificada no oficial de Zalith Launcher 2</string>
+    <string name="master_menu_home">Inicio</string>
+    <string name="master_menu_versions">Versiones</string>
+    <string name="master_menu_downloads">Descargas</string>
+    <string name="master_menu_accounts">Cuentas</string>
+    <string name="master_welcome_back">Bienvenido de vuelta,</string>
+    <string name="master_player">Jugador</string>
+    <string name="master_play_now">Jugar ahora</string>
+    <string name="master_install_version">Instalar una versión</string>
+    <string name="master_your_versions">Tus versiones</string>
+    <string name="master_see_all">Ver todas</string>
+    <string name="master_mods">Mods</string>
+    <string name="master_textures">Texturas</string>
+    <string name="master_my_cards">Mis tarjetas</string>
+    <string name="master_back_home">Volver al inicio</string>
+    <string name="master_theme_studio">Estudio de temas</string>
+    <string name="master_theme_hue">Tono</string>
+    <string name="master_theme_saturation">Saturación</string>
+    <string name="master_theme_brightness">Brillo</string>
+    <string name="master_theme_sea">Mar</string>
+    <string name="master_theme_lava">Lava</string>
+    <string name="master_theme_forest">Bosque</string>
+    <string name="master_theme_night">Noche</string>
+    <string name="master_theme_berry">Mora</string>
+    <string name="master_theme_gold">Oro</string>
 </resources>

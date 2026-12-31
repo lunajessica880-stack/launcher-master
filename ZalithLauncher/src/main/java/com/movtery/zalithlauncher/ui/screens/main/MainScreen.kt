@@ -19,6 +19,12 @@
 package com.movtery.zalithlauncher.ui.screens.main
 
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
+import com.movtery.zalithlauncher.ui.master.MasterMenuItem
+import com.movtery.zalithlauncher.ui.master.MasterSideMenu
+import com.movtery.zalithlauncher.ui.master.VoxelScenery
+import com.movtery.zalithlauncher.ui.screens.content.MasterHomeScreen
+import com.movtery.zalithlauncher.ui.screens.content.FirstLoginMenu
+import androidx.compose.foundation.background
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.fadeIn
@@ -87,7 +93,6 @@ import com.movtery.zalithlauncher.ui.androidText
 import com.movtery.zalithlauncher.ui.components.BackgroundCard
 import com.movtery.zalithlauncher.ui.components.CardTitleLayout
 import com.movtery.zalithlauncher.ui.components.TextRailItem
-import com.movtery.zalithlauncher.ui.guide.sendStartGuideOnce
 import com.movtery.zalithlauncher.ui.screens.BackStackNavKey
 import com.movtery.zalithlauncher.ui.screens.NavStateHost
 import com.movtery.zalithlauncher.ui.screens.NestedNavDisplay
@@ -97,7 +102,6 @@ import com.movtery.zalithlauncher.ui.screens.TitledNavKey
 import com.movtery.zalithlauncher.ui.screens.content.AccountManageScreen
 import com.movtery.zalithlauncher.ui.screens.content.DownloadScreen
 import com.movtery.zalithlauncher.ui.screens.content.FileSelectorScreen
-import com.movtery.zalithlauncher.ui.screens.content.LauncherScreen
 import com.movtery.zalithlauncher.ui.screens.content.LicenseScreen
 import com.movtery.zalithlauncher.ui.screens.content.LogViewScreen
 import com.movtery.zalithlauncher.ui.screens.content.MultiplayerScreen
@@ -174,9 +178,77 @@ fun MainScreen(
         color = backgroundColor,
         contentColor = onBackgroundColor()
     ) {
+        if (!isBackgroundValid) {
+            //Fondo propio de Launcher Master; se oscurece fuera del inicio para leer mejor
+            VoxelScenery(Modifier.fillMaxSize())
+            Box(
+                Modifier
+                    .fillMaxSize()
+                    .background(backgroundColor().copy(alpha = if (inLauncherScreen) 0.25f else 0.8f))
+            )
+        }
+        Row(modifier = Modifier.fillMaxSize()) {
+        MasterSideMenu(
+            expanded = inLauncherScreen,
+            items = listOf(
+                MasterMenuItem(
+                    icon = painterResource(R.drawable.ic_home_filled),
+                    text = stringResource(R.string.master_menu_home),
+                    selected = inLauncherScreen,
+                    onClick = { if (!inLauncherScreen) toMainScreen() }
+                ),
+                MasterMenuItem(
+                    icon = painterResource(R.drawable.ic_box),
+                    text = stringResource(R.string.master_menu_versions),
+                    selected = mainScreenKey is NormalNavKey.VersionsManager,
+                    onClick = {
+                        if (mainScreenKey !is NormalNavKey.VersionsManager) {
+                            screenBackStackModel.mainScreen.clearWith(NormalNavKey.LauncherMain)
+                            screenBackStackModel.mainScreen.navigateTo(NormalNavKey.VersionsManager)
+                        }
+                    }
+                ),
+                MasterMenuItem(
+                    icon = painterResource(R.drawable.ic_download_2_filled),
+                    text = stringResource(R.string.master_menu_downloads),
+                    selected = mainScreenKey is NestedNavKey.Download,
+                    onClick = {
+                        if (mainScreenKey !is NestedNavKey.Download) screenBackStackModel.navigateToDownload()
+                    }
+                ),
+                MasterMenuItem(
+                    icon = painterResource(R.drawable.ic_person_filled),
+                    text = stringResource(R.string.master_menu_accounts),
+                    selected = mainScreenKey is NestedNavKey.AccountManager,
+                    onClick = {
+                        if (mainScreenKey !is NestedNavKey.AccountManager) {
+                            screenBackStackModel.mainScreen.clearWith(NormalNavKey.LauncherMain)
+                            screenBackStackModel.mainScreen.navigateTo(
+                                screenKey = NestedNavKey.AccountManager(FirstLoginMenu.NONE),
+                                useClassEquality = true
+                            )
+                        }
+                    }
+                ),
+                MasterMenuItem(
+                    icon = painterResource(R.drawable.ic_settings_filled),
+                    text = stringResource(R.string.generic_setting),
+                    selected = mainScreenKey is NestedNavKey.Settings,
+                    onClick = {
+                        if (mainScreenKey !is NestedNavKey.Settings) {
+                            screenBackStackModel.mainScreen.removeAndNavigateTo(
+                                removes = screenBackStackModel.clearBeforeNavKeys,
+                                screenKey = screenBackStackModel.settingsScreen
+                            )
+                        }
+                    }
+                )
+            )
+        )
         Column(
             modifier = Modifier
-                .fillMaxSize()
+                .weight(1f)
+                .fillMaxHeight()
         ) {
             TopBar(
                 modifier = Modifier
@@ -191,15 +263,6 @@ fun MainScreen(
                     screenBackStackModel.mainScreen.backStack.removeFirstOrNull()
                 },
                 toMainScreen = toMainScreen,
-                toSettingsScreen = {
-                    screenBackStackModel.mainScreen.removeAndNavigateTo(
-                        removes = screenBackStackModel.clearBeforeNavKeys,
-                        screenKey = screenBackStackModel.settingsScreen
-                    )
-                },
-                toDownloadScreen = {
-                    screenBackStackModel.navigateToDownload()
-                },
                 toMultiplayerScreen = {
                     screenBackStackModel.mainScreen.removeAndNavigateTo(
                         removes = screenBackStackModel.clearBeforeNavKeys,
@@ -247,6 +310,7 @@ fun MainScreen(
                 }
             }
         }
+        }
     }
 }
 
@@ -260,8 +324,6 @@ private fun <E: TitledNavKey> TopBar(
     contentColor: Color,
     onScreenBack: () -> Unit,
     toMainScreen: () -> Unit,
-    toSettingsScreen: () -> Unit,
-    toDownloadScreen: () -> Unit,
     toMultiplayerScreen: () -> Unit,
     openFileManager: () -> Unit,
     changeExpandedState: () -> Unit,
@@ -269,8 +331,6 @@ private fun <E: TitledNavKey> TopBar(
     val festivals = LocalFestivals.current
 
     val inMultiplayerScreen = mainScreenKey is NormalNavKey.Multiplayer
-    val inDownloadScreen = mainScreenKey is NestedNavKey.Download
-    val inSettingsScreen = mainScreenKey is NestedNavKey.Settings
 
     CompositionLocalProvider(
         LocalContentColor provides contentColor
@@ -422,24 +482,6 @@ private fun <E: TitledNavKey> TopBar(
                         if (!inMultiplayerScreen) toMultiplayerScreen()
                     },
                 )
-
-                TopBarRailItem(
-                    selected = inDownloadScreen,
-                    painter = painterResource(R.drawable.ic_download_2_filled),
-                    text = stringResource(R.string.generic_download),
-                    onClick = {
-                        if (!inDownloadScreen) toDownloadScreen()
-                    },
-                )
-
-                TopBarRailItem(
-                    selected = inSettingsScreen,
-                    painter = painterResource(R.drawable.ic_settings_filled),
-                    text = stringResource(R.string.generic_setting),
-                    onClick = {
-                        if (!inSettingsScreen) toSettingsScreen()
-                    },
-                )
             }
         }
     }
@@ -525,7 +567,7 @@ private fun NavigationUI(
             popTransitionSpec = rememberTransitionSpec(),
             entryProvider = entryProvider {
                 entry<NormalNavKey.LauncherMain> {
-                    LauncherScreen(
+                    MasterHomeScreen(
                         backStackViewModel = screenBackStackModel,
                         navigateToVersions = navigateToVersions,
                         onLaunchGame = { version ->
@@ -546,9 +588,6 @@ private fun NavigationUI(
                         },
                         onOpenLink = {
                             eventViewModel.sendEvent(EventViewModel.Event.OpenLink(it))
-                        },
-                        startGuideOnce = { keys ->
-                            eventViewModel.sendStartGuideOnce(keys)
                         }
                     )
                 }

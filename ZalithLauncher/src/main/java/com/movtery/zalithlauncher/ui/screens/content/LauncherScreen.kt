@@ -267,7 +267,7 @@ fun LauncherScreen(
 }
 
 @Composable
-private fun ContentMenu(
+internal fun ContentMenu(
     isVisible: Boolean,
     onLaunchGame: (Version) -> Unit,
     onQuickPlayServer: (Version?, String) -> Unit,
@@ -499,7 +499,7 @@ private fun VersionsContent(
 }
 
 @Composable
-private fun PetModelContent(
+internal fun PetModelContent(
     dockedSide: ActionMenuSide,
     modifier: Modifier = Modifier,
 ) {

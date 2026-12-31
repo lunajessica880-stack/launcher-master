@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.game
 
+import com.movtery.zalithlauncher.ui.master.MasterLoadingCube
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -931,8 +932,10 @@ private fun GameInfoBox(
                         .padding(start = 16.dp),
                     horizontalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
-                    LoadingIndicator(
-                        modifier = Modifier.align(Alignment.CenterVertically)
+                    MasterLoadingCube(
+                        modifier = Modifier
+                            .align(Alignment.CenterVertically)
+                            .size(96.dp)
                     )
 
                     //提示信息

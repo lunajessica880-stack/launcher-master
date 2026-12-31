@@ -3321,4 +3321,28 @@
     <string name="note_weaver_damping">Damping</string>
     <!-- Notice required for modified versions -->
     <string name="unofficial_modified_notice">Unofficial modified version of Zalith Launcher 2</string>
+    <string name="master_menu_home">Home</string>
+    <string name="master_menu_versions">Versions</string>
+    <string name="master_menu_downloads">Downloads</string>
+    <string name="master_menu_accounts">Accounts</string>
+    <string name="master_welcome_back">Welcome back,</string>
+    <string name="master_player">Player</string>
+    <string name="master_play_now">Play now</string>
+    <string name="master_install_version">Install a version</string>
+    <string name="master_your_versions">Your versions</string>
+    <string name="master_see_all">See all</string>
+    <string name="master_mods">Mods</string>
+    <string name="master_textures">Textures</string>
+    <string name="master_my_cards">My cards</string>
+    <string name="master_back_home">Back to home</string>
+    <string name="master_theme_studio">Theme studio</string>
+    <string name="master_theme_hue">Hue</string>
+    <string name="master_theme_saturation">Saturation</string>
+    <string name="master_theme_brightness">Brightness</string>
+    <string name="master_theme_sea">Sea</string>
+    <string name="master_theme_lava">Lava</string>
+    <string name="master_theme_forest">Forest</string>
+    <string name="master_theme_night">Night</string>
+    <string name="master_theme_berry">Berry</string>
+    <string name="master_theme_gold">Gold</string>
 </resources>
