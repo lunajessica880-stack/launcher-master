@@ -11,7 +11,7 @@ def tree():
     return adb("shell", "cat", "/sdcard/ui.xml").stdout.decode("utf8", "replace")
 EN = {"Estudio de temas": "Theme studio", "Cerrar": "Close", "Versiones": "Versions", "Descargas": "Downloads", "Cuentas": "Accounts",
       "Ajustes": "Settings", "Inicio": "Home", "Añadir cuenta": "Add Account", "Sin conexión: solo tu nombre": "Offline: just your player name",
-      "Cancelar": "Cancel", "Aceptar": "OK", "Instalar": "Install", "Entendido": "Got it", "Asistente": "Assistant", "Arranque del juego": "Game launch", "Mi teléfono": "My phone", "Guíame para poner mods": "Guide me to add mods", "Llévame": "Take me there", "Poner mods automático": "Add mods automatically", "Hazlo tú": "Do it for me", "Pase": "Pass", "Buscar tema…": "Search theme…", "Cerrar la guía": "Close guide"}
+      "Cancelar": "Cancel", "Aceptar": "OK", "Instalar": "Install", "Entendido": "Got it", "Asistente": "Assistant", "Arranque del juego": "Game launch", "Mi teléfono": "My phone", "Guíame para poner mods": "Guide me to add mods", "Llévame": "Take me there", "Poner mods automático": "Add mods automatically", "Hazlo tú": "Do it for me", "Pase": "Pass", "Terror": "Horror", "Mi cuenta": "My account", "Crear cuenta": "Create account", "Cerrar la guía": "Close guide"}
 def tap(*words):
     words = [x for w in words for x in (w, EN.get(w)) if x]
     xml = tree()
@@ -48,11 +48,13 @@ def busca(w):
         baja()
     return False
 def galeria():
-    if not busca("Buscar tema…"): print("galeria", False); return
-    adb("shell", "input", "text", "dragon"); time.sleep(4); shot("t_galeria_busqueda")
-    print("tema", tap("Dragón Azul")); time.sleep(4); shot("t_tema_puesto")
+    if not busca("Terror"): print("galeria", False); return
+    time.sleep(3); baja(); time.sleep(2); shot("t_galeria")
+    print("tema", tap("Luna de Sangre")); time.sleep(4); shot("t_tema_puesto")
     for _ in range(4): adb("shell", "input", "swipe", "1300", "300", "1300", "850", "400"); time.sleep(1)
-    shot("t_inicio_dragon")
+    shot("t_inicio_tema")
+    print("cuenta", tap("Mi cuenta")); time.sleep(4); shot("u_cuenta")
+    print("crear", tap("Crear cuenta")); time.sleep(3); shot("u_cuenta_crear"); tap("Cerrar"); time.sleep(2)
 if home:
     galeria()
     if busca("Estudio de temas"):

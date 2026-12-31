@@ -29,6 +29,7 @@ import androidx.compose.ui.layout.ContentScale
 import coil3.compose.AsyncImage
 import com.movtery.zalithlauncher.ui.master.ThemeCatalog
 import com.movtery.zalithlauncher.ui.master.VoxelScenery
+import com.movtery.zalithlauncher.ui.master.account.CloudAccountDialog
 import com.movtery.zalithlauncher.ui.master.pass.MasterPassDialog
 import com.movtery.zalithlauncher.ui.master.update.MasterUpdateBar
 import com.movtery.zalithlauncher.ui.screens.content.MasterHomeScreen
@@ -225,6 +226,8 @@ fun MainScreen(
         )
         var showPass by rememberSaveable { mutableStateOf(false) }
         if (showPass) MasterPassDialog(onDismiss = { showPass = false })
+        var showCloud by rememberSaveable { mutableStateOf(false) }
+        if (showCloud) CloudAccountDialog(onDismiss = { showCloud = false })
         if (showAutoMods) AutoModsDialog(
             onDismiss = { showAutoMods = false },
             submitError = submitError
@@ -290,6 +293,12 @@ fun MainScreen(
                     text = stringResource(R.string.pass_menu),
                     selected = showPass,
                     onClick = { showPass = true }
+                ),
+                MasterMenuItem(
+                    icon = painterResource(R.drawable.ic_group_filled),
+                    text = stringResource(R.string.cloud_title),
+                    selected = showCloud,
+                    onClick = { showCloud = true }
                 ),
                 MasterMenuItem(
                     icon = painterResource(R.drawable.ic_help_outlined),
