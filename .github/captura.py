@@ -10,7 +10,7 @@ def tree():
     return adb("shell", "cat", "/sdcard/ui.xml").stdout.decode("utf8", "replace")
 EN = {"Estudio de temas": "Theme studio", "Cerrar": "Close", "Versiones": "Versions", "Descargas": "Downloads", "Cuentas": "Accounts",
       "Ajustes": "Settings", "Inicio": "Home", "Añadir cuenta": "Add Account", "Sin conexión: solo tu nombre": "Offline: just your player name",
-      "Cancelar": "Cancel", "Aceptar": "OK", "Instalar": "Install", "Entendido": "Got it", "Asistente": "Assistant", "Arranque del juego": "Game launch", "Mi teléfono": "My phone", "Guíame para poner mods": "Guide me to add mods", "Llévame": "Take me there", "Cerrar la guía": "Close guide"}
+      "Cancelar": "Cancel", "Aceptar": "OK", "Instalar": "Install", "Entendido": "Got it", "Asistente": "Assistant", "Arranque del juego": "Game launch", "Mi teléfono": "My phone", "Guíame para poner mods": "Guide me to add mods", "Llévame": "Take me there", "Poner mods automático": "Add mods automatically", "Hazlo tú": "Do it for me", "Cerrar la guía": "Close guide"}
 def tap(*words):
     words = [x for w in words for x in (w, EN.get(w)) if x]
     xml = tree()
@@ -51,11 +51,44 @@ if home:
     print("asistente", tap("Asistente")); time.sleep(3)
     for n, w in [("c", "Arranque del juego"), ("d", "Mi teléfono")]:
         tap(w); time.sleep(4); shot(f"{n}_asistente")
+    print("automatico", tap("Poner mods automático")); time.sleep(3); shot("g_auto")
+    tap("Hazlo tú"); time.sleep(5); shot("h_auto_sin_version"); tap("Cerrar"); time.sleep(2); tap("Asistente"); time.sleep(3)
     print("guia", tap("Guíame para poner mods")); time.sleep(4); shot("e_guia")
     tap("Llévame"); time.sleep(8); shot("f_guia_llevame"); tap("Cerrar la guía"); time.sleep(2); tap("Inicio"); time.sleep(3)
     print("mods", tap("Mods")); time.sleep(20); shot("9_mods")
     x = tree(); open("capturas/mods.xml", "w").write(x)
     print("mods con error:", "Error al" in x or "Failed to" in x, "| Sodium visible:", "Sodium" in x)
+# Recorrido completo del modo automático: Minecraft sin mods -> Fabric + Sodium
+def has(*w):
+    x = tree(); return any('"%s"' % y in x or y in x for y in w)
+def automatico():
+    tap("Cerrar"); tap("Inicio"); time.sleep(3); tap("Descargas"); time.sleep(8)
+    for _ in range(12):
+        if 'text="1.21.11"' in tree(): break
+        adb("shell", "input", "swipe", "1300", "800", "1300", "450", "600"); time.sleep(2)
+    print("1.21.11", tap("1.21.11")); time.sleep(10); shot("j_version")
+    print("instalar", tap("Instalar"))
+    listo = False
+    for i in range(70):
+        if has("Installation Successful", "Instalación exitosa", "successfully installed", "se ha instalado"): listo = True; break
+        tap("Usar de cualquier forma", "Anyway", "Proceed Anyway", "Ignore", "Ignorar"); time.sleep(7)
+        if i % 15 == 0: shot(f"k_instalando_{i:02d}")
+    print("vanilla lista", listo); shot("l_vanilla"); tap("Confirm", "Confirmar", "Entendido"); time.sleep(3)
+    tap("Inicio"); time.sleep(4); tap("Asistente"); time.sleep(3); tap("Poner mods automático"); time.sleep(3)
+    tap("Which mods do you want? (optional)", "¿Qué mods quieres? (opcional)"); time.sleep(3)
+    adb("shell", "input", "text", "Sodium"); time.sleep(2); adb("shell", "input", "keyevent", "111"); time.sleep(2); shot("m_auto_escrito")
+    if not has("Do it for me", "Hazlo tú"): adb("shell", "input", "keyevent", "4"); time.sleep(2)
+    print("empezar", tap("Hazlo tú")); time.sleep(12); shot("n_auto_trabajando")
+    fin = False
+    for i in range(70):
+        if has("Version ready", "Versión lista", "I could not finish", "No pude terminar"): fin = True; break
+        time.sleep(7)
+    shot("o_auto_resultado"); print("automático terminó", fin); time.sleep(40); tap("Cerrar"); time.sleep(4); shot("p_inicio_final")
+    print(adb("shell", "find /sdcard/Android/data/%s -path '*mods*' -name '*.jar'" % PKG).stdout.decode())
+    tap("Asistente"); time.sleep(3); tap("Mods"); time.sleep(6); shot("q_revision_mods")
+try:
+    if home: automatico()
+except Exception as e: print("PARO", repr(e))
 log = adb("logcat", "-d", "-v", "brief").stdout.decode("utf8", "replace")
 crash = [l for l in log.splitlines() if l.startswith("E/AndroidRuntime") or "ANR in " + PKG in l]
 open("capturas/errores.txt", "w").write("\n".join(crash) or "sin cierres inesperados\n")

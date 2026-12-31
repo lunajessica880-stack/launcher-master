@@ -1187,4 +1187,23 @@
     <string name="guide_mods_play_title">Listo, abre tu mundo</string>
     <string name="guide_mods_play_text">Mods en esta versión: %d. Se cargan solos al jugar.</string>
     <string name="guide_mods_play_other_world">Mods en esta versión: %1$d. Tus mundos están en otra, «%2$s»: haz una copia antes de pasarlos.</string>
+    <string name="auto_mods_title">Poner mods automático</string>
+    <string name="auto_mods_names">¿Qué mods quieres? (opcional)</string>
+    <string name="auto_mods_start">Hazlo tú</string>
+    <string name="auto_mods_explain">Consigo una versión con Fabric para el Minecraft que tienes escogido, copio ahí tus mods y tus mundos, y bajo de Modrinth los que escribas. No borro nada: tus originales se quedan donde están.</string>
+    <string name="auto_mods_can_close">Puedes cerrar esta ventana. Yo sigo trabajando.</string>
+    <string name="auto_mods_preparing">Revisando lo que tienes…</string>
+    <string name="auto_mods_installing">Instalando Minecraft %s con Fabric…</string>
+    <string name="auto_mods_copying">Copiando tus mods y mundos…</string>
+    <string name="auto_mods_searching">Buscando %s…</string>
+    <string name="auto_mods_done_version">Versión lista: %s</string>
+    <string name="auto_mods_done_copied">Mods copiados: %s</string>
+    <string name="auto_mods_done_worlds">Mundos copiados: %s</string>
+    <string name="auto_mods_done_downloading">Descargando: %s</string>
+    <string name="auto_mods_done_missing">No encontré estos para tu versión: %s</string>
+    <string name="auto_mods_done_play">Cuando terminen las descargas, toca Jugar ahora y abre tu mundo.</string>
+    <string name="auto_mods_no_version">Primero instala o escoge una versión de Minecraft y prueba otra vez.</string>
+    <string name="auto_mods_no_fabric">Fabric no está disponible para Minecraft %s.</string>
+    <string name="auto_mods_cancelled">Se canceló.</string>
+    <string name="auto_mods_failed">No pude terminar. %s</string>
 </resources>

@@ -83,9 +83,9 @@ private data class ModGuideInfo(
     val worldsVersion: String? = null
 )
 
-private fun Version.isModded(): Boolean = isValid() && getVersionInfo()?.primaryLoader?.loader?.isLoader == true
+internal fun Version.isModded(): Boolean = isValid() && getVersionInfo()?.primaryLoader?.loader?.isLoader == true
 
-private fun Version.folder(type: VersionFolders) = File(type.getDir(getGameDir().absolutePath))
+internal fun Version.folder(type: VersionFolders) = File(type.getDir(getGameDir().absolutePath))
 
 private fun Version.hasWorlds(): Boolean =
     folder(VersionFolders.SAVES).listFiles { file -> File(file, "level.dat").isFile }?.isNotEmpty() == true

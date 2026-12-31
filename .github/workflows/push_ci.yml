@@ -18,7 +18,7 @@ jobs:
   # Abre la app en un emulador y deja las capturas en la rama "capturas"
   Capturas:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     permissions:
       contents: write
     steps:
@@ -33,7 +33,7 @@ jobs:
           echo "ANDROID_NDK_HOME=$(ls -d "$ANDROID_HOME"/ndk/* | sort -V | tail -1)" >> "$GITHUB_ENV"
           export ANDROID_NDK_HOME=$(ls -d "$ANDROID_HOME"/ndk/* | sort -V | tail -1)
           chmod +x gradlew
-          ./gradlew ZalithLauncher:assembleDebug ZalithLauncher:testDebugUnitTest --tests "*LogDoctorTest" --tests "*ModGuideStepTest" -Darch=x86_64
+          ./gradlew ZalithLauncher:assembleDebug ZalithLauncher:testDebugUnitTest --tests "*LogDoctorTest" --tests "*ModGuideStepTest" --tests "*AutoModsTest" -Darch=x86_64
       - name: Liberar espacio
         run: |
           mkdir -p /tmp/apk && cp ZalithLauncher/build/outputs/apk/debug/*.apk /tmp/apk/
@@ -51,6 +51,8 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_6
+          ram-size: 4096M
+          disk-size: 8000M
           disable-animations: false
           script: python3 .github/captura.py
       - name: Guardar capturas

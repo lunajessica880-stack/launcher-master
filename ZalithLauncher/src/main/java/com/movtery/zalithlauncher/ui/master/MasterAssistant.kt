@@ -213,7 +213,8 @@ private suspend fun examinePhone(context: Context, version: Version?): List<Assi
 @Composable
 fun MasterAssistantDialog(
     onDismiss: () -> Unit,
-    onGuideMods: () -> Unit
+    onGuideMods: () -> Unit,
+    onAutoMods: () -> Unit
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -278,6 +279,7 @@ fun MasterAssistantDialog(
                     AssistantButton(R.drawable.ic_settings_filled, R.string.assistant_check_phone) {
                         check { examinePhone(context, VersionsManager.currentVersion.value) }
                     }
+                    AssistantButton(R.drawable.ic_download_2_filled, R.string.auto_mods_title, onAutoMods)
                     AssistantButton(R.drawable.ic_help_outlined, R.string.guide_mods_start, onGuideMods)
                 }
                 if (working) LinearProgressIndicator(Modifier.fillMaxWidth())

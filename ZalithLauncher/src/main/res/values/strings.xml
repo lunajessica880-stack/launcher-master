@@ -3423,4 +3423,23 @@
     <string name="guide_mods_play_title">All set, open your world</string>
     <string name="guide_mods_play_text">Mods in this version: %d. They load by themselves when you play.</string>
     <string name="guide_mods_play_other_world">Mods in this version: %1$d. Your worlds are in another one, “%2$s”: make a copy before moving them.</string>
+    <string name="auto_mods_title">Add mods automatically</string>
+    <string name="auto_mods_names">Which mods do you want? (optional)</string>
+    <string name="auto_mods_start">Do it for me</string>
+    <string name="auto_mods_explain">I will get a version with Fabric for the Minecraft you selected, copy your mods and worlds there, and download from Modrinth the ones you write. I never delete anything: your originals stay where they are.</string>
+    <string name="auto_mods_can_close">You can close this window. I will keep working.</string>
+    <string name="auto_mods_preparing">Checking what you have…</string>
+    <string name="auto_mods_installing">Installing Minecraft %s with Fabric…</string>
+    <string name="auto_mods_copying">Copying your mods and worlds…</string>
+    <string name="auto_mods_searching">Looking for %s…</string>
+    <string name="auto_mods_done_version">Version ready: %s</string>
+    <string name="auto_mods_done_copied">Mods copied: %s</string>
+    <string name="auto_mods_done_worlds">Worlds copied: %s</string>
+    <string name="auto_mods_done_downloading">Downloading: %s</string>
+    <string name="auto_mods_done_missing">I did not find these for your version: %s</string>
+    <string name="auto_mods_done_play">When the downloads finish, tap Play now and open your world.</string>
+    <string name="auto_mods_no_version">First install or choose a Minecraft version, then try again.</string>
+    <string name="auto_mods_no_fabric">Fabric is not available for Minecraft %s.</string>
+    <string name="auto_mods_cancelled">It was cancelled.</string>
+    <string name="auto_mods_failed">I could not finish. %s</string>
 </resources>

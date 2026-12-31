@@ -19,6 +19,7 @@
 package com.movtery.zalithlauncher.ui.screens.main
 
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
+import com.movtery.zalithlauncher.ui.master.AutoModsDialog
 import com.movtery.zalithlauncher.ui.master.MasterAssistantDialog
 import com.movtery.zalithlauncher.ui.master.MasterMenuItem
 import com.movtery.zalithlauncher.ui.master.MasterModGuideBar
@@ -192,12 +193,21 @@ fun MainScreen(
         }
         var showAssistant by remember { mutableStateOf(false) }
         var showModGuide by rememberSaveable { mutableStateOf(false) }
+        var showAutoMods by rememberSaveable { mutableStateOf(false) }
         if (showAssistant) MasterAssistantDialog(
             onDismiss = { showAssistant = false },
             onGuideMods = {
                 showAssistant = false
                 showModGuide = true
+            },
+            onAutoMods = {
+                showAssistant = false
+                showAutoMods = true
             }
+        )
+        if (showAutoMods) AutoModsDialog(
+            onDismiss = { showAutoMods = false },
+            submitError = submitError
         )
         Row(modifier = Modifier.fillMaxSize()) {
         MasterSideMenu(
