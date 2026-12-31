@@ -48,6 +48,11 @@ class SessionStore(context: Context) {
         get() = store.getLong("ultimo_aviso", 0)
         set(value) = store.edit().putLong("ultimo_aviso", value).apply()
 
+    /** Dejó el doble paso para después. Sin él, el servidor no muestra ni acepta nada */
+    var twoStepSkipped: Boolean
+        get() = store.getBoolean("doble_paso_despues", false)
+        set(value) = store.edit().putBoolean("doble_paso_despues", value).apply()
+
     private fun key(): SecretKey {
         val keys = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
         (keys.getKey(ALIAS, null) as? SecretKey)?.let { return it }

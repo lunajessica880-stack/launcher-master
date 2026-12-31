@@ -13,8 +13,8 @@ android {
         applicationId = "com.launchermaster.control"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.1.1"
         // Clave pública: no da permisos por sí sola, los datos los protege el servidor
         buildConfigField("String", "SUPABASE_URL", "\"https://lnsxtxtapxcnvablkbhs.supabase.co\"")
         buildConfigField("String", "SUPABASE_KEY", "\"sb_publishable_bwsSXbWtRa6WukJJa4qHaA_anVcoSuW\"")

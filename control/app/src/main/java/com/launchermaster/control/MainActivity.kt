@@ -87,6 +87,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         val api = (application as ControlApp).api
+        val store = (application as ControlApp).store
         setContent {
             MaterialTheme(
                 colorScheme = darkColorScheme(
@@ -94,7 +95,7 @@ class MainActivity : ComponentActivity() {
                     onBackground = Color.White, onSurface = Color.White, onSurfaceVariant = Color(0xFFB9C7E6), error = Bad
                 )
             ) {
-                ControlScreen(api, onReady = {
+                ControlScreen(api, store, onReady = {
                     if (Build.VERSION.SDK_INT >= 33) askNotifications.launch(Manifest.permission.POST_NOTIFICATIONS)
                 })
             }
@@ -102,7 +103,7 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-private enum class Step { Loading, Welcome, SignIn, SignUp, Confirm, NewCode, Code, Requests, Example }
+private enum class Step { Loading, Welcome, SignIn, SignUp, Confirm, NewCode, Code, Skipped, Requests, Example }
 
 /** Mensajes en palabras sencillas para los errores del servidor */
 internal fun explain(error: Throwable): String = when {
@@ -129,7 +130,7 @@ internal fun signUpProblem(username: String, email: String, password: String): S
 }
 
 @Composable
-private fun ControlScreen(api: Api, onReady: () -> Unit) {
+private fun ControlScreen(api: Api, store: SessionStore, onReady: () -> Unit) {
     val scope = rememberCoroutineScope()
     var step by rememberSaveable { mutableStateOf(Step.Loading) }
     var busy by remember { mutableStateOf(false) }
@@ -149,7 +150,7 @@ private fun ControlScreen(api: Api, onReady: () -> Unit) {
                 throw e
             } catch (e: Exception) {
                 message = explain(e)
-                if (api.session == null && step in setOf(Step.NewCode, Step.Code, Step.Requests, Step.Loading)) step = Step.Welcome
+                if (api.session == null && step in setOf(Step.NewCode, Step.Code, Step.Skipped, Step.Requests, Step.Loading)) step = Step.Welcome
             } finally {
                 busy = false
             }
@@ -165,6 +166,8 @@ private fun ControlScreen(api: Api, onReady: () -> Unit) {
         if (verified != null) {
             factorId = verified
             step = Step.Code
+        } else if (store.twoStepSkipped) {
+            step = Step.Skipped
         } else {
             factor = api.newFactor().also { factorId = it.id }
             step = Step.NewCode
@@ -222,6 +225,19 @@ private fun ControlScreen(api: Api, onReady: () -> Unit) {
                 )
                 Step.NewCode -> factor?.let { new ->
                     NewTwoStep(new, busy) { code -> run { api.verifyFactor(new.id, code); factor = null; step = Step.Requests } }
+                    Second("Omitir por ahora") {
+                        message = null
+                        store.twoStepSkipped = true
+                        factor = null
+                        step = Step.Skipped
+                    }
+                }
+                Step.Skipped -> Panel(Gold) {
+                    Title("Ya entraste")
+                    Body("Omitiste el doble paso. Para ver y aprobar solicitudes de verdad sí hace falta, porque así nadie puede aprobar por ti aunque sepa tu contraseña.")
+                    Main("Activar el doble paso", !busy) { store.twoStepSkipped = false; run { afterSignIn() } }
+                    Second("Ver un ejemplo") { message = null; step = Step.Example }
+                    Second("Salir") { run { api.signOut(); step = Step.Welcome } }
                 }
                 Step.Code -> Panel {
                     Title("Doble paso")
@@ -247,7 +263,7 @@ private fun ControlScreen(api: Api, onReady: () -> Unit) {
                             samples.value = samples.value.map { if (it.id == id) it.copy(status = if (approve) "approved" else "rejected") else it }
                         },
                         email = "ejemplo",
-                        onSignOut = { step = Step.Welcome }
+                        onSignOut = { step = if (api.session != null) Step.Skipped else Step.Welcome }
                     )
                 }
             }
