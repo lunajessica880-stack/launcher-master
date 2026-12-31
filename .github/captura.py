@@ -16,7 +16,7 @@ def tap(*words):
             a, b, c, d = map(int, m.groups())
             adb("shell", "input", "tap", str((a + c) // 2), str((b + d) // 2)); return True
     return False
-apk = glob.glob("ZalithLauncher/build/outputs/apk/debug/*.apk")[0]
+apk = glob.glob("/tmp/apk/*.apk")[0]
 print(adb("install", "-r", "-g", apk).stdout.decode())
 adb("shell", "cmd", "locale", "set-app-locales", PKG, "--locales", "es-MX")
 adb("logcat", "-c")
@@ -38,6 +38,9 @@ if home:
     for i, w in enumerate(["Versiones", "Descargas", "Cuentas", "Ajustes"]):
         ok = tap(w); time.sleep(5); shot(f"{5+i}_{w.lower()}"); print(w, ok)
         tap("Inicio"); time.sleep(3)
+    tap("Cuentas"); time.sleep(4); tap("Añadir cuenta"); time.sleep(3); shot("a_cuentas_menu")
+    tap("Sin conexión: solo tu nombre"); time.sleep(3); shot("b_sin_conexion")
+    adb("shell", "input", "keyevent", "4"); time.sleep(2); tap("Cancelar"); time.sleep(2); tap("Inicio"); time.sleep(3)
     print("mods", tap("Mods")); time.sleep(20); shot("9_mods")
     x = tree(); open("capturas/mods.xml", "w").write(x)
     print("mods con error:", "Error al" in x, "| Sodium visible:", "Sodium" in x)

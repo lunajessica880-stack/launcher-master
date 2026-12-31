@@ -47,6 +47,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.entryProvider
+import com.movtery.zalithlauncher.BuildKeys
 import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.context.COPY_LABEL_ACCOUNT_UUID
 import com.movtery.zalithlauncher.game.account.Account
@@ -548,7 +549,21 @@ private fun MicrosoftLoginOperation(
 ) {
     when (operation) {
         is MicrosoftLoginOperation.None -> {}
-        is MicrosoftLoginOperation.Tip -> {
+        is MicrosoftLoginOperation.Tip -> if (BuildKeys.OAUTH_CLIENT_ID.isBlank()) {
+            //Sin registro de la app en Microsoft, la conexión siempre falla: se explica antes de intentarlo
+            SimpleAlertDialog(
+                title = stringResource(R.string.master_microsoft_pending_title),
+                text = stringResource(R.string.master_microsoft_pending_text),
+                confirmText = stringResource(R.string.generic_confirm),
+                onDismiss = {
+                    actions.onIntent(
+                        AccountManageIntent.UpdateMicrosoftLoginOp(
+                            MicrosoftLoginOperation.None
+                        )
+                    )
+                }
+            )
+        } else {
             MicrosoftLoginTipDialog(
                 onDismissRequest = {
                     actions.onIntent(

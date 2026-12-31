@@ -3345,4 +3345,8 @@
     <string name="master_theme_night">Night</string>
     <string name="master_theme_berry">Berry</string>
     <string name="master_theme_gold">Gold</string>
+    <string name="master_login_microsoft">Microsoft account</string>
+    <string name="master_login_offline">Offline: just your player name</string>
+    <string name="master_microsoft_pending_title">Not available yet</string>
+    <string name="master_microsoft_pending_text">Launcher Master still has to be registered with Microsoft before you can sign in here.</string>
 </resources>

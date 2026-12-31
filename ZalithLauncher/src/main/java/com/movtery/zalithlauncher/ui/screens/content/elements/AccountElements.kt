@@ -455,7 +455,7 @@ fun LoginMenuDialog(
                             //微软登录
                             LoginItem(
                                 modifier = Modifier.fillMaxWidth(),
-                                title = stringResource(R.string.account_type_microsoft),
+                                title = stringResource(R.string.master_login_microsoft),
                                 onClick = {
                                     onMicrosoftLogin()
                                     onDismissRequest()
@@ -464,7 +464,7 @@ fun LoginMenuDialog(
                             //离线登录
                             LoginItem(
                                 modifier = Modifier.fillMaxWidth(),
-                                title = stringResource(R.string.account_type_local),
+                                title = stringResource(R.string.master_login_offline),
                                 onClick = {
                                     onLocalLogin()
                                     onDismissRequest()

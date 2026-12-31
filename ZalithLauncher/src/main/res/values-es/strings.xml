@@ -397,8 +397,8 @@
     <string name="account_logging_profile_not_exists">¡Por favor, crea primero un perfil de jugador de Minecraft, luego intenta iniciar sesión de nuevo!</string>
     <string name="account_logging_not_purchased_minecraft">Propiedad de Minecraft no verificada. Cómpralo en el sitio oficial de Mojang.</string>
     <string name="account_type_microsoft">Microsoft</string>
-    <string name="account_add_new_server">Añadir servidor de autenticación</string>
-    <string name="account_add_new_server_button">Añadir autenticación</string>
+    <string name="account_add_new_server">Servidor de otra página (avanzado)</string>
+    <string name="account_add_new_server_button">Servidor de otra página (avanzado)</string>
     <string name="account_add_new_account">Añadir cuenta</string>
     <string name="account_label_username">Nombre de usuario</string>
     <string name="account_label_email">Correo electrónico o nombre de usuario</string>
@@ -1107,4 +1107,10 @@
     <string name="master_theme_night">Noche</string>
     <string name="master_theme_berry">Mora</string>
     <string name="master_theme_gold">Oro</string>
+    <string name="master_login_microsoft">Cuenta de Microsoft</string>
+    <string name="master_login_offline">Sin conexión: solo tu nombre</string>
+    <string name="master_microsoft_pending_title">Todavía no disponible</string>
+    <string name="master_microsoft_pending_text">Falta registrar Launcher Master con Microsoft para que puedas entrar con tu cuenta.</string>
+    <string name="account_type_local">Sin conexión</string>
+    <string name="page_title_account_manage">Cuentas</string>
 </resources>
