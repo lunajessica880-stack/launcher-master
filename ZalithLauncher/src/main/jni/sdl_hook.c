@@ -252,7 +252,22 @@ static EGLBoolean proxyEglChooseConfig(EGLDisplay dpy, const EGLint *attrib_list
     EGLBoolean fallbackResult = sOrigEglChooseConfig(dpy, fixed, configs, config_size, &fallbackCount);
     if (fallbackResult && num_config != NULL) *num_config = fallbackCount;
     LOG_TO_W("SDL_Hook: eglChooseConfig compatibility fallback result=%d count=%d", fallbackResult, fallbackCount);
-    return fallbackResult;
+    if (fallbackResult && fallbackCount > 0) return fallbackResult;
+
+    // Launcher Master: ultimo intento con una configuracion basica que todo Android admite
+    const EGLint basic[] = {
+            0x3024 /* EGL_RED_SIZE */, 8,
+            0x3023 /* EGL_GREEN_SIZE */, 8,
+            0x3022 /* EGL_BLUE_SIZE */, 8,
+            0x3025 /* EGL_DEPTH_SIZE */, 24,
+            EGL_RENDERABLE_TYPE, EGL_OPENGL_ES2_BIT,
+            EGL_NONE
+    };
+    EGLint basicCount = 0;
+    EGLBoolean basicResult = sOrigEglChooseConfig(dpy, basic, configs, config_size, &basicCount);
+    if (basicResult && num_config != NULL) *num_config = basicCount;
+    LOG_TO_W("SDL_Hook: eglChooseConfig basic fallback result=%d count=%d", basicResult, basicCount);
+    return basicResult;
 }
 
 static EGLBoolean proxyEglSwapBuffers(EGLDisplay dpy, void *surface) {

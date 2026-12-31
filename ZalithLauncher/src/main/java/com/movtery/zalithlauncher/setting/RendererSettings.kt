@@ -88,6 +88,11 @@ object RendererSettings : SettingsRegistry() {
     val zinkPreferSystemDriver = boolSetting("zinkPreferSystemDriver", false)
 
     /**
+     * Ya se revisó si el controlador Turnip incluido admite la gráfica de este teléfono
+     */
+    val turnipSupportChecked = boolSetting("turnipSupportChecked", false)
+
+    /**
      * Zink 垂直同步
      */
     val vsyncInZink = boolSetting("vsyncInZink", false)

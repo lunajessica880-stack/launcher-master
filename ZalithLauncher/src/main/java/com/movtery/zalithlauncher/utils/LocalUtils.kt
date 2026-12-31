@@ -32,6 +32,7 @@ import android.util.Log
 import android.view.KeyEvent
 import android.widget.Toast
 import com.google.gson.GsonBuilder
+import com.movtery.zalithlauncher.setting.RendererSettings
 import com.movtery.zalithlauncher.BuildConfig
 import com.movtery.zalithlauncher.BuildKeys
 import com.movtery.zalithlauncher.R
@@ -265,6 +266,21 @@ fun getDisplayFriendlyRes(displaySideRes: Int, scaling: Float): Int {
 data class GpuInfo(val vendor: String?, val renderer: String?)
 
 fun getGpuRenderer(): String? = queryGpuInfo()?.renderer
+
+/**
+ * Turnip 24.3.4, el controlador Vulkan incluido, es anterior a las gráficas Adreno 8xx:
+ * con ellas no encuentra ningún dispositivo. En esos teléfonos se activa el controlador del sistema,
+ * una sola vez, para que la persona pueda cambiarlo después si quiere.
+ */
+fun preferSystemVulkanOnNewAdreno() {
+    if (RendererSettings.turnipSupportChecked.getValue()) return
+    val renderer = getGpuRenderer() ?: return
+    if (Regex("Adreno.*\\b8\\d{2}\\b", RegexOption.IGNORE_CASE).containsMatchIn(renderer)) {
+        Logger.info(TAG, "$renderer is newer than the bundled Turnip driver, using the system Vulkan driver")
+        RendererSettings.zinkPreferSystemDriver.save(true)
+    }
+    RendererSettings.turnipSupportChecked.save(true)
+}
 
 fun isAdrenoGPU(): Boolean {
     val info = queryGpuInfo()

@@ -98,6 +98,7 @@ import com.movtery.zalithlauncher.utils.file.shareFile
 import com.movtery.zalithlauncher.utils.isChinese
 import com.movtery.zalithlauncher.utils.logging.Logger
 import com.movtery.zalithlauncher.utils.network.openLink
+import com.movtery.zalithlauncher.utils.preferSystemVulkanOnNewAdreno
 import com.movtery.zalithlauncher.utils.network.openLinkInternal
 import com.movtery.zalithlauncher.utils.string.getMessageOrToString
 import com.movtery.zalithlauncher.viewmodel.BackgroundViewModel
@@ -228,6 +229,12 @@ class MainActivity : BaseAppCompatActivity() {
 
         //初始化通知管理（创建渠道）
         NotificationManager.initManager(this)
+
+        //Escoge el controlador Vulkan del teléfono cuando el incluido no admite su gráfica
+        lifecycleScope.launch(Dispatchers.IO) {
+            runCatching { preferSystemVulkanOnNewAdreno() }
+                .onFailure { Logger.warning(TAG, "Failed to check the GPU driver", it) }
+        }
 
         //检查更新
         if (!isImporting && launcherUpgradeViewModel.operation == LauncherUpgradeOperation.None) {
