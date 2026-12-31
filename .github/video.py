@@ -1,11 +1,15 @@
 """Graba en el emulador cómo poner mods en Launcher Master. Guarda los toques para marcarlos en el video."""
-import glob, json, os, re, subprocess, time
+import glob, json, os, re, signal, subprocess, sys, time
+sys.stdout.reconfigure(line_buffering=True)
+class Fin(Exception): pass
+def fin(*_): raise Fin("se acabó el tiempo")
+signal.signal(signal.SIGALRM, fin); signal.alarm(27 * 60)
 PKG = "com.launchermaster.app.debug"
 os.makedirs("capturas", exist_ok=True)
-def adb(*a, t=120):
+def adb(*a, t=45):
     try: return subprocess.run(["adb", *a], capture_output=True, timeout=t).stdout
     except subprocess.TimeoutExpired: return b""
-def sh(c, t=120): return adb("shell", c, t=t).decode("utf8", "replace")
+def sh(c, t=45): return adb("shell", c, t=t).decode("utf8", "replace")
 seg = {"name": None, "t0": 0, "proc": None}; taps = []; n = [0]
 def nodes():
     for _ in range(3):
@@ -49,12 +53,7 @@ def stop():
     adb("pull", f"/sdcard/{name}.mp4", f"capturas/{name}.mp4")
     print("segmento", name, os.path.getsize(f"capturas/{name}.mp4") if os.path.exists(f"capturas/{name}.mp4") else "sin archivo")
 try:
-    adb("root"); time.sleep(5); adb("wait-for-device")
-    sh("setprop persist.sys.locale es-MX; stop; sleep 3; start")
-    time.sleep(15)
-    for _ in range(60):
-        if sh("getprop sys.boot_completed").strip() == "1" and "mCurrentFocus" in sh("dumpsys window | grep mCurrentFocus"): break
-        time.sleep(3)
+    print("idioma", sh("getprop persist.sys.locale; getprop ro.product.locale"))
     print(adb("install", "-r", "-g", glob.glob("/tmp/apk/*.apk")[0], t=400).decode())
     sh("settings put secure immersive_mode_confirmations confirmed; settings put global hide_error_dialogs 1"); time.sleep(40)
     sh(f"monkey -p {PKG} -c android.intent.category.LAUNCHER 1"); time.sleep(15)
@@ -71,7 +70,7 @@ try:
     print("fabric", scroll("Fabric")); tap("Fabric", 4); look("fabric")
     scroll(r"0\.\d+\.\d+"); tap(r"0\.\d+\.\d+", 4); look("fabric_elegido")
     scroll("Instalar", up=True); tap("Instalar", 5); look("instalando"); stop()
-    for i in range(90):
+    for i in range(110):
         ns = nodes()
         if find("Instalación exitosa", ns): break
         q = next((q for w in ("Usar de cualquier forma", "Permitir") if (q := find(w, ns))), None)
@@ -87,5 +86,8 @@ try:
     tap("Instalar|Descargar", 12, last=True); look("sodium_bajando"); time.sleep(15); look("sodium_listo"); stop()
     rec("c"); tap("Inicio|Menú principal", 5); look("inicio_final")
     tap("Ajustes de la versión", 6); look("ajustes_version"); tap("Mods", 7); look("mods_version"); stop()
+except BaseException as e:
+    print("PARO", repr(e)); signal.alarm(0); look("paro")
+    if seg["name"]: stop()
 finally:
     json.dump(taps, open("capturas/toques.json", "w"))
