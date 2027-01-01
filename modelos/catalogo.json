@@ -1,0 +1,29 @@
+{
+ "version": "1.1.0",
+ "files": [
+  {
+   "name": "ModelosLauncherMaster-1.1.0+mc26.1.1.jar",
+   "sha256": "f8380af37bed50886b80a9ee84fc7fe11d195c2e18374dec0158e337cc0e2b6a",
+   "size": 35050659,
+   "url": "https://github.com/lunajessica880-stack/launcher-master/releases/download/modelos-v1.1.0/ModelosLauncherMaster-1.1.0%2Bmc26.1.1.jar"
+  },
+  {
+   "name": "ModelosLauncherMaster-1.1.0+mc26.1.2.jar",
+   "sha256": "b573fd723f27aebd5f0b53a32d30b6df2930faa730ca7ee7de934b98efae0213",
+   "size": 35205830,
+   "url": "https://github.com/lunajessica880-stack/launcher-master/releases/download/modelos-v1.1.0/ModelosLauncherMaster-1.1.0%2Bmc26.1.2.jar"
+  },
+  {
+   "name": "ModelosLauncherMaster-1.1.0+mc26.1.jar",
+   "sha256": "a2f7eee963c137245cf21fa5f5021f8e7d25bc6dea55736a13143e3f137e6f1b",
+   "size": 35047610,
+   "url": "https://github.com/lunajessica880-stack/launcher-master/releases/download/modelos-v1.1.0/ModelosLauncherMaster-1.1.0%2Bmc26.1.jar"
+  },
+  {
+   "name": "ModelosLauncherMaster-1.1.0+mc26.4-26.4.1.jar",
+   "sha256": "0436d2d2c8668a493961490b3ade6b3cf433db5925248356ecc0f04b9bdc0365",
+   "size": 24867833,
+   "url": "https://github.com/lunajessica880-stack/launcher-master/releases/download/modelos-v1.1.0/ModelosLauncherMaster-1.1.0%2Bmc26.4-26.4.1.jar"
+  }
+ ]
+}

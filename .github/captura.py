@@ -100,7 +100,7 @@ def automatico():
     for i in range(70):
         if time.time() > fin_t: break
         if has("Installation Successful", "Instalación exitosa", "successfully installed", "se ha instalado"): listo = True; break
-        tap("Usar de cualquier forma", "Anyway", "Proceed Anyway", "Ignore", "Ignorar"); time.sleep(7)
+        tap("Usar de cualquier forma", "Anyway", "Use Anyway", "Proceed Anyway", "Ignore", "Ignorar"); time.sleep(7)
         if i % 15 == 0: shot(f"k_instalando_{i:02d}")
     print("vanilla lista", listo); shot("l_vanilla"); tap("Confirm", "Confirmar", "Entendido"); time.sleep(3)
     tap("Inicio"); time.sleep(4); tap("Asistente"); time.sleep(3); tap("Poner mods automático"); time.sleep(3)
