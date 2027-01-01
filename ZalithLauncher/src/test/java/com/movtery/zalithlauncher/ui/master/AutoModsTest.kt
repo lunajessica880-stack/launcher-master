@@ -40,4 +40,24 @@ class AutoModsTest {
 
     @Test
     fun splitsNames() = assertEquals(listOf("Sodium", "Iris"), splitModNames(" Sodium, Iris\nsodium,, "))
+
+    @Test
+    fun readsTheMinecraftVersionsOfAModelMod() {
+        assertEquals(listOf("26.1.1"), modelModVersions("ModelosLauncherMaster-1.1.0+mc26.1.1.jar"))
+        assertEquals(listOf("26.4", "26.4.1"), modelModVersions("ModelosLauncherMaster-1.1.0+mc26.4-26.4.1.jar"))
+        assertEquals(emptyList<String>(), modelModVersions("LauncherMaster-0.9.0.apk"))
+    }
+
+    @Test
+    fun recognizesModelsInTheCollectionPage() {
+        val page = "https://github.com/Elaina69/Yes-Steve-Model-Repo"
+        val link = ModelLink.from("$page/blob/main/_Folder/My%20Fox%2B.ysm?plain=1")!!
+        assertEquals("My Fox+.ysm", link.fileName)
+        assertEquals("$page/raw/main/_Folder/My%20Fox%2B.ysm", link.url)
+        assertEquals("a.zip", ModelLink.from("$page/raw/main/a.zip")?.fileName)
+        assertNull(ModelLink.from("$page/blob/main/README.md"))
+        assertNull(ModelLink.from("$page/tree/main/_Folder"))
+        assertNull(ModelLink.from("https://github.com/otro/repo/blob/main/a.ysm"))
+        assertNull(ModelLink.from("https://github.com.malo.com/Elaina69/Yes-Steve-Model-Repo/blob/main/a.ysm"))
+    }
 }

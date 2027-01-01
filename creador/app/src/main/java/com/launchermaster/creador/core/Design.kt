@@ -4,7 +4,7 @@ import kotlin.random.Random
 
 /** Cada parte del modelo que se puede elegir. [colors] dice cuántos colores usa. */
 enum class Part(val title: String, val options: List<String>, val colors: Int) {
-    Body("Cuerpo", listOf("Normal", "Brazos delgados"), 1),
+    Body("Cuerpo", listOf("Normal", "Brazos delgados", "Detallado", "Detallado con curvas", "Detallado musculoso"), 1),
     Eyes("Ojos", listOf("Grandes", "Felinos", "Serios", "Estrella", "Dos colores", "Robot", "Ninguno"), 2),
     Mouth("Boca", listOf("Sonrisa", "Colmillo", "Seria", "Abierta", "Gatito", "Ninguna"), 0),
     Cheeks("Mejillas", listOf("Nada", "Rubor", "Pecas", "Cicatriz", "Marcas"), 1),
@@ -62,6 +62,16 @@ data class Design(
                 else -> 0xE0263C to 0xFFE14D
             }
         }
+
+        /** Personajes ya armados para empezar de ahí */
+        val examples = listOf(
+            Design("Zorra morada", choice = mapOf(Part.Body to 3, Part.Hair to 3, Part.Ears to 2, Part.Tail to 2, Part.Top to 1, Part.Cheeks to 1),
+                colors = mapOf(Part.Hair to (0xF2622E to 0xFFFFFF), Part.Ears to (0xF2622E to 0xFFFFFF), Part.Tail to (0xF2622E to 0xFFFFFF), Part.Top to (0x6A35D9 to 0xFFFFFF), Part.Legs to (0x15171F to 0x7B8394), Part.Eyes to (0x19D3C5 to 0))),
+            Design("Gato neón", choice = mapOf(Part.Body to 2, Part.Hair to 1, Part.Ears to 1, Part.Tail to 1, Part.Top to 2),
+                colors = mapOf(Part.Hair to (0x2B2F8F to 0x4CC9FF), Part.Ears to (0x2B2F8F to 0xFF7FB2), Part.Tail to (0x2B2F8F to 0x4CC9FF), Part.Top to (0x1F7BFF to 0xFFFFFF), Part.Eyes to (0x4CC9FF to 0))),
+            Design("Dragón rojo", choice = mapOf(Part.Body to 4, Part.Hair to 6, Part.Head to 1, Part.Wings to 4, Part.Tail to 5, Part.Shoes to 1, Part.Eyes to 2),
+                colors = mapOf(Part.Hair to (0x15171F to 0x8E1330), Part.Head to (0x3A3F4C to 0xE0263C), Part.Wings to (0x3A3F4C to 0xE0263C), Part.Tail to (0x8E1330 to 0xFFA62B), Part.Top to (0x8E1330 to 0xFFA62B), Part.Eyes to (0xFFA62B to 0), Part.Shoes to (0x15171F to 0xFFA62B)))
+        )
 
         fun load(text: String): Design? {
             val lines = text.lines()

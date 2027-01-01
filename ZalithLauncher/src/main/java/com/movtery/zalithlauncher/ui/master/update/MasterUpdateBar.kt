@@ -44,6 +44,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.coroutine.TaskSystem
 import com.movtery.zalithlauncher.ui.master.MasterButton
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /** Barra de actualización: baja sola con Wi-Fi y al final pide un toque para instalar */
@@ -52,7 +53,11 @@ fun MasterUpdateBar(modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val state by MasterUpdater.state.collectAsStateWithLifecycle()
     LaunchedEffect(Unit) {
-        TaskSystem.applicationScope.launch { MasterUpdater.checkOnStart(context.applicationContext) }
+        //Busca al abrir y, si la app se queda abierta, otra vez cada cuatro horas
+        while (true) {
+            TaskSystem.applicationScope.launch { MasterUpdater.checkOnStart(context.applicationContext) }
+            delay(CHECK_EVERY_MILLIS + 60_000)
+        }
     }
 
     val release = when (val current = state) {

@@ -32,7 +32,7 @@ class Renderer(val w: Int, val h: Int) {
     private fun around(p: FloatArray, r: Mat) = move(p[0], p[1], p[2]) * r * move(-p[0], -p[1], -p[2])
 
     /** [seconds] mueve colas, alas y pelo; [walk] hace caminar al modelo */
-    fun draw(model: Model, yaw: Float, pitch: Float, zoom: Float = 1f, seconds: Float = 0f, walk: Boolean = false) {
+    fun draw(model: Model, yaw: Float, pitch: Float, zoom: Float = 1f, seconds: Float = 0f, walk: Boolean = false, hidden: Set<String> = emptySet()) {
         out.fill(0); depth.fill(Float.MAX_VALUE)
         val view = move(0f, 0f, 90f) * turn(-pitch, yaw, 0f) * move(0f, -17f, 0f)
         val done = HashMap<String, Mat>()
@@ -49,7 +49,7 @@ class Renderer(val w: Int, val h: Int) {
             if (b.name == "Parpadeo" && blink) m * move(0f, 0f, -1f) else m
         }
         val scale = min(w / 34f, h / 46f) * 90f * zoom
-        for (b in model.bones.values) { if (b.cubes.isEmpty()) continue; val m = world(b); for (c in b.cubes) cube(model.pixels, if (c.rot.all { it == 0f }) m else m * around(c.pivot, turn(c.rot[0], c.rot[1], c.rot[2])), c, scale) }
+        for (b in model.bones.values) { if (b.cubes.isEmpty() || b.name in hidden) continue; val m = world(b); for (c in b.cubes) cube(model.pixels, if (c.rot.all { it == 0f }) m else m * around(c.pivot, turn(c.rot[0], c.rot[1], c.rot[2])), c, scale) }
     }
 
     private fun cube(t: Pixels, m: Mat, c: Cube, scale: Float) {

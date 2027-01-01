@@ -28,6 +28,7 @@ import android.os.Looper
 import android.provider.Settings
 import android.view.Display
 import android.view.TextureView
+import android.view.View
 import android.view.Window
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -36,6 +37,8 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.hideFromAccessibility
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -78,10 +81,12 @@ fun FestivalEffects(
         }
     }
 
+    //Es solo un adorno encima de todo: sin esto tapa los textos para los lectores de pantalla
     AndroidView(
-        modifier = modifier,
+        modifier = modifier.semantics { hideFromAccessibility() },
         factory = { context ->
             TextureView(context).apply {
+                importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
                 isOpaque = false
                 engine.attach(this)
             }

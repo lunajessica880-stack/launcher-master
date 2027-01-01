@@ -67,6 +67,7 @@ import com.movtery.zalithlauncher.game.version.installed.Version
 import com.movtery.zalithlauncher.game.version.installed.VersionFolders
 import com.movtery.zalithlauncher.game.version.installed.VersionsManager
 import com.movtery.zalithlauncher.setting.RendererSettings
+import com.movtery.zalithlauncher.setting.launcherMMKV
 import com.movtery.zalithlauncher.utils.copyText
 import com.movtery.zalithlauncher.utils.getGpuRenderer
 import com.movtery.zalithlauncher.utils.platform.getFreeMemory
@@ -209,13 +210,30 @@ private suspend fun examinePhone(context: Context, version: Version?): List<Assi
     }
 }
 
+/** Recuerda en qué versión salió solo el asistente por última vez */
+object AssistantWelcome {
+    private const val SEEN = "master_assistant_seen_version"
+
+    /** Verdadero una sola vez por versión, y nunca en una instalación nueva: ahí primero va la bienvenida */
+    fun shouldOpen(context: Context): Boolean {
+        val store = launcherMMKV()
+        val seen = store.getInt(SEEN, 0)
+        if (seen == BuildConfig.VERSION_CODE) return false
+        store.putInt(SEEN, BuildConfig.VERSION_CODE)
+        if (seen != 0) return true
+        val info = context.packageManager.getPackageInfo(context.packageName, 0)
+        return info.lastUpdateTime > info.firstInstallTime
+    }
+}
+
 /** Menú del asistente: revisa el arranque, los mods y el teléfono */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun MasterAssistantDialog(
     onDismiss: () -> Unit,
     onGuideMods: () -> Unit,
-    onAutoMods: () -> Unit
+    onAutoMods: () -> Unit,
+    onModels: () -> Unit
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -281,6 +299,7 @@ fun MasterAssistantDialog(
                         check { examinePhone(context, VersionsManager.currentVersion.value) }
                     }
                     AssistantButton(R.drawable.ic_download_2_filled, R.string.auto_mods_title, onAutoMods)
+                    AssistantButton(R.drawable.ic_checkroom, R.string.models_title, onModels)
                     AssistantButton(R.drawable.ic_help_outlined, R.string.guide_mods_start, onGuideMods)
                 }
                 if (working) LinearProgressIndicator(Modifier.fillMaxWidth())

@@ -23,6 +23,9 @@ jobs:
       - name: Compilar y probar
         working-directory: creador
         run: |
+          # Los modelos listos se sacan del código original al compilar: solo los que tienen permiso de repartirse
+          git init -q /tmp/ysm && git -C /tmp/ysm fetch -q --depth 1 https://github.com/hongshaoluobotou/ModernYSM 1859a57f2562d08b2780f266a34fc00090243b30 && git -C /tmp/ysm checkout -q FETCH_HEAD
+          python3 ci/listos.py /tmp/ysm/common/src/main/resources/assets/yes_steve_model/builtin /tmp/listos && cp /tmp/listos/*.zip app/src/main/assets/listos/
           chmod +x gradlew
           ./gradlew :app:testDebugUnitTest :app:assembleRelease
           mkdir -p /tmp/apk && cp app/build/outputs/apk/release/*.apk /tmp/apk/

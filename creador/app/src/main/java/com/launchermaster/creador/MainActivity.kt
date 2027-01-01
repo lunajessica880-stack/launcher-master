@@ -21,6 +21,7 @@ import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.rememberScrollState
@@ -56,11 +57,11 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 private val Night = Color(0xFF060520)
-private val Panel = Color(0xFF120E36)
-private val Neon = Color(0xFF8B5CFF)
+internal val Panel = Color(0xFF120E36)
+internal val Neon = Color(0xFF8B5CFF)
 private val Ice = Color(0xFF4CC9FF)
-private val Soft = Color(0xFFC3BEE6)
-private val Cut = CutCornerShape(10.dp)
+internal val Soft = Color(0xFFC3BEE6)
+internal val Cut = CutCornerShape(10.dp)
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -80,13 +81,15 @@ private fun App(shelf: Shelf) {
     var list by remember { mutableStateOf<List<Saved>?>(null) }
     var open by remember { mutableStateOf<Saved?>(null) }
     LaunchedEffect(open == null) { if (open == null) list = withContext(Dispatchers.IO) { shelf.all() } }
+    var ready by remember { mutableStateOf(false) }
     val now = open
-    if (now == null) Gallery(list, onOpen = { open = it }, onNew = { open = shelf.fresh(starter) }, onDelete = { s -> shelf.delete(s.id); list = list?.filter { it.id != s.id } })
+    if (ready) ReadyGallery { ready = false }
+    else if (now == null) Gallery(list, onOpen = { open = it }, onNew = { open = shelf.fresh(starter) }, onReady = { ready = true }, onExample = { open = shelf.fresh(it) }, onDelete = { s -> shelf.delete(s.id); list = list?.filter { it.id != s.id } })
     else Editor(now, shelf) { open = null }
 }
 
 private val starter = Design(
-    "Mi modelo", choice = mapOf(Part.Hair to 1, Part.Ears to 1, Part.Tail to 1, Part.Top to 1),
+    "Mi modelo", choice = mapOf(Part.Body to 2, Part.Hair to 1, Part.Ears to 1, Part.Tail to 1, Part.Top to 1),
     colors = mapOf(Part.Hair to (0x2B2F8F to 0x4CC9FF), Part.Ears to (0x2B2F8F to 0xFF7FB2), Part.Tail to (0x2B2F8F to 0x4CC9FF), Part.Top to (0x6A35D9 to 0xFFFFFF))
 )
 
@@ -96,7 +99,7 @@ private fun still(s: Saved, w: Int, h: Int): ImageBitmap {
 }
 
 @Composable
-private fun Gallery(list: List<Saved>?, onOpen: (Saved) -> Unit, onNew: () -> Unit, onDelete: (Saved) -> Unit) {
+private fun Gallery(list: List<Saved>?, onOpen: (Saved) -> Unit, onNew: () -> Unit, onReady: () -> Unit, onExample: (Design) -> Unit, onDelete: (Saved) -> Unit) {
     var ask by remember { mutableStateOf<Saved?>(null) }
     Column(Modifier.fillMaxSize().safeDrawingPadding().padding(horizontal = 16.dp)) {
         Spacer(Modifier.height(16.dp))
@@ -104,6 +107,8 @@ private fun Gallery(list: List<Saved>?, onOpen: (Saved) -> Unit, onNew: () -> Un
         Text("Arma tu personaje y úsalo en Minecraft", color = Soft)
         Spacer(Modifier.height(14.dp))
         Big("Crear un modelo", Modifier.fillMaxWidth(), onNew)
+        Spacer(Modifier.height(10.dp))
+        Box(Modifier.fillMaxWidth(), Alignment.Center) { Pill("Modelos listos de Yes Steve Model", false, onReady) }
         Spacer(Modifier.height(16.dp))
         if (list?.isEmpty() == true) Text("Aquí van a salir los modelos que hagas.", color = Soft)
         LazyVerticalGrid(GridCells.Adaptive(150.dp), Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp), contentPadding = PaddingValues(bottom = 24.dp)) {
@@ -113,6 +118,14 @@ private fun Gallery(list: List<Saved>?, onOpen: (Saved) -> Unit, onNew: () -> Un
                     Box(Modifier.fillMaxWidth().aspectRatio(.78f), Alignment.Center) { pic?.let { Image(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Fit) } }
                     Text(s.design.name, maxLines = 1, overflow = TextOverflow.Ellipsis, fontWeight = FontWeight.Bold)
                     TextButton({ ask = s }, contentPadding = PaddingValues(0.dp)) { Text("Borrar", color = Soft) }
+                }
+            }
+            item(span = { GridItemSpan(maxLineSpan) }) { Text("Empieza con un ejemplo", color = Soft, modifier = Modifier.padding(top = 8.dp)) }
+            items(Design.examples, key = { "ejemplo " + it.name }) { d ->
+                val pic by produceState<ImageBitmap?>(null, d) { value = withContext(Dispatchers.Default) { still(Saved("", d), 210, 270) } }
+                Column(Modifier.clip(Cut).background(Panel).border(1.dp, Ice.copy(alpha = .4f), Cut).clickable { onExample(d) }.padding(10.dp)) {
+                    Box(Modifier.fillMaxWidth().aspectRatio(.78f), Alignment.Center) { pic?.let { Image(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Fit) } }
+                    Text(d.name, maxLines = 1, overflow = TextOverflow.Ellipsis, fontWeight = FontWeight.Bold)
                 }
             }
         }
@@ -230,9 +243,9 @@ private fun Editor(start: Saved, shelf: Shelf, onBack: () -> Unit) {
 private fun Send(onDismiss: () -> Unit, onSave: () -> Unit, onShare: () -> Unit) {
     AlertDialog(onDismiss, { TextButton(onSave) { Text("Guardar archivo") } }, dismissButton = { TextButton(onShare) { Text("Compartir") } }, title = { Text("Usar en Minecraft") }, text = {
         Column(Modifier.verticalScroll(rememberScrollState()), Arrangement.spacedBy(8.dp)) {
-            Text("1. Necesitas el mod Modelos Launcher Master en tu versión de Minecraft.")
-            Text("2. Toca Guardar archivo y elige Launcher Master en el menú de carpetas.")
-            Text("3. Entra a la carpeta de tu juego y luego a config, yes_steve_model, custom. Esa carpeta aparece después de abrir el juego una vez con el mod.")
+            Text("1. Toca Guardar archivo y guárdalo en Descargas.")
+            Text("2. En Launcher Master abre Asistente y luego Modelos de personaje. Si no tienes el mod, ahí mismo se pone.")
+            Text("3. Toca Agregar un modelo mío y escoge este archivo.")
             Text("4. En el juego, pausa, toca Cambiar modelo y elige el tuyo. La primera vez te pide aceptar las condiciones del mod.")
         }
     })
