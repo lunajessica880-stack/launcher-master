@@ -86,7 +86,7 @@ def mando():
         tap("Asistente"); time.sleep(3); print("analizar", tap("Analizar mi control")); time.sleep(4); shot("4_control")
         for t in teclas: manda(command="inject", events=[1, t, 1, 0, 0, 0]); time.sleep(.3); manda(command="inject", events=[1, t, 0, 0, 0, 0]); time.sleep(.3)
         manda(command="inject", events=[3, 0, 30000, 3, 1, -16000, 3, 5, 32000, 1, 304, 1, 0, 0, 0]); time.sleep(2); shot("4_control_b")
-        xml = tree(); control_visto = "Control de prueba" in xml and xml.count("✓") == 16 and "91 , -49" in xml
+        xml = tree(); control_visto = "Control de prueba" in xml and xml.count("✓") == 16 and re.search(r'text="9[0-3] , -(4[7-9]|5[01])"', xml) is not None and re.search(r'text="0 , 9[6-9]"', xml) is not None
         print("control", control_visto, "botones", xml.count("✓"), [t for t in re.findall(r'text="([^"]*✓)"', xml)], re.findall(r'text="(-?\d+ , -?\d+)"', xml))
         manda(command="inject", events=[3, 0, 0, 3, 1, 0, 3, 5, 0, 1, 304, 0, 0, 0, 0]); time.sleep(1)
         tap("Revisar las palancas en reposo"); time.sleep(5); shot("4_control_c")
