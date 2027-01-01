@@ -27,9 +27,11 @@ sleep 45; xwininfo -root -tree | head -20; glxinfo -B 2>&1 | head -5; W=$(xdotoo
 # Captura la pantalla y también la foto del propio juego
 foto() { import -window root "$OUT/$1.png"; rm -rf $F; xdotool key --delay 200 F2; sleep 5; cp $F/*.png "$OUT/$1_juego.png" 2>/dev/null; }
 foto 1_mundo; xdotool key F5; sleep 1; xdotool key F5; sleep 2
-for m in gato_neon zorro_de_nueve_colas dragon_guardian carpeta_prueba zip_prueba; do di "ysm model set Prueba $m -"; sleep 12; foto "modelo_$m"; done
+for m in gato_neon zorro_de_nueve_colas dragon_guardian carpeta_prueba zip_prueba; do di "ysm model set Prueba $m -"; di "ysm model set Prueba $m.zip -"; sleep 12; foto "modelo_$m"; done
 xdotool key F5; xdotool key Escape; sleep 5; foto 2_pausa
 xdotool mousemove 640 676 click 1; sleep 10; foto 3_modelos
 di stop; sleep 8; pkill -f knot; 
 if ls $P/run/crash-reports/*.txt >/dev/null 2>&1; then cp $P/run/crash-reports/*.txt "$OUT/"; echo "se cerró"; exit 1; fi
-grep -q 'joined the game' "$OUT/servidor.txt" && grep -qE 'Loaded [0-9]+ models' "$OUT/servidor.txt"
+# Los cinco modelos tienen que haberse puesto de verdad (en 26.1 el nombre lleva .zip)
+n=$(grep -cE "Set '[a-z_]+(\.zip)?' models for player 'Prueba'" "$OUT/servidor.txt"); echo "modelos puestos: $n de 5"
+grep -q 'joined the game' "$OUT/servidor.txt" && [ "$n" = 5 ]
