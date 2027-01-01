@@ -49,3 +49,10 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add . && git commit -q -m "Capturas de $GITHUB_SHA"
           git push -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" capturas-modelos
+      # Nunca se marca como "latest": esa la usa Launcher Master para actualizarse
+      - name: Publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view modelos-v1.0.0 >/dev/null 2>&1; then echo "ya existe"; exit 0; fi
+          gh release create modelos-v1.0.0 /tmp/jar/*.jar --target "$GITHUB_SHA" --latest=false --prerelease --title "Modelos Launcher Master 1.0.0" --notes "Mod de modelos de personaje para Minecraft Java 26.4 y 26.4.1 con Fabric y Fabric API. Versión modificada no oficial de ModernYSM (licencia MIT, créditos incluidos). Los modelos Wine Fox incluidos son CC BY-NC-SA: no se pueden vender."
