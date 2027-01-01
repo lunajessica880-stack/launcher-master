@@ -3457,6 +3457,9 @@
     <string name="scene_shadow">Shadows</string>
     <string name="scene_lightning">Lightning</string>
     <string name="scene_ice">Ice</string>
+    <string name="scene_water">Water</string>
+    <string name="scene_wind">Wind</string>
+    <string name="scene_earth">Earth</string>
     <string name="scene_pack">The pack</string>
     <string name="scene_own">My own</string>
     <string name="entry_open">Customize the loading screen</string>
@@ -3493,6 +3496,9 @@
         <item>In the dark you also learn to see.</item>
         <item>When the moment comes, do it without doubt.</item>
         <item>Calm is also a strength.</item>
+        <item>Flow, and you will find the way.</item>
+        <item>Let go of what weighs and move on light.</item>
+        <item>Build good foundations and nothing knocks you down.</item>
     </string-array>
     <string name="models_title">Character models</string>
     <string name="models_explain">I add the Yes Steve Model style models mod for you. I get a version with Fabric, download the mod and leave it ready to play. It already has more than 20 models. I never delete anything of yours.</string>

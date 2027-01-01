@@ -92,6 +92,9 @@ enum class LoadingScene(val file: String, @param:StringRes val nameRes: Int) {
     Shadow("sombras", R.string.scene_shadow),
     Lightning("rayo", R.string.scene_lightning),
     Ice("hielo", R.string.scene_ice),
+    Water("agua", R.string.scene_water),
+    Wind("viento", R.string.scene_wind),
+    Earth("tierra", R.string.scene_earth),
     Pack("manada", R.string.scene_pack)
 }
 
