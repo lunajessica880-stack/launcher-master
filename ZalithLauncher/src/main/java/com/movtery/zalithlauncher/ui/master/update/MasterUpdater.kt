@@ -46,7 +46,7 @@ import org.json.JSONObject
 
 private const val TAG = "MasterUpdate"
 private const val REPO = "lunajessica880-stack/launcher-master"
-private const val CHECK_EVERY_MILLIS = 6 * 60 * 60 * 1000L
+internal const val CHECK_EVERY_MILLIS = 4 * 60 * 60 * 1000L
 private const val DOWNLOAD_LIMIT_MILLIS = 60 * 60 * 1000L
 
 data class MasterRelease(
