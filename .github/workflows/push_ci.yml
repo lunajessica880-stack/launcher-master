@@ -6,6 +6,8 @@ on:
       - main
     paths-ignore:
       - "control/**"
+      - "pc/**"
+      - ".github/workflows/pc.yml"
       - "supabase/**"
       - ".github/workflows/control.yml"
   workflow_dispatch:
