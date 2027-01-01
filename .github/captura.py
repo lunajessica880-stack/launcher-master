@@ -11,7 +11,7 @@ def tree():
     return adb("shell", "cat", "/sdcard/ui.xml").stdout.decode("utf8", "replace")
 EN = {"Estudio de temas": "Theme studio", "Cerrar": "Close", "Versiones": "Versions", "Descargas": "Downloads", "Cuentas": "Accounts",
       "Ajustes": "Settings", "Inicio": "Home", "Añadir cuenta": "Add Account", "Sin conexión: solo tu nombre": "Offline: just your player name",
-      "Cancelar": "Cancel", "Aceptar": "OK", "Instalar": "Install", "Entendido": "Got it", "Asistente": "Assistant", "Arranque del juego": "Game launch", "Mi teléfono": "My phone", "Guíame para poner mods": "Guide me to add mods", "Llévame": "Take me there", "Poner mods automático": "Add mods automatically", "Hazlo tú": "Do it for me", "Modelos de personaje": "Character models", "Ponlo por mí": "Set it up for me", "Ponlo en mi juego": "Add to my game", "Buscar más modelos en internet": "Find more models online", "Personajes": "Characters", "Crear tema": "Create theme", "Animación de entrada": "Loading screen", "Ver cómo queda": "See how it looks", "Mis modelos": "My models", "Poner el mod": "Get the mod", "Pase": "Pass", "Terror": "Horror", "Mi cuenta": "My account", "Crear cuenta": "Create account", "Cerrar la guía": "Close guide"}
+      "Cancelar": "Cancel", "Aceptar": "OK", "Instalar": "Install", "Entendido": "Got it", "Asistente": "Assistant", "Arranque del juego": "Game launch", "Mi teléfono": "My phone", "Guíame para poner mods": "Guide me to add mods", "Llévame": "Take me there", "Poner mods automático": "Add mods automatically", "Hazlo tú": "Do it for me", "Modelos de personaje": "Character models", "Ponlo por mí": "Set it up for me", "Ponlo en mi juego": "Add to my game", "Buscar más modelos en internet": "Find more models online", "Personajes": "Characters", "Crear tema": "Create theme", "Analizar mi control": "Check my controller", "Revisar las palancas en reposo": "Check the sticks at rest", "Animación de entrada": "Loading screen", "Ver cómo queda": "See how it looks", "Mis modelos": "My models", "Poner el mod": "Get the mod", "Pase": "Pass", "Terror": "Horror", "Mi cuenta": "My account", "Crear cuenta": "Create account", "Cerrar la guía": "Close guide"}
 def tap(*words):
     words = [x for w in words for x in (w, EN.get(w)) if x]
     xml = tree()
@@ -69,8 +69,33 @@ def entrada():
     for n in "bc": adb("shell", "input", "swipe", "1200", "800", "1200", "300", "500"); time.sleep(2); shot("3_entrada_menu_" + n)
     entrada_vista = tap("Ver cómo queda"); print("ver entrada", entrada_vista); time.sleep(5); shot("3_entrada_prueba"); time.sleep(3); shot("3_entrada_prueba_b")
     adb("shell", "input", "keyevent", "4"); time.sleep(3); tap("Cerrar"); time.sleep(3); tap("Cerrar"); time.sleep(2)
+control_visto = False
+def mando():
+    """Conecta un control simulado: cruceta y gatillos solo como botones, igual que muchos genéricos"""
+    global control_visto
+    import json
+    teclas = [304, 305, 307, 308, 310, 311, 312, 313, 314, 315, 317, 318, 544, 545, 546, 547]
+    ejes = [{"code": c, "info": {"value": 0, "minimum": -32768, "maximum": 32767, "fuzz": 0, "flat": 128, "resolution": 0}} for c in (0, 1, 2, 5)]
+    pad = subprocess.Popen(["adb", "shell", "uinput", "-"], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    def manda(**k): pad.stdin.write((json.dumps({"id": 1, **k}) + "\n").encode()); pad.stdin.flush()
+    try:
+        manda(command="register", name="Control de prueba", vid=0x1234, pid=0x5678, bus="usb",
+              configuration=[{"type": 100, "data": [1, 3]}, {"type": 101, "data": teclas}, {"type": 103, "data": [0, 1, 2, 5]}], abs_info=ejes)
+        time.sleep(6)
+        tap("Asistente"); time.sleep(3); print("analizar", tap("Analizar mi control")); time.sleep(4); shot("4_control")
+        for t in teclas: manda(command="inject", events=[1, t, 1, 0, 0, 0]); time.sleep(.3); manda(command="inject", events=[1, t, 0, 0, 0, 0]); time.sleep(.3)
+        manda(command="inject", events=[3, 0, 30000, 3, 1, -16000, 3, 5, 32000, 1, 304, 1, 0, 0, 0]); time.sleep(2); shot("4_control_b")
+        xml = tree(); control_visto = "Control de prueba" in xml and xml.count("✓") == 16 and "91 , -49" in xml
+        print("control", control_visto, "botones", xml.count("✓"), re.findall(r'text="(-?\d+ , -?\d+)"', xml))
+        manda(command="inject", events=[3, 0, 0, 3, 1, 0, 3, 5, 0, 1, 304, 0, 0, 0, 0]); time.sleep(1)
+        tap("Revisar las palancas en reposo"); time.sleep(5); shot("4_control_c")
+    except Exception as e: print("control simulado:", e)
+    finally:
+        pad.kill(); salida = pad.stdout.read().decode(errors="replace")[:800]
+        if salida.strip(): print("uinput:", salida)
+    time.sleep(3); shot("4_control_d"); tap("Cerrar"); time.sleep(3); tap("Cerrar"); time.sleep(2)
 if home:
-    entrada(); galeria()
+    entrada(); mando(); galeria()
     if tap("Crear tema") or busca("Estudio de temas"):
         time.sleep(3); shot("2_estudio")
         tap("Lava"); time.sleep(3); shot("3_estudio_lava")
@@ -171,3 +196,4 @@ if not home or crash: sys.exit("La app no llegó al inicio o se cerró sola")
 if not mod_puesto: sys.exit("El asistente no puso el mod de modelos")
 if paquete != 12: sys.exit("Faltan personajes del paquete: %d de 12" % paquete)
 if not entrada_vista: sys.exit("No se abrió el menú de la animación de entrada")
+if not control_visto: sys.exit("La pantalla del control no respondió bien")

@@ -110,15 +110,21 @@ data class GamepadRemapper(
         if (event.keyCode == KeyEvent.KEYCODE_UNKNOWN) return false
         if (event.repeatCount > 0) return false
 
-        val mappedSource = getRemappedSource(event)
-        val currentValue = getRemappedValue(mappedSource, event)
-        val lastValue = currentKeyValues[mappedSource]
-
-        if (lastValue == null || currentValue != lastValue) {
-            currentValue?.let { value ->
-                gamepadViewModel.updateButton(mappedSource, value > 0f)
+        val target = targetOf(event.keyCode)
+        val pressed = event.action != KeyEvent.ACTION_UP
+        when (target) {
+            //Gatillos y cruceta: si el control también los manda como eje, manda el eje; si solo son botones, valen los botones
+            MotionEvent.AXIS_LTRIGGER, MotionEvent.AXIS_RTRIGGER ->
+                if (!hasAxis(event.device, target)) gamepadViewModel.updateMotion(target, if (pressed) 1f else 0f)
+            MotionEvent.AXIS_HAT_X, MotionEvent.AXIS_HAT_Y ->
+                if (!hasAxis(event.device, target)) gamepadViewModel.updateMotion(target, if (pressed) hatSide(event.keyCode) else 0f)
+            else -> {
+                val value = if (pressed) 1f else 0f
+                if (currentKeyValues[target] != value) {
+                    gamepadViewModel.updateButton(target, pressed)
+                    currentKeyValues[target] = value
+                }
             }
-            currentKeyValues[mappedSource] = currentValue
         }
         return true
     }
@@ -205,36 +211,23 @@ data class GamepadRemapper(
         }
     }
 
-    /**
-     * 将按键码（keycode）转换为对应的轴（axis）
-     * 这是因为某些轴和方向键（DPAD）的按键码在功能上是相同的
-     */
-    private fun transformKeyEventInput(keycode: Int): Int {
-        return when (keycode) {
-            KeyEvent.KEYCODE_BUTTON_L2 -> MotionEvent.AXIS_LTRIGGER
-            KeyEvent.KEYCODE_BUTTON_R2 -> MotionEvent.AXIS_RTRIGGER
-            KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_DPAD_DOWN -> MotionEvent.AXIS_HAT_Y
-            KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_DPAD_RIGHT -> MotionEvent.AXIS_HAT_X
-            else -> keycode
-        }
-    }
+    /** Qué botón (o eje) del juego es esta tecla del control */
+    fun targetOf(keyCode: Int): Int = keyAsAxis(keyCode).let { keyMapping[it] ?: it }
 
-    private fun getRemappedSource(event: KeyEvent): Int {
-        val translatedSource = transformKeyEventInput(event.keyCode)
-        return keyMapping[translatedSource] ?: translatedSource
-    }
+    /** Valor de un eje del juego, leído de donde este control lo manda */
+    fun valueOf(target: Int, event: MotionEvent): Float = event.getAxisValue(getRemappedSource(target))
 
-    private fun getRemappedValue(mappedSource: Int, keyEvent: KeyEvent): Float? {
-        //DPAD 和触发器特殊处理，永远映射为null
-        val isDpad = (mappedSource == MotionEvent.AXIS_HAT_Y && keyEvent.keyCode == KeyEvent.KEYCODE_DPAD_UP) ||
-                (mappedSource == MotionEvent.AXIS_HAT_X && keyEvent.keyCode == KeyEvent.KEYCODE_DPAD_LEFT)
-        val isTrigger = (mappedSource == MotionEvent.AXIS_LTRIGGER || keyEvent.keyCode == KeyEvent.KEYCODE_BUTTON_L2) ||
-                (mappedSource == MotionEvent.AXIS_RTRIGGER || keyEvent.keyCode == KeyEvent.KEYCODE_BUTTON_R2)
-        if (isDpad || isTrigger) return null
-
-        return when (keyEvent.action) {
-            KeyEvent.ACTION_DOWN, KeyEvent.ACTION_MULTIPLE -> 1f
-            else -> 0f
-        }
-    }
+    fun hasAxis(device: InputDevice?, target: Int): Boolean = device?.getMotionRange(getRemappedSource(target)) != null
 }
+
+/** Los gatillos y la cruceta pueden llegar como tecla o como eje; aquí se juntan */
+fun keyAsAxis(keyCode: Int): Int = when (keyCode) {
+    KeyEvent.KEYCODE_BUTTON_L2 -> MotionEvent.AXIS_LTRIGGER
+    KeyEvent.KEYCODE_BUTTON_R2 -> MotionEvent.AXIS_RTRIGGER
+    KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_DPAD_DOWN -> MotionEvent.AXIS_HAT_Y
+    KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_DPAD_RIGHT -> MotionEvent.AXIS_HAT_X
+    else -> keyCode
+}
+
+/** Hacia qué lado de la cruceta va una tecla */
+fun hatSide(keyCode: Int): Float = if (keyCode == KeyEvent.KEYCODE_DPAD_UP || keyCode == KeyEvent.KEYCODE_DPAD_LEFT) -1f else 1f

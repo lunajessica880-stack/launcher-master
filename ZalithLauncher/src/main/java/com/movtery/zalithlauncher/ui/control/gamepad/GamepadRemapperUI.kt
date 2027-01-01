@@ -219,6 +219,15 @@ fun GamepadRemapperDialog(
                                 isListening = false
                                 keyMapping[keyCode] = currentRemap.code
                                 nextOrFinish()
+                            } else if (isListening1 && keyEvent.repeatCount <= 0 && keyEvent.action == KeyEvent.ACTION_DOWN) {
+                                //Gatillos y cruceta que en este control son botones y no ejes
+                                val isTrigger = currentRemap == GamepadRemap.MotionLeftTrigger || currentRemap == GamepadRemap.MotionRightTrigger
+                                val isDpad = keyAsAxis(keyCode) == currentRemap.code && (currentRemap == GamepadRemap.MotionHatX || currentRemap == GamepadRemap.MotionHatY)
+                                if ((isTrigger && keyEvent.isGamepadKeyEvent()) || isDpad) {
+                                    isListening = false
+                                    if (isTrigger) keyMapping[keyAsAxis(keyCode)] = currentRemap.code
+                                    nextOrFinish()
+                                }
                             }
                         }
                         is GamepadRemapperViewModel.Event.Axis -> {

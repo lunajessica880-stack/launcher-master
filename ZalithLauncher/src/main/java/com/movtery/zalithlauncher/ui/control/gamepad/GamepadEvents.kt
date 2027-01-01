@@ -93,7 +93,7 @@ fun SimpleGamepadCapture(
                 )
             } else {
                 val deviceName = event.getDeviceName()
-                val remapper = remapperViewModel.findMapping(deviceName)
+                val remapper = remapperViewModel.findMapping(deviceName, event.device)
                 if (remapper == null) {
                     remapperViewModel.startRemapperUI(deviceName)
                 } else {
@@ -131,7 +131,7 @@ fun SimpleGamepadCapture(
                     true
                 } else {
                     val deviceName = event.getDeviceName()
-                    val remapper = remapperViewModel.findMapping(deviceName)
+                    val remapper = remapperViewModel.findMapping(deviceName, event.device)
                     if (remapper == null) {
                         remapperViewModel.startRemapperUI(deviceName)
                     } else {
@@ -420,14 +420,14 @@ fun GamepadStickMovementListener(
  * 通过事件获取获取设备名称
  */
 fun MotionEvent.getDeviceName(): String {
-    return device.descriptor
+    return device?.descriptor ?: "unknown"
 }
 
 /**
  * 通过事件获取获取设备名称
  */
 fun KeyEvent.getDeviceName(): String {
-    return device.descriptor
+    return device?.descriptor ?: "unknown"
 }
 
 /**
@@ -446,14 +446,16 @@ fun MotionEvent.isJoystickMoving(): Boolean {
 
 fun KeyEvent.isGamepadKeyEvent(): Boolean {
     val isGamepad = isFromSource(InputDevice.SOURCE_GAMEPAD) ||
-            (device != null && device.supportsSource(InputDevice.SOURCE_GAMEPAD))
+            (device != null && device.supportsSource(InputDevice.SOURCE_GAMEPAD)) ||
+            //Algunos genéricos solo se anuncian como palanca
+            (device != null && device.supportsSource(InputDevice.SOURCE_JOYSTICK) && KeyEvent.isGamepadButton(keyCode))
 
     return isGamepad || isDpadKeyEvent()
 }
 
 private fun KeyEvent.isDpadKeyEvent(): Boolean {
     return (isFromSource(InputDevice.SOURCE_GAMEPAD) && isFromSource(InputDevice.SOURCE_DPAD)) &&
-            device.keyboardType != InputDevice.KEYBOARD_TYPE_ALPHABETIC
+            device?.keyboardType != InputDevice.KEYBOARD_TYPE_ALPHABETIC
 }
 
 fun InputDevice?.isGamepadDevice(): Boolean {

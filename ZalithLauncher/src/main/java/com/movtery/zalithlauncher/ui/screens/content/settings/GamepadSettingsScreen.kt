@@ -61,7 +61,8 @@ import com.movtery.zalithlauncher.ui.control.GamepadBindingKeyboard
 import com.movtery.zalithlauncher.ui.control.gamepad.GamepadMap
 import com.movtery.zalithlauncher.ui.control.gamepad.JoystickMode
 import com.movtery.zalithlauncher.ui.control.gamepad.getNameByGamepadEvent
-import com.movtery.zalithlauncher.ui.control.gamepad.remapperMMKV
+import com.movtery.zalithlauncher.ui.master.PadTesterDialog
+import com.movtery.zalithlauncher.ui.control.gamepad.resetRemappers
 import com.movtery.zalithlauncher.ui.screens.NestedNavKey
 import com.movtery.zalithlauncher.ui.screens.NormalNavKey
 import com.movtery.zalithlauncher.ui.screens.TitledNavKey
@@ -102,6 +103,8 @@ fun GamepadSettingsScreen(
     eventViewModel: EventViewModel,
 ) {
     val viewModel: GamepadViewModel = viewModel()
+    var testing by remember { mutableStateOf(false) }
+    if (testing) PadTesterDialog(onDismiss = { testing = false })
 
     var bindKeyOperation by remember { mutableStateOf<BindKeyOperation>(BindKeyOperation.None) }
     var createConfigOperation by remember {
@@ -184,9 +187,17 @@ BaseScreen(
                         .fillMaxWidth()
                         .animated(ctx)
                 ) {
-                    SwitchSettingsCard(
+                    SettingsCard(
                         modifier = Modifier.fillMaxWidth(),
                         position = CardPosition.Top,
+                        title = stringResource(R.string.pad_title),
+                        summary = stringResource(R.string.pad_summary),
+                        onClick = { testing = true }
+                    )
+
+                    SwitchSettingsCard(
+                        modifier = Modifier.fillMaxWidth(),
+                        position = CardPosition.Middle,
                         unit = ControlSettings.gamepadControl,
                         title = stringResource(R.string.settings_gamepad_title),
                         summary = stringResource(R.string.settings_gamepad_summary)
@@ -229,8 +240,7 @@ BaseScreen(
                         enabled = remapEnabled,
                         onClick = {
                             scope.launch(Dispatchers.IO) {
-                                val mmkv = remapperMMKV()
-                                mmkv.clearAll()
+                                resetRemappers()
                                 eventViewModel.sendToast(
                                     androidText(R.string.settings_gamepad_remapping_reset_finished)
                                 )

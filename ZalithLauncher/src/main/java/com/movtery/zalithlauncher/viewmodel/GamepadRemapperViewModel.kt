@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.viewmodel
 
+import android.view.InputDevice
 import android.view.KeyEvent
 import android.view.MotionEvent
 import androidx.compose.runtime.getValue
@@ -27,7 +28,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.movtery.zalithlauncher.ui.control.gamepad.GamepadRemapOperation
 import com.movtery.zalithlauncher.ui.control.gamepad.GamepadRemapper
+import com.movtery.zalithlauncher.ui.control.gamepad.autoRemapper
 import com.movtery.zalithlauncher.ui.control.gamepad.remapperMMKV
+import com.movtery.zalithlauncher.ui.control.gamepad.savedRemapper
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.launch
@@ -68,8 +71,8 @@ class GamepadRemapperViewModel: ViewModel() {
         }
     }
 
-    fun findMapping(deviceName: String): GamepadRemapper? {
-        return allRemappers[deviceName] ?: loadByDeviceName(deviceName)?.also { remapper ->
+    fun findMapping(deviceName: String, device: InputDevice?): GamepadRemapper? {
+        return allRemappers[deviceName] ?: (savedRemapper(deviceName) ?: device?.autoRemapper())?.also { remapper ->
             applyMapping(deviceName, remapper)
         }
     }
@@ -90,14 +93,6 @@ class GamepadRemapperViewModel: ViewModel() {
 
     fun applyMapping(deviceName: String, remapper: GamepadRemapper) {
         allRemappers[deviceName] = remapper
-    }
-
-    private fun loadByDeviceName(deviceName: String): GamepadRemapper? {
-        val mmkv = remapperMMKV()
-        return mmkv.decodeParcelable(deviceName, GamepadRemapper::class.java)?.takeIf { remapper ->
-            //检查版本号，如果过旧则不能使用
-            !remapper.isOldVersion()
-        }
     }
 
     private val saveMutex = Mutex()
