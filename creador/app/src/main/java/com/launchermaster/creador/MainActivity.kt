@@ -21,6 +21,7 @@ import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.rememberScrollState
@@ -83,7 +84,7 @@ private fun App(shelf: Shelf) {
     var ready by remember { mutableStateOf(false) }
     val now = open
     if (ready) ReadyGallery { ready = false }
-    else if (now == null) Gallery(list, onOpen = { open = it }, onNew = { open = shelf.fresh(starter) }, onReady = { ready = true }, onDelete = { s -> shelf.delete(s.id); list = list?.filter { it.id != s.id } })
+    else if (now == null) Gallery(list, onOpen = { open = it }, onNew = { open = shelf.fresh(starter) }, onReady = { ready = true }, onExample = { open = shelf.fresh(it) }, onDelete = { s -> shelf.delete(s.id); list = list?.filter { it.id != s.id } })
     else Editor(now, shelf) { open = null }
 }
 
@@ -98,7 +99,7 @@ private fun still(s: Saved, w: Int, h: Int): ImageBitmap {
 }
 
 @Composable
-private fun Gallery(list: List<Saved>?, onOpen: (Saved) -> Unit, onNew: () -> Unit, onReady: () -> Unit, onDelete: (Saved) -> Unit) {
+private fun Gallery(list: List<Saved>?, onOpen: (Saved) -> Unit, onNew: () -> Unit, onReady: () -> Unit, onExample: (Design) -> Unit, onDelete: (Saved) -> Unit) {
     var ask by remember { mutableStateOf<Saved?>(null) }
     Column(Modifier.fillMaxSize().safeDrawingPadding().padding(horizontal = 16.dp)) {
         Spacer(Modifier.height(16.dp))
@@ -117,6 +118,14 @@ private fun Gallery(list: List<Saved>?, onOpen: (Saved) -> Unit, onNew: () -> Un
                     Box(Modifier.fillMaxWidth().aspectRatio(.78f), Alignment.Center) { pic?.let { Image(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Fit) } }
                     Text(s.design.name, maxLines = 1, overflow = TextOverflow.Ellipsis, fontWeight = FontWeight.Bold)
                     TextButton({ ask = s }, contentPadding = PaddingValues(0.dp)) { Text("Borrar", color = Soft) }
+                }
+            }
+            item(span = { GridItemSpan(maxLineSpan) }) { Text("Empieza con un ejemplo", color = Soft, modifier = Modifier.padding(top = 8.dp)) }
+            items(Design.examples, key = { "ejemplo " + it.name }) { d ->
+                val pic by produceState<ImageBitmap?>(null, d) { value = withContext(Dispatchers.Default) { still(Saved("", d), 210, 270) } }
+                Column(Modifier.clip(Cut).background(Panel).border(1.dp, Ice.copy(alpha = .4f), Cut).clickable { onExample(d) }.padding(10.dp)) {
+                    Box(Modifier.fillMaxWidth().aspectRatio(.78f), Alignment.Center) { pic?.let { Image(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Fit) } }
+                    Text(d.name, maxLines = 1, overflow = TextOverflow.Ellipsis, fontWeight = FontWeight.Bold)
                 }
             }
         }

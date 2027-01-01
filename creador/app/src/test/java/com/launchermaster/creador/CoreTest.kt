@@ -11,6 +11,7 @@ import org.junit.Test
 class CoreTest {
     @Test fun todasLasOpcionesSeArman() {
         for (p in Part.entries) for (i in p.options.indices) for (body in Part.Body.options.indices) assertTrue(Builder.build(Design().with(p, i).with(Part.Body, body)).bones.size > 40)
+        Design.examples.forEach { Builder.build(it) }
         repeat(400) { Builder.build(Design.random("x", Random(it))) }
     }
 
