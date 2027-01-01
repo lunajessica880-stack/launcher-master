@@ -20,6 +20,7 @@ cambia(J + "Metadata.java",
     ('getWorkingDirectory("hmcl")', 'getWorkingDirectory("launcher-master")'), ('resolve(".hmcl")', 'resolve(".launcher-master")'))
 # Nunca busca las actualizaciones de HMCL: lo cambiarían por el otro programa
 cambia(J + "upgrade/UpdateChecker.java", ("requestCheckUpdate(UpdateChannel channel, boolean preview) {\n", 'requestCheckUpdate(UpdateChannel channel, boolean preview) {\n        if (Metadata.NAME.startsWith("Launcher Master"))\n            return;\n\n'))
+cambia(J + "ui/Controllers.java", ('i18n("launcher.title.unofficial", Metadata.VERSION)', 'Metadata.FULL_NAME + " " + Metadata.VERSION'))
 # El aviso de autoría de HMCL se queda: lo pide su licencia
 cambia(J + "ui/main/AboutPage.java", ('setTitle("Hello Minecraft! Launcher")', 'setTitle(Metadata.NAME)'), ("launcher.setSubtitle(Metadata.VERSION);", 'launcher.setSubtitle(Metadata.VERSION + " · " + i18n("master.based"));'))
 cambia(J + "theme/BuiltinBackground.java", ('"2021-08-26", "#3F6AA2"', '"2021-08-26", "#7C3AED"'), ('"2016-02-25", "#354264"', '"2016-02-25", "#2FA8A0"'), ('"2015-06-22", "#FBC578"', '"2015-06-22", "#FF8A66"'))
