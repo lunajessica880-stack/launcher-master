@@ -24,7 +24,7 @@ class CoreTest {
         val out = ByteArrayOutputStream(); Export.zip(Design("Con \"comillas\""), "", null, out)
         val names = mutableMapOf<String, ByteArray>()
         ZipInputStream(ByteArrayInputStream(out.toByteArray())).use { z -> while (true) { val e = z.nextEntry ?: break; names[e.name] = z.readBytes() } }
-        assertEquals(setOf("ysm.json", "models/main.json", "models/arm.json", "animations/main.animation.json", "animations/tac.animation.json", "textures/modelo.png"), names.keys)
+        assertEquals(setOf("ysm.json", "models/main.json", "models/arm.json", "animations/main.animation.json", "animations/tac.animation.json", "animations/extra.animation.json", "textures/modelo.png"), names.keys)
         assertTrue(names.getValue("ysm.json").decodeToString().contains("Con \\\"comillas\\\""))
         assertTrue(names.getValue("animations/main.animation.json").decodeToString().contains("parallel0"))
     }
