@@ -99,6 +99,8 @@ object ControlManager {
         try {
             val file = getNewRandomFile()
             context.copyAssetFile(fileName = "master_layout.json", output = file, overwrite = false)
+            //La misma distribución con botones más chicos, para quien quiera ver más el juego
+            context.copyAssetFile(fileName = "master_layout_small.json", output = getNewRandomFile(), overwrite = false)
             val current = File(PathManager.DIR_CONTROL_LAYOUTS, ControlSettings.controlLayout.getValue())
             val info = current.takeIf { it.isFile }?.let { runCatching { loadLayoutFromFileUncheck(it).info }.getOrNull() }
             if (info == null || (info.name.default == "default" && info.author.default == "MovTery")) {

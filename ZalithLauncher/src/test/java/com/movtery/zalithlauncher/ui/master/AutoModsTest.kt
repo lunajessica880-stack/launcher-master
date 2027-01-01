@@ -76,6 +76,7 @@ class AutoModsTest {
 
     @Test
     fun theButtonsWithPicturesLoad() {
+        assertEquals(16, loadLayoutFromString(java.io.File("src/main/assets/master_layout_small.json").readText()).layers.sumOf { it.normalButtons.size })
         val layout = loadLayoutFromString(java.io.File("src/main/assets/master_layout.json").readText())
         val buttons = layout.layers.flatMap { it.normalButtons }
         assertEquals(16, buttons.size)

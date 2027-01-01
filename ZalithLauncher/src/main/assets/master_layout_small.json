@@ -1,0 +1,766 @@
+{
+ "info": {
+  "name": {
+   "default": "Launcher Master (chico)",
+   "matchQueue": []
+  },
+  "author": {
+   "default": "Launcher Master",
+   "matchQueue": []
+  },
+  "description": {
+   "default": "Buttons with pictures, like the phone version of the game",
+   "matchQueue": [
+    {
+     "language_tag": "es",
+     "value": "Botones con dibujos, parecidos a los del juego de celular"
+    }
+   ]
+  },
+  "versionCode": 1,
+  "versionName": "1.0"
+ },
+ "layers": [
+  {
+   "name": "ocultar",
+   "uuid": "4fd12aabfe22",
+   "hide": false,
+   "visibilityType": "always",
+   "normalButtons": [
+    {
+     "text": {
+      "default": ":ojo: Hide",
+      "matchQueue": [
+       {
+        "language_tag": "es",
+        "value": ":ojo: Ocultar"
+       }
+      ]
+     },
+     "uuid": "584d8c4fa2815d2802",
+     "position": {
+      "x": 10000,
+      "y": 0
+     },
+     "buttonSize": {
+      "type": "percentage",
+      "widthDp": 50.0,
+      "heightDp": 50.0,
+      "widthPercentage": 975,
+      "heightPercentage": 975,
+      "widthReference": "screen_height",
+      "heightReference": "screen_height"
+     },
+     "buttonStyle": "a4c123b1612d",
+     "visibilityType": "always",
+     "clickEvents": [
+      {
+       "type": "switch_layer",
+       "key": "149d439536b3"
+      },
+      {
+       "type": "switch_layer",
+       "key": "216fdaeeb975"
+      },
+      {
+       "type": "switch_layer",
+       "key": "729fae923d5a"
+      }
+     ],
+     "isSwipple": false,
+     "isPenetrable": false,
+     "isToggleable": false
+    },
+    {
+     "text": {
+      "default": ":pausa: Pause",
+      "matchQueue": [
+       {
+        "language_tag": "es",
+        "value": ":pausa: Pausa"
+       }
+      ]
+     },
+     "uuid": "8f219e9cb0eb53f169",
+     "position": {
+      "x": 0,
+      "y": 0
+     },
+     "buttonSize": {
+      "type": "percentage",
+      "widthDp": 50.0,
+      "heightDp": 50.0,
+      "widthPercentage": 975,
+      "heightPercentage": 975,
+      "widthReference": "screen_height",
+      "heightReference": "screen_height"
+     },
+     "buttonStyle": "a4c123b1612d",
+     "visibilityType": "always",
+     "clickEvents": [
+      {
+       "type": "key",
+       "key": "GLFW_KEY_ESCAPE"
+      }
+     ],
+     "isSwipple": false,
+     "isPenetrable": false,
+     "isToggleable": false
+    },
+    {
+     "text": {
+      "default": ":ajustes: Settings",
+      "matchQueue": [
+       {
+        "language_tag": "es",
+        "value": ":ajustes: Ajustes"
+       }
+      ]
+     },
+     "uuid": "47ccf25ec84d8dbc74",
+     "position": {
+      "x": 499,
+      "y": 0
+     },
+     "buttonSize": {
+      "type": "percentage",
+      "widthDp": 50.0,
+      "heightDp": 50.0,
+      "widthPercentage": 975,
+      "heightPercentage": 975,
+      "widthReference": "screen_height",
+      "heightReference": "screen_height"
+     },
+     "buttonStyle": "a4c123b1612d",
+     "visibilityType": "always",
+     "clickEvents": [
+      {
+       "type": "launcher_event",
+       "key": "launcher.event.switch_menu"
+      }
+     ],
+     "isSwipple": false,
+     "isPenetrable": false,
+     "isToggleable": false
+    }
+   ]
+  },
+  {
+   "name": "menu",
+   "uuid": "149d439536b3",
+   "hide": false,
+   "visibilityType": "always",
+   "normalButtons": [
+    {
+     "text": {
+      "default": ":chat: Chat",
+      "matchQueue": [
+       {
+        "language_tag": "es",
+        "value": ":chat: Chat"
+       }
+      ]
+     },
+     "uuid": "254770f58904dba41e",
+     "position": {
+      "x": 998,
+      "y": 0
+     },
+     "buttonSize": {
+      "type": "percentage",
+      "widthDp": 50.0,
+      "heightDp": 50.0,
+      "widthPercentage": 975,
+      "heightPercentage": 975,
+      "widthReference": "screen_height",
+      "heightReference": "screen_height"
+     },
+     "buttonStyle": "a4c123b1612d",
+     "visibilityType": "always",
+     "clickEvents": [
+      {
+       "type": "key",
+       "key": "GLFW_KEY_T"
+      }
+     ],
+     "isSwipple": false,
+     "isPenetrable": false,
+     "isToggleable": false
+    },
+    {
+     "text": {
+      "default": ":teclado: Keyboard",
+      "matchQueue": [
+       {
+        "language_tag": "es",
+        "value": ":teclado: Teclado"
+       }
+      ]
+     },
+     "uuid": "cccc3fc1626e53a130",
+     "position": {
+      "x": 1498,
+      "y": 0
+     },
+     "buttonSize": {
+      "type": "percentage",
+      "widthDp": 50.0,
+      "heightDp": 50.0,
+      "widthPercentage": 975,
+      "heightPercentage": 975,
+      "widthReference": "screen_height",
+      "heightReference": "screen_height"
+     },
+     "buttonStyle": "a4c123b1612d",
+     "visibilityType": "always",
+     "clickEvents": [
+      {
+       "type": "launcher_event",
+       "key": "launcher.event.switch_ime"
+      }
+     ],
+     "isSwipple": false,
+     "isPenetrable": false,
+     "isToggleable": false
+    },
+    {
+     "text": {
+      "default": ":inventario: Inventory",
+      "matchQueue": [
+       {
+        "language_tag": "es",
+        "value": ":inventario: Inventario"
+       }
+      ]
+     },
+     "uuid": "43b026c48bbf33feff",
+     "position": {
+      "x": 7330,
+      "y": 10000
+     },
+     "buttonSize": {
+      "type": "percentage",
+      "widthDp": 50.0,
+      "heightDp": 50.0,
+      "widthPercentage": 1053,
+      "heightPercentage": 1053,
+      "widthReference": "screen_height",
+      "heightReference": "screen_height"
+     },
+     "buttonStyle": "a4c123b1612d",
+     "visibilityType": "always",
+     "clickEvents": [
+      {
+       "type": "key",
+       "key": "GLFW_KEY_E"
+      }
+     ],
+     "isSwipple": false,
+     "isPenetrable": false,
+     "isToggleable": false
+    }
+   ]
+  },
+  {
+   "name": "juego",
+   "uuid": "216fdaeeb975",
+   "hide": false,
+   "visibilityType": "in_game",
+   "normalButtons": [
+    {
+     "text": {
+      "default": ":camara: Camera",
+      "matchQueue": [
+       {
+        "language_tag": "es",
+        "value": ":camara: Cámara"
+       }
+      ]
+     },
+     "uuid": "9243a8f506b40928b5",
+     "position": {
+      "x": 0,
+      "y": 1150
+     },
+     "buttonSize": {
+      "type": "percentage",
+      "widthDp": 50.0,
+      "heightDp": 50.0,
+      "widthPercentage": 975,
+      "heightPercentage": 975,
+      "widthReference": "screen_height",
+      "heightReference": "screen_height"
+     },
+     "buttonStyle": "a4c123b1612d",
+     "visibilityType": "always",
+     "clickEvents": [
+      {
+       "type": "key",
+       "key": "GLFW_KEY_F5"
+      }
+     ],
+     "isSwipple": false,
+     "isPenetrable": false,
+     "isToggleable": false
+    },
+    {
+     "text": {
+      "default": ":jugadores: Players",
+      "matchQueue": [
+       {
+        "language_tag": "es",
+        "value": ":jugadores: Jugadores"
+       }
+      ]
+     },
+     "uuid": "b7a767c76fb008f86b",
+     "position": {
+      "x": 499,
+      "y": 1150
+     },
+     "buttonSize": {
+      "type": "percentage",
+      "widthDp": 50.0,
+      "heightDp": 50.0,
+      "widthPercentage": 975,
+      "heightPercentage": 975,
+      "widthReference": "screen_height",
+      "heightReference": "screen_height"
+     },
+     "buttonStyle": "a4c123b1612d",
+     "visibilityType": "always",
+     "clickEvents": [
+      {
+       "type": "key",
+       "key": "GLFW_KEY_TAB"
+      }
+     ],
+     "isSwipple": false,
+     "isPenetrable": false,
+     "isToggleable": false
+    },
+    {
+     "text": {
+      "default": ":datos: Info",
+      "matchQueue": [
+       {
+        "language_tag": "es",
+        "value": ":datos: Datos"
+       }
+      ]
+     },
+     "uuid": "ebb2737f6a6f0fb23c",
+     "position": {
+      "x": 998,
+      "y": 1150
+     },
+     "buttonSize": {
+      "type": "percentage",
+      "widthDp": 50.0,
+      "heightDp": 50.0,
+      "widthPercentage": 975,
+      "heightPercentage": 975,
+      "widthReference": "screen_height",
+      "heightReference": "screen_height"
+     },
+     "buttonStyle": "a4c123b1612d",
+     "visibilityType": "always",
+     "clickEvents": [
+      {
+       "type": "key",
+       "key": "GLFW_KEY_F3"
+      }
+     ],
+     "isSwipple": false,
+     "isPenetrable": false,
+     "isToggleable": false
+    },
+    {
+     "text": {
+      "default": ":correr: Sprint",
+      "matchQueue": [
+       {
+        "language_tag": "es",
+        "value": ":correr: Correr"
+       }
+      ]
+     },
+     "uuid": "6f5da2cec255404e4f",
+     "position": {
+      "x": 250,
+      "y": 4300
+     },
+     "buttonSize": {
+      "type": "percentage",
+      "widthDp": 50.0,
+      "heightDp": 50.0,
+      "widthPercentage": 1092,
+      "heightPercentage": 1092,
+      "widthReference": "screen_height",
+      "heightReference": "screen_height"
+     },
+     "buttonStyle": "a4c123b1612d",
+     "visibilityType": "always",
+     "clickEvents": [
+      {
+       "type": "key",
+       "key": "GLFW_KEY_LEFT_CONTROL"
+      }
+     ],
+     "isSwipple": false,
+     "isPenetrable": false,
+     "isToggleable": true
+    },
+    {
+     "text": {
+      "default": ":tirar: Drop",
+      "matchQueue": [
+       {
+        "language_tag": "es",
+        "value": ":tirar: Tirar"
+       }
+      ]
+     },
+     "uuid": "b440034d6608697a8d",
+     "position": {
+      "x": 7330,
+      "y": 8800
+     },
+     "buttonSize": {
+      "type": "percentage",
+      "widthDp": 50.0,
+      "heightDp": 50.0,
+      "widthPercentage": 975,
+      "heightPercentage": 975,
+      "widthReference": "screen_height",
+      "heightReference": "screen_height"
+     },
+     "buttonStyle": "a4c123b1612d",
+     "visibilityType": "always",
+     "clickEvents": [
+      {
+       "type": "key",
+       "key": "GLFW_KEY_Q"
+      }
+     ],
+     "isSwipple": false,
+     "isPenetrable": false,
+     "isToggleable": false
+    },
+    {
+     "text": {
+      "default": ":cambiar_mano: Swap",
+      "matchQueue": [
+       {
+        "language_tag": "es",
+        "value": ":cambiar_mano: Otra mano"
+       }
+      ]
+     },
+     "uuid": "41bed440e50454f31a",
+     "position": {
+      "x": 7330,
+      "y": 7600
+     },
+     "buttonSize": {
+      "type": "percentage",
+      "widthDp": 50.0,
+      "heightDp": 50.0,
+      "widthPercentage": 975,
+      "heightPercentage": 975,
+      "widthReference": "screen_height",
+      "heightReference": "screen_height"
+     },
+     "buttonStyle": "a4c123b1612d",
+     "visibilityType": "always",
+     "clickEvents": [
+      {
+       "type": "key",
+       "key": "GLFW_KEY_F"
+      }
+     ],
+     "isSwipple": false,
+     "isPenetrable": false,
+     "isToggleable": false
+    },
+    {
+     "text": {
+      "default": ":atacar: Attack",
+      "matchQueue": [
+       {
+        "language_tag": "es",
+        "value": ":atacar: Atacar"
+       }
+      ]
+     },
+     "uuid": "f3176813e02ea68ef7",
+     "position": {
+      "x": 8850,
+      "y": 6350
+     },
+     "buttonSize": {
+      "type": "percentage",
+      "widthDp": 50.0,
+      "heightDp": 50.0,
+      "widthPercentage": 1560,
+      "heightPercentage": 1560,
+      "widthReference": "screen_height",
+      "heightReference": "screen_height"
+     },
+     "buttonStyle": "d272d1371c17",
+     "visibilityType": "always",
+     "clickEvents": [
+      {
+       "type": "launcher_event",
+       "key": "GLFW_MOUSE_BUTTON_LEFT"
+      }
+     ],
+     "isSwipple": false,
+     "isPenetrable": true,
+     "isToggleable": false
+    },
+    {
+     "text": {
+      "default": ":usar: Use / Eat",
+      "matchQueue": [
+       {
+        "language_tag": "es",
+        "value": ":usar: Usar / Comer"
+       }
+      ]
+     },
+     "uuid": "86e4d3cea27d26934b",
+     "position": {
+      "x": 9800,
+      "y": 6350
+     },
+     "buttonSize": {
+      "type": "percentage",
+      "widthDp": 50.0,
+      "heightDp": 50.0,
+      "widthPercentage": 1560,
+      "heightPercentage": 1560,
+      "widthReference": "screen_height",
+      "heightReference": "screen_height"
+     },
+     "buttonStyle": "d272d1371c17",
+     "visibilityType": "always",
+     "clickEvents": [
+      {
+       "type": "launcher_event",
+       "key": "GLFW_MOUSE_BUTTON_RIGHT"
+      }
+     ],
+     "isSwipple": false,
+     "isPenetrable": true,
+     "isToggleable": false
+    },
+    {
+     "text": {
+      "default": ":agacharse: Sneak",
+      "matchQueue": [
+       {
+        "language_tag": "es",
+        "value": ":agacharse: Agacharse"
+       }
+      ]
+     },
+     "uuid": "484e73cf575dcad6ba",
+     "position": {
+      "x": 8850,
+      "y": 8800
+     },
+     "buttonSize": {
+      "type": "percentage",
+      "widthDp": 50.0,
+      "heightDp": 50.0,
+      "widthPercentage": 1560,
+      "heightPercentage": 1560,
+      "widthReference": "screen_height",
+      "heightReference": "screen_height"
+     },
+     "buttonStyle": "d272d1371c17",
+     "visibilityType": "always",
+     "clickEvents": [
+      {
+       "type": "key",
+       "key": "GLFW_KEY_LEFT_SHIFT"
+      }
+     ],
+     "isSwipple": false,
+     "isPenetrable": false,
+     "isToggleable": true
+    },
+    {
+     "text": {
+      "default": ":saltar: Jump",
+      "matchQueue": [
+       {
+        "language_tag": "es",
+        "value": ":saltar: Saltar"
+       }
+      ]
+     },
+     "uuid": "2b0aee0ca923732881",
+     "position": {
+      "x": 9800,
+      "y": 8800
+     },
+     "buttonSize": {
+      "type": "percentage",
+      "widthDp": 50.0,
+      "heightDp": 50.0,
+      "widthPercentage": 1560,
+      "heightPercentage": 1560,
+      "widthReference": "screen_height",
+      "heightReference": "screen_height"
+     },
+     "buttonStyle": "d272d1371c17",
+     "visibilityType": "always",
+     "clickEvents": [
+      {
+       "type": "key",
+       "key": "GLFW_KEY_SPACE"
+      }
+     ],
+     "isSwipple": false,
+     "isPenetrable": false,
+     "isToggleable": false
+    }
+   ]
+  },
+  {
+   "name": "mover",
+   "uuid": "729fae923d5a",
+   "hide": false,
+   "visibilityType": "in_game",
+   "joystickButtons": [
+    {
+     "uuid": "827283e0ad84173581",
+     "position": {
+      "x": 1121,
+      "y": 8300
+     },
+     "sizePercentage": 3417,
+     "lockEvents": [
+      {
+       "type": "key",
+       "key": "GLFW_KEY_LEFT_CONTROL"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "styles": [
+  {
+   "name": "boton",
+   "uuid": "a4c123b1612d",
+   "animateSwap": false,
+   "commonStyle": false,
+   "lightStyle": {
+    "alpha": 1.0,
+    "pressedAlpha": 1.0,
+    "backgroundColor": 1493172224,
+    "pressedBackgroundColor": 3005185023,
+    "contentColor": 4076863487,
+    "pressedContentColor": 4294967295,
+    "borderWidth": 1,
+    "pressedBorderWidth": 2,
+    "borderColor": 2361383167,
+    "pressedBorderColor": 4294967295,
+    "borderRadius": {
+     "topStart": 18.0,
+     "topEnd": 18.0,
+     "bottomEnd": 18.0,
+     "bottomStart": 18.0
+    },
+    "pressedBorderRadius": {
+     "topStart": 18.0,
+     "topEnd": 18.0,
+     "bottomEnd": 18.0,
+     "bottomStart": 18.0
+    }
+   },
+   "darkStyle": {
+    "alpha": 1.0,
+    "pressedAlpha": 1.0,
+    "backgroundColor": 1493172224,
+    "pressedBackgroundColor": 3005185023,
+    "contentColor": 4076863487,
+    "pressedContentColor": 4294967295,
+    "borderWidth": 1,
+    "pressedBorderWidth": 2,
+    "borderColor": 2361383167,
+    "pressedBorderColor": 4294967295,
+    "borderRadius": {
+     "topStart": 18.0,
+     "topEnd": 18.0,
+     "bottomEnd": 18.0,
+     "bottomStart": 18.0
+    },
+    "pressedBorderRadius": {
+     "topStart": 18.0,
+     "topEnd": 18.0,
+     "bottomEnd": 18.0,
+     "bottomStart": 18.0
+    }
+   }
+  },
+  {
+   "name": "grande",
+   "uuid": "d272d1371c17",
+   "animateSwap": false,
+   "commonStyle": false,
+   "lightStyle": {
+    "alpha": 1.0,
+    "pressedAlpha": 1.0,
+    "backgroundColor": 1711276032,
+    "pressedBackgroundColor": 3005185023,
+    "contentColor": 4076863487,
+    "pressedContentColor": 4294967295,
+    "borderWidth": 1,
+    "pressedBorderWidth": 2,
+    "borderColor": 2361383167,
+    "pressedBorderColor": 4294967295,
+    "borderRadius": {
+     "topStart": 28.0,
+     "topEnd": 28.0,
+     "bottomEnd": 28.0,
+     "bottomStart": 28.0
+    },
+    "pressedBorderRadius": {
+     "topStart": 28.0,
+     "topEnd": 28.0,
+     "bottomEnd": 28.0,
+     "bottomStart": 28.0
+    }
+   },
+   "darkStyle": {
+    "alpha": 1.0,
+    "pressedAlpha": 1.0,
+    "backgroundColor": 1711276032,
+    "pressedBackgroundColor": 3005185023,
+    "contentColor": 4076863487,
+    "pressedContentColor": 4294967295,
+    "borderWidth": 1,
+    "pressedBorderWidth": 2,
+    "borderColor": 2361383167,
+    "pressedBorderColor": 4294967295,
+    "borderRadius": {
+     "topStart": 28.0,
+     "topEnd": 28.0,
+     "bottomEnd": 28.0,
+     "bottomStart": 28.0
+    },
+    "pressedBorderRadius": {
+     "topStart": 28.0,
+     "topEnd": 28.0,
+     "bottomEnd": 28.0,
+     "bottomStart": 28.0
+    }
+   }
+  }
+ ],
+ "editorVersion": 12
+}
