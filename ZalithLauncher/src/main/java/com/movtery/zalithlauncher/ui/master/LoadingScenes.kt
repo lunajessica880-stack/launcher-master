@@ -72,6 +72,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.movtery.zalithlauncher.BuildKeys
 import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.ui.components.VideoPlayer
 import kotlin.random.Random
@@ -142,7 +143,7 @@ private fun LoadingWindow(title: String, details: List<String>, modifier: Modifi
     Column(modifier.rotate(-1.5f).widthIn(max = 270.dp).shadow(12.dp).background(Color(0xFFDFE7EC)).border(2.dp, Color.White)) {
         Row(
             modifier = Modifier.fillMaxWidth().background(Brush.horizontalGradient(listOf(Color(0xFFC2483A), Color(0xFFE8943A)))).padding(horizontal = 10.dp, vertical = 4.dp)
-        ) { Text(stringResource(R.string.app_name), color = Color.White, fontWeight = FontWeight.Bold, fontSize = 12.sp) }
+        ) { Text(BuildKeys.LAUNCHER_NAME, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 12.sp) }
         Column(Modifier.padding(horizontal = 12.dp, vertical = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Text(stringResource(R.string.scene_loading), color = ink, fontSize = 12.sp)
             Text(
