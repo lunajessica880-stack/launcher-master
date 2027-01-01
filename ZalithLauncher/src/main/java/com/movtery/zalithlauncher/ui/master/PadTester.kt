@@ -120,11 +120,13 @@ fun stickHealth(rest: Float): StickHealth = when {
     else -> StickHealth.Drifting
 }
 
+private fun connectedPad(): InputDevice? = InputDevice.getDeviceIds().toList().firstNotNullOfOrNull { id -> InputDevice.getDevice(id)?.takeIf { it.isGamepadDevice() } }
+
 /** Revisa un control: si se reconoce, qué responde, y si las palancas se mueven solas */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun PadTesterDialog(onDismiss: () -> Unit) {
-    var device by remember { mutableStateOf(InputDevice.getDeviceIds().firstNotNullOfOrNull { id -> InputDevice.getDevice(id)?.takeIf { it.isGamepadDevice() } }) }
+    var device by remember { mutableStateOf(connectedPad()) }
     var state by remember { mutableStateOf(PadState()) }
     var measuring by remember { mutableStateOf(false) }
     var rest by remember { mutableStateOf<Float?>(null) }
@@ -136,7 +138,7 @@ fun PadTesterDialog(onDismiss: () -> Unit) {
     LaunchedEffect(Unit) {
         while (true) {
             delay(1000)
-            val now = InputDevice.getDeviceIds().firstNotNullOfOrNull { id -> InputDevice.getDevice(id)?.takeIf { it.isGamepadDevice() } }
+            val now = connectedPad()
             if (now?.descriptor != device?.descriptor && (now == null || device == null || InputDevice.getDevice(device!!.id) == null)) {
                 device = now
                 state = PadState()
