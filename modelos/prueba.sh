@@ -13,14 +13,15 @@ cp "$AQUI"/muestras/*.zip "$C/"
 echo eula=true > $P/run/eula.txt
 printf 'online-mode=false\nwhite-list=false\nenforce-whitelist=false\nlevel-type=minecraft\\:flat\nspawn-protection=0\ndifficulty=peaceful\ngamemode=creative\nview-distance=4\n' > $P/run/server.properties
 rm -f /tmp/ordenes; mkfifo /tmp/ordenes; exec 7<>/tmp/ordenes; di() { echo "$1" >&7; }
-(./gradlew :$P:runServer $X --args=nogui --console=plain < /tmp/ordenes > "$OUT/servidor.txt" 2>&1) &
+(bash ./gradlew :$P:runServer $X --args=nogui --console=plain < /tmp/ordenes > "$OUT/servidor.txt" 2>&1) &
 for i in $(seq 1 120); do grep -q 'Done (' "$OUT/servidor.txt" && break; sleep 5; done
 grep -E 'Loaded [0-9]+ models|Failed|ERROR' "$OUT/servidor.txt" | head
 # OpenGL por EGL: así la ventana sí sale en la pantalla de prueba
 export VK_DRIVER_FILES=/dev/null VK_ICD_FILENAMES=/dev/null SDL_VIDEODRIVER=x11 SDL_VIDEO_DRIVER=x11 SDL_VIDEO_FORCE_EGL=1 SDL_VIDEO_X11_FORCE_EGL=1 DISPLAY=:99 LIBGL_ALWAYS_SOFTWARE=1; Xvfb :99 -screen 0 1280x720x24 +extension GLX >/dev/null 2>&1 & sleep 3; openbox >/dev/null 2>&1 & sleep 2
 printf 'lang:es_mx\ntutorialStep:none\nonboardAccessibility:false\nskipMultiplayerWarning:true\npauseOnLostFocus:false\nguiScale:2\nrenderDistance:4\nmaxFps:30\n' > $P/run/options.txt
+grep -q 'Done (' "$OUT/servidor.txt" || { echo 'el servidor no abrió'; tail -5 "$OUT/servidor.txt"; exit 1; }
 # Sin la variable CI, Loom usa esta pantalla y no una oculta
-(env -u CI ./gradlew :$P:runClient $X --args="--username Prueba --width 1280 --height 720 --quickPlayMultiplayer localhost:25565" --console=plain > "$OUT/juego.txt" 2>&1) &
+(env -u CI bash ./gradlew :$P:runClient $X --args="--username Prueba --width 1280 --height 720 --quickPlayMultiplayer localhost:25565" --console=plain > "$OUT/juego.txt" 2>&1) &
 for i in $(seq 1 100); do grep -q 'joined the game' "$OUT/servidor.txt" && break; sleep 5; done
 sleep 45; xwininfo -root -tree | head -20; glxinfo -B 2>&1 | head -5; W=$(xdotool search --name Minecraft | tail -1); echo "ventana: $W"; xdotool windowactivate --sync "$W"; xdotool windowfocus "$W"; xdotool getwindowname "$(xdotool getwindowfocus)"; F=$P/run/screenshots
 # Captura la pantalla y también la foto del propio juego
