@@ -1217,6 +1217,10 @@
     <string name="scene_cave">La cueva</string>
     <string name="scene_sky">El cielo</string>
     <string name="scene_attack">Ataque especial</string>
+    <string name="scene_fire">Fuego</string>
+    <string name="scene_shadow">Sombras</string>
+    <string name="scene_lightning">Rayo</string>
+    <string name="scene_ice">Hielo</string>
     <string name="scene_pack">La manada</string>
     <string name="scene_loading">Cargando</string>
     <string-array name="loading_reflections">
@@ -1230,6 +1234,10 @@
         <item>No hay camino equivocado, solo lugares nuevos por explorar.</item>
         <item>Tu ritmo está bien: el mundo te espera.</item>
         <item>Enciende una antorcha y cambia toda la cueva.</item>
+        <item>Lo que te apasiona te da luz.</item>
+        <item>También en la oscuridad se aprende a ver.</item>
+        <item>Cuando sea el momento, hazlo sin dudar.</item>
+        <item>La calma también es una fuerza.</item>
     </string-array>
     <string name="models_title">Modelos de personaje</string>
     <string name="models_explain">Te pongo el mod de modelos tipo Yes Steve Model. Consigo una versión con Fabric, bajo el mod y lo dejo listo para jugar. Ya trae más de 20 modelos. No borro nada tuyo.</string>

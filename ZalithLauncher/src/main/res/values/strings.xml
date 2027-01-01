@@ -3453,6 +3453,10 @@
     <string name="scene_cave">The cave</string>
     <string name="scene_sky">The sky</string>
     <string name="scene_attack">Special attack</string>
+    <string name="scene_fire">Fire</string>
+    <string name="scene_shadow">Shadows</string>
+    <string name="scene_lightning">Lightning</string>
+    <string name="scene_ice">Ice</string>
     <string name="scene_pack">The pack</string>
     <string name="scene_loading">Loading</string>
     <string-array name="loading_reflections">
@@ -3466,6 +3470,10 @@
         <item>There is no wrong path, only new places to explore.</item>
         <item>Your pace is fine: the world waits for you.</item>
         <item>Light one torch and the whole cave changes.</item>
+        <item>What you love gives you light.</item>
+        <item>In the dark you also learn to see.</item>
+        <item>When the moment comes, do it without doubt.</item>
+        <item>Calm is also a strength.</item>
     </string-array>
     <string name="models_title">Character models</string>
     <string name="models_explain">I add the Yes Steve Model style models mod for you. I get a version with Fabric, download the mod and leave it ready to play. It already has more than 20 models. I never delete anything of yours.</string>
