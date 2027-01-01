@@ -38,7 +38,7 @@ jobs:
           path: /tmp/jar/*.jar
       - name: Abrir el juego con el mod
         run: |
-          sudo apt-get update -q && sudo apt-get install -qy xvfb xdotool imagemagick libgl1-mesa-dri mesa-vulkan-drivers >/dev/null
+          sudo apt-get update -q && sudo apt-get install -qy xvfb openbox xdotool imagemagick libgl1-mesa-dri mesa-vulkan-drivers >/dev/null
           bash modelos/prueba.sh /tmp/ysm /tmp/c
       - name: Guardar capturas
         if: always()
