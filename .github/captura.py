@@ -11,7 +11,7 @@ def tree():
     return adb("shell", "cat", "/sdcard/ui.xml").stdout.decode("utf8", "replace")
 EN = {"Estudio de temas": "Theme studio", "Cerrar": "Close", "Versiones": "Versions", "Descargas": "Downloads", "Cuentas": "Accounts",
       "Ajustes": "Settings", "Inicio": "Home", "Añadir cuenta": "Add Account", "Sin conexión: solo tu nombre": "Offline: just your player name",
-      "Cancelar": "Cancel", "Aceptar": "OK", "Instalar": "Install", "Entendido": "Got it", "Asistente": "Assistant", "Arranque del juego": "Game launch", "Mi teléfono": "My phone", "Guíame para poner mods": "Guide me to add mods", "Llévame": "Take me there", "Poner mods automático": "Add mods automatically", "Hazlo tú": "Do it for me", "Modelos de personaje": "Character models", "Ponlo por mí": "Set it up for me", "Pase": "Pass", "Terror": "Horror", "Mi cuenta": "My account", "Crear cuenta": "Create account", "Cerrar la guía": "Close guide"}
+      "Cancelar": "Cancel", "Aceptar": "OK", "Instalar": "Install", "Entendido": "Got it", "Asistente": "Assistant", "Arranque del juego": "Game launch", "Mi teléfono": "My phone", "Guíame para poner mods": "Guide me to add mods", "Llévame": "Take me there", "Poner mods automático": "Add mods automatically", "Hazlo tú": "Do it for me", "Modelos de personaje": "Character models", "Ponlo por mí": "Set it up for me", "Buscar más modelos en internet": "Find more models online", "Pase": "Pass", "Terror": "Horror", "Mi cuenta": "My account", "Crear cuenta": "Create account", "Cerrar la guía": "Close guide"}
 def tap(*words):
     words = [x for w in words for x in (w, EN.get(w)) if x]
     xml = tree()
@@ -119,6 +119,8 @@ def modelos():
     while time.time() < fin_t and not fin: time.sleep(7); fin = has("Version ready", "Versión lista", "I could not finish", "No pude terminar")
     shot("v_modelos_resultado"); print("modelos terminó", fin)
     print(adb("shell", "find /sdcard/Android/data/%s -path '*26.1.1*mods*' -name '*.jar'" % PKG).stdout.decode())
+    tap("Cerrar"); time.sleep(3); tap("Asistente"); time.sleep(3); tap("Modelos de personaje"); time.sleep(8)
+    print("página", tap("Buscar más modelos en internet")); time.sleep(25); shot("w_pagina_modelos"); tap("Cerrar"); time.sleep(3); tap("Cerrar")
 try:
     if home: modelos()
     if home: automatico()

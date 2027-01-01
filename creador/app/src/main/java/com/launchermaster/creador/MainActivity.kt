@@ -234,9 +234,9 @@ private fun Editor(start: Saved, shelf: Shelf, onBack: () -> Unit) {
 private fun Send(onDismiss: () -> Unit, onSave: () -> Unit, onShare: () -> Unit) {
     AlertDialog(onDismiss, { TextButton(onSave) { Text("Guardar archivo") } }, dismissButton = { TextButton(onShare) { Text("Compartir") } }, title = { Text("Usar en Minecraft") }, text = {
         Column(Modifier.verticalScroll(rememberScrollState()), Arrangement.spacedBy(8.dp)) {
-            Text("1. Necesitas el mod Modelos Launcher Master en tu versión de Minecraft.")
-            Text("2. Toca Guardar archivo y elige Launcher Master en el menú de carpetas.")
-            Text("3. Entra a la carpeta de tu juego y luego a config, yes_steve_model, custom. Esa carpeta aparece después de abrir el juego una vez con el mod.")
+            Text("1. Toca Guardar archivo y guárdalo en Descargas.")
+            Text("2. En Launcher Master abre Asistente y luego Modelos de personaje. Si no tienes el mod, ahí mismo se pone.")
+            Text("3. Toca Agregar un modelo mío y escoge este archivo.")
             Text("4. En el juego, pausa, toca Cambiar modelo y elige el tuyo. La primera vez te pide aceptar las condiciones del mod.")
         }
     })

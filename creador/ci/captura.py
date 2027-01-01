@@ -25,7 +25,7 @@ ok = ok and tap("Sorpréndeme"); time.sleep(2); shot("6_sorpresa"); ok = ok and 
 ok = ok and tap("Guardar archivo"); time.sleep(4); shot("8_guardar"); ok = ok and (tap("SAVE") or tap("Save")); time.sleep(3)
 ok = ok and "Modelo guardado." in tree(); shot("9_guardado"); ok = ok and tap("Entendido")
 ok = ok and tap("‹ Mis modelos"); time.sleep(3); shot("10_mis_modelos"); ok = ok and "Mi modelo" in tree()
-ok = ok and tap("Modelos listos de Yes Steve Model"); time.sleep(4); shot("11_listos"); ok = ok and tap("Wine Fox"); shot("12_ficha"); ok = ok and tap("Guardar archivo"); time.sleep(4); ok = ok and (tap("SAVE") or tap("Save")); time.sleep(3); ok = ok and "quedó guardado" in tree(); shot("13_listo_guardado")
+ok = ok and tap("Modelos listos de Yes Steve Model"); time.sleep(4); shot("11_listos"); ok = ok and tap("Chico de chaleco"); shot("12_ficha"); ok = ok and tap("Guardar archivo"); time.sleep(4); ok = ok and (tap("SAVE") or tap("Save")); time.sleep(3); ok = ok and "quedó guardado" in tree(); shot("13_listo_guardado")
 log = adb("logcat", "-d", "-v", "brief").stdout.decode("utf8", "replace"); crash = [l for l in log.splitlines() if "E/AndroidRuntime" in l]
 open("capturas/errores.txt", "w").write("\n".join(crash) or "sin cierres\n"); print("recorrido:", ok, "| cierres:", len(crash))
 if crash or not ok: sys.exit("La prueba falló")
