@@ -30,11 +30,11 @@ sleep 45; xwininfo -root -tree | head -20; glxinfo -B 2>&1 | head -5; W=$(xdotoo
 foto() { import -window root "$OUT/$1.png"; rm -rf $F; xdotool key --delay 200 F2; sleep 5; cp $F/*.png "$OUT/$1_juego.png" 2>/dev/null; }
 foto 1_mundo; xdotool key F5; sleep 1; xdotool key F5; sleep 2
 for m in gato_neon zorro_de_nueve_colas dragon_guardian carpeta_prueba zip_prueba; do di "ysm model set Prueba $m -"; di "ysm model set Prueba $m.zip -"; sleep 12; foto "modelo_$m"; done
-for m in ninja_de_sombra angel_del_cielo; do di "ysm model set Prueba launcher_master/$m -"; di "ysm model set Prueba launcher_master/$m.zip -"; sleep 12; foto "paquete_$m"; done
+for m in ninja_de_sombra angel_del_cielo; do di "ysm model set Prueba \"launcher_master/$m\" -"; di "ysm model set Prueba \"launcher_master/$m.zip\" -"; sleep 12; foto "paquete_$m"; done
 xdotool keydown Control_L keydown w; sleep 1.5; foto correr; xdotool keyup w keyup Control_L; sleep 2
 # Los gestos salen con Z y el menú de personajes con Y, como en los botones del teléfono
 for g in extra0 extra1 extra4; do di "ysm play Prueba $g"; sleep 0.8; import -window root "$OUT/gesto_$g.png"; sleep 2; done; di "ysm play Prueba stop"; sleep 1
-xdotool key --delay 200 z; sleep 3; foto gestos; xdotool key Escape; sleep 2; xdotool key --delay 200 y; sleep 6; foto personajes; xdotool key Escape; sleep 2
+xdotool key --delay 200 z; sleep 3; foto gestos; xdotool key Escape; sleep 2; xdotool key --delay 200 y; sleep 6; foto personajes; xdotool mousemove 448 496 click 1; sleep 1; xdotool mousemove 636 560 click 1; sleep 3; xdotool key --delay 200 y; sleep 6; foto personajes2; xdotool key Escape; sleep 2
 xdotool key F5; xdotool key Escape; sleep 5; foto 2_pausa
 xdotool mousemove 640 676 click 1; sleep 10; foto 3_modelos
 di stop; sleep 8; pkill -f knot; 
