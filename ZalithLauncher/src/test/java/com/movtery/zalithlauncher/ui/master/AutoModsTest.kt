@@ -78,7 +78,7 @@ class AutoModsTest {
     fun theButtonsWithPicturesLoad() {
         val layout = loadLayoutFromString(java.io.File("src/main/assets/master_layout.json").readText())
         val buttons = layout.layers.flatMap { it.normalButtons }
-        assertEquals(15, buttons.size)
+        assertEquals(16, buttons.size)
         buttons.forEach { button -> listOf(Locale.ENGLISH, Locale.forLanguageTag("es-MX")).forEach { assertNotNull(ButtonIcons.parse(button.text.translate(it))) } }
         assertEquals("Atacar", buttons.firstNotNullOf { b -> ButtonIcons.parse(b.text.translate(Locale.forLanguageTag("es-MX")))?.second?.takeIf { it == "Atacar" } })
         assertNull(ButtonIcons.parse("Esc"))

@@ -37,7 +37,7 @@
        }
       ]
      },
-     "uuid": "2b0aee0ca923732881",
+     "uuid": "584d8c4fa2815d2802",
      "position": {
       "x": 10000,
       "y": 0
@@ -70,15 +70,7 @@
      "isSwipple": false,
      "isPenetrable": false,
      "isToggleable": false
-    }
-   ]
-  },
-  {
-   "name": "menu",
-   "uuid": "149d439536b3",
-   "hide": false,
-   "visibilityType": "always",
-   "normalButtons": [
+    },
     {
      "text": {
       "default": ":pausa: Pause",
@@ -117,6 +109,50 @@
     },
     {
      "text": {
+      "default": ":ajustes: Settings",
+      "matchQueue": [
+       {
+        "language_tag": "es",
+        "value": ":ajustes: Ajustes"
+       }
+      ]
+     },
+     "uuid": "47ccf25ec84d8dbc74",
+     "position": {
+      "x": 640,
+      "y": 0
+     },
+     "buttonSize": {
+      "type": "percentage",
+      "widthDp": 50.0,
+      "heightDp": 50.0,
+      "widthPercentage": 1250,
+      "heightPercentage": 1250,
+      "widthReference": "screen_height",
+      "heightReference": "screen_height"
+     },
+     "buttonStyle": "a4c123b1612d",
+     "visibilityType": "always",
+     "clickEvents": [
+      {
+       "type": "launcher_event",
+       "key": "launcher.event.switch_menu"
+      }
+     ],
+     "isSwipple": false,
+     "isPenetrable": false,
+     "isToggleable": false
+    }
+   ]
+  },
+  {
+   "name": "menu",
+   "uuid": "149d439536b3",
+   "hide": false,
+   "visibilityType": "always",
+   "normalButtons": [
+    {
+     "text": {
       "default": ":chat: Chat",
       "matchQueue": [
        {
@@ -125,9 +161,9 @@
        }
       ]
      },
-     "uuid": "47ccf25ec84d8dbc74",
+     "uuid": "254770f58904dba41e",
      "position": {
-      "x": 640,
+      "x": 1280,
       "y": 0
      },
      "buttonSize": {
@@ -161,9 +197,9 @@
        }
       ]
      },
-     "uuid": "254770f58904dba41e",
+     "uuid": "cccc3fc1626e53a130",
      "position": {
-      "x": 1280,
+      "x": 1920,
       "y": 0
      },
      "buttonSize": {
@@ -197,7 +233,7 @@
        }
       ]
      },
-     "uuid": "cccc3fc1626e53a130",
+     "uuid": "43b026c48bbf33feff",
      "position": {
       "x": 7330,
       "y": 10000
@@ -241,10 +277,10 @@
        }
       ]
      },
-     "uuid": "43b026c48bbf33feff",
+     "uuid": "9243a8f506b40928b5",
      "position": {
-      "x": 1920,
-      "y": 0
+      "x": 0,
+      "y": 1500
      },
      "buttonSize": {
       "type": "percentage",
@@ -277,10 +313,10 @@
        }
       ]
      },
-     "uuid": "9243a8f506b40928b5",
+     "uuid": "b7a767c76fb008f86b",
      "position": {
-      "x": 2560,
-      "y": 0
+      "x": 640,
+      "y": 1500
      },
      "buttonSize": {
       "type": "percentage",
@@ -313,10 +349,10 @@
        }
       ]
      },
-     "uuid": "b7a767c76fb008f86b",
+     "uuid": "ebb2737f6a6f0fb23c",
      "position": {
-      "x": 3200,
-      "y": 0
+      "x": 1280,
+      "y": 1500
      },
      "buttonSize": {
       "type": "percentage",
@@ -349,7 +385,7 @@
        }
       ]
      },
-     "uuid": "ebb2737f6a6f0fb23c",
+     "uuid": "6f5da2cec255404e4f",
      "position": {
       "x": 250,
       "y": 4300
@@ -385,7 +421,7 @@
        }
       ]
      },
-     "uuid": "6f5da2cec255404e4f",
+     "uuid": "b440034d6608697a8d",
      "position": {
       "x": 7330,
       "y": 8350
@@ -421,7 +457,7 @@
        }
       ]
      },
-     "uuid": "b440034d6608697a8d",
+     "uuid": "41bed440e50454f31a",
      "position": {
       "x": 7330,
       "y": 6750
@@ -457,7 +493,7 @@
        }
       ]
      },
-     "uuid": "41bed440e50454f31a",
+     "uuid": "f3176813e02ea68ef7",
      "position": {
       "x": 8600,
       "y": 5300
@@ -493,7 +529,7 @@
        }
       ]
      },
-     "uuid": "f3176813e02ea68ef7",
+     "uuid": "86e4d3cea27d26934b",
      "position": {
       "x": 9800,
       "y": 5300
@@ -529,7 +565,7 @@
        }
       ]
      },
-     "uuid": "86e4d3cea27d26934b",
+     "uuid": "484e73cf575dcad6ba",
      "position": {
       "x": 8600,
       "y": 8700
@@ -565,7 +601,7 @@
        }
       ]
      },
-     "uuid": "484e73cf575dcad6ba",
+     "uuid": "2b0aee0ca923732881",
      "position": {
       "x": 9800,
       "y": 8700
@@ -600,7 +636,7 @@
    "visibilityType": "in_game",
    "joystickButtons": [
     {
-     "uuid": "584d8c4fa2815d2802",
+     "uuid": "827283e0ad84173581",
      "position": {
       "x": 1121,
       "y": 8300
