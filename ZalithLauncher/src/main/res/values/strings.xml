@@ -3458,6 +3458,25 @@
     <string name="scene_lightning">Lightning</string>
     <string name="scene_ice">Ice</string>
     <string name="scene_pack">The pack</string>
+    <string name="scene_own">My own</string>
+    <string name="entry_open">Customize the loading screen</string>
+    <string name="entry_title">My loading screen</string>
+    <string name="entry_background">Background</string>
+    <string name="entry_own">Use my own video, photo or GIF</string>
+    <string name="entry_use_own">Use mine again</string>
+    <string name="entry_saving">Saving…</string>
+    <string name="entry_saved">Done: your background is set.</string>
+    <string name="entry_failed">I could not save that file. Try another video or photo.</string>
+    <string name="entry_mix">Animations that come out in Surprise</string>
+    <string name="entry_use_mix">Use Surprise</string>
+    <string name="entry_window">Loading window</string>
+    <string name="entry_window_title">Title (empty: the name of the animation)</string>
+    <string name="entry_reflections">Phrases below</string>
+    <string name="entry_phrases">My phrases, one per line</string>
+    <string name="entry_phrases_help">If you leave it empty, the included reflections appear.</string>
+    <string name="entry_test">See how it looks</string>
+    <string name="entry_test_details">This is only a test</string>
+    <string name="entry_reset">Back to how it was</string>
     <string name="scene_loading">Loading</string>
     <string-array name="loading_reflections">
         <item>Every journey starts with a single block.</item>

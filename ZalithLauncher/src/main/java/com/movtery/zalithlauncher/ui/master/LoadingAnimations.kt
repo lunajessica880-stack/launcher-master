@@ -58,6 +58,7 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -71,6 +72,7 @@ import kotlin.math.sin
 /** Animaciones para mientras abre el juego */
 enum class LoadingAnimation(@param:StringRes val nameRes: Int, val scene: LoadingScene? = null) {
     Mix(R.string.scene_mix),
+    Own(R.string.scene_own),
     ScenePortal(R.string.scene_portal, LoadingScene.Portal),
     SceneCave(R.string.scene_cave, LoadingScene.Cave),
     SceneSky(R.string.scene_sky, LoadingScene.Sky),
@@ -91,9 +93,6 @@ enum class LoadingAnimation(@param:StringRes val nameRes: Int, val scene: Loadin
 
         /** El juego corre en otro proceso, así que siempre se lee lo guardado */
         fun chosen(): LoadingAnimation = launcherMMKV().getString(SAVED, null).let { name -> entries.find { it.name == name } } ?: Mix
-
-        /** La escena que toca ahora; null si escogió un dibujo de los chicos */
-        fun sceneToShow(): LoadingScene? = chosen().let { if (it == Mix) LoadingScene.entries.random() else it.scene }
 
         fun choose(animation: LoadingAnimation) { launcherMMKV().putString(SAVED, animation.name) }
     }
@@ -198,9 +197,13 @@ private fun DrawScope.sparks(turn: Float, neon: Color) {
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun LoadingAnimationPicker(modifier: Modifier = Modifier) {
+    val context = LocalContext.current
     var chosen by remember { mutableStateOf(LoadingAnimation.chosen()) }
+    var customizing by remember { mutableStateOf(false) }
+    if (customizing) LoadingStyleDialog(onDismiss = { customizing = false; chosen = LoadingAnimation.chosen() })
     Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(stringResource(R.string.loading_title), fontWeight = FontWeight.Bold)
+        MasterButton(onClick = { customizing = true }) { Text(stringResource(R.string.entry_open), color = Color.White, fontWeight = FontWeight.Bold) }
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             LoadingAnimation.entries.forEach { animation ->
                 val on = animation == chosen
@@ -209,11 +212,15 @@ fun LoadingAnimationPicker(modifier: Modifier = Modifier) {
                         .clip(MasterCardShape)
                         .background(MaterialTheme.colorScheme.surfaceContainerHigh)
                         .border(if (on) 2.dp else 1.dp, masterNeon().copy(alpha = if (on) 1f else 0.25f), MasterCardShape)
-                        .clickable { chosen = animation; LoadingAnimation.choose(animation) }
+                        .clickable {
+                            //Sin un video o foto propia todavía, primero hay que escogerla
+                            if (animation == LoadingAnimation.Own && OwnLoading.file(context) == null) customizing = true
+                            else { chosen = animation; LoadingAnimation.choose(animation) }
+                        }
                         .padding(8.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    val scene = animation.scene ?: LoadingScene.Pack.takeIf { animation == LoadingAnimation.Mix }
+                    val scene = animation.scene ?: LoadingScene.Pack.takeIf { animation == LoadingAnimation.Mix || animation == LoadingAnimation.Own }
                     if (scene != null) ScenePicture(scene, Modifier.size(128.dp, 72.dp).clip(MasterCardShape))
                     else MasterLoading(animation, Modifier.size(72.dp))
                     Text(stringResource(animation.nameRes), style = MaterialTheme.typography.labelMedium)

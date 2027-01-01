@@ -110,4 +110,14 @@ class AutoModsTest {
             assertNotNull(LoadingAnimation.entries.find { it.scene == scene })
         }
     }
+
+    @Test
+    fun theLoadingStyleIsKept() {
+        val style = LoadingStyle(setOf(LoadingScene.Fire), false, "Mi \"mundo\"", 0xFF7C3AED.toInt(), true, listOf("Uno", "Dos"))
+        assertEquals(style, LoadingStyle.fromJson(style.toJson()))
+        assertEquals(LoadingStyle(), LoadingStyle.fromJson(LoadingStyle().toJson()))
+        assertEquals(LoadingStyle(), LoadingStyle.fromJson("otra cosa"))
+        assertEquals(LoadingStyle(), LoadingStyle.fromJson(null))
+        assertEquals(listOf("Uno", "Dos"), LoadingStyle.splitPhrases(" Uno\n\n Dos \n"))
+    }
 }

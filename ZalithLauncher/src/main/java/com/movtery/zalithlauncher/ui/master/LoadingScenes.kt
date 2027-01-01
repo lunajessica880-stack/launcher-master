@@ -20,6 +20,7 @@
 
 package com.movtery.zalithlauncher.ui.master
 
+import android.content.Context
 import android.graphics.BitmapFactory
 import android.net.Uri
 import androidx.annotation.StringRes
@@ -61,6 +62,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -72,9 +74,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil3.compose.AsyncImage
 import com.movtery.zalithlauncher.BuildKeys
 import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.ui.components.VideoPlayer
+import java.io.File
 import kotlin.random.Random
 import kotlinx.coroutines.delay
 
@@ -91,6 +95,25 @@ enum class LoadingScene(val file: String, @param:StringRes val nameRes: Int) {
     Pack("manada", R.string.scene_pack)
 }
 
+/** Lo que va detrás en la pantalla de entrada */
+sealed interface LoadingBackground {
+    data class Animated(val scene: LoadingScene) : LoadingBackground
+    data class Own(val file: File) : LoadingBackground
+
+    companion object {
+        /** Lo que toca ahora; null si escogió un dibujo de los chicos */
+        fun toShow(context: Context): LoadingBackground? {
+            val chosen = LoadingAnimation.chosen()
+            val own = if (chosen == LoadingAnimation.Own) OwnLoading.file(context) else null
+            return when {
+                own != null -> Own(own)
+                chosen == LoadingAnimation.Mix || chosen == LoadingAnimation.Own -> Animated(LoadingStyle.saved().mix.random())
+                else -> chosen.scene?.let(::Animated)
+            }
+        }
+    }
+}
+
 /** Dibujo quieto de la escena: sale al escoger, y mientras empieza el video */
 @Composable
 fun ScenePicture(scene: LoadingScene, modifier: Modifier = Modifier) {
@@ -104,12 +127,13 @@ fun ScenePicture(scene: LoadingScene, modifier: Modifier = Modifier) {
 /** Pantalla completa: la escena, la ventanita de "Cargando" y una reflexión que va cambiando */
 @Composable
 fun SceneLoadingScreen(
-    scene: LoadingScene,
+    back: LoadingBackground,
+    style: LoadingStyle,
     details: List<String>,
     onClose: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val phrases = stringArrayResource(R.array.loading_reflections)
+    val phrases = style.phrases.ifEmpty { stringArrayResource(R.array.loading_reflections).toList() }
     var phrase by remember { mutableIntStateOf(Random.nextInt(phrases.size)) }
     LaunchedEffect(Unit) {
         while (true) {
@@ -118,13 +142,21 @@ fun SceneLoadingScreen(
         }
     }
     Box(modifier.fillMaxSize().background(Color(0xFF12062E))) {
-        ScenePicture(scene, Modifier.fillMaxSize())
-        VideoPlayer(videoUri = Uri.parse("asset:///escenas/${scene.file}.mp4"), modifier = Modifier.fillMaxSize())
-        LoadingWindow(stringResource(scene.nameRes), details, Modifier.align(Alignment.TopStart).padding(start = 28.dp, top = 22.dp))
+        when (back) {
+            is LoadingBackground.Animated -> {
+                ScenePicture(back.scene, Modifier.fillMaxSize())
+                VideoPlayer(videoUri = Uri.parse("asset:///escenas/${back.scene.file}.mp4"), modifier = Modifier.fillMaxSize())
+            }
+            is LoadingBackground.Own ->
+                if (back.file.extension == "video") VideoPlayer(videoUri = Uri.fromFile(back.file), modifier = Modifier.fillMaxSize())
+                else AsyncImage(model = back.file, contentDescription = null, modifier = Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+        }
+        val title = style.title.ifBlank { if (back is LoadingBackground.Animated) stringResource(back.scene.nameRes) else BuildKeys.LAUNCHER_NAME }
+        if (style.window) LoadingWindow(title, style.color, details, Modifier.align(Alignment.TopStart).padding(start = 28.dp, top = 22.dp))
         IconButton(onClick = onClose, modifier = Modifier.align(Alignment.TopEnd).padding(12.dp)) {
             Icon(painterResource(R.drawable.ic_close), stringResource(R.string.generic_close), tint = Color.White)
         }
-        Crossfade(targetState = phrase, label = "Reflection", modifier = Modifier.align(Alignment.BottomCenter).padding(horizontal = 32.dp, vertical = 20.dp)) { index ->
+        if (style.reflections) Crossfade(targetState = phrase % phrases.size, label = "Reflection", modifier = Modifier.align(Alignment.BottomCenter).padding(horizontal = 32.dp, vertical = 20.dp)) { index ->
             Text(
                 text = phrases[index],
                 modifier = Modifier.fillMaxWidth(),
@@ -139,14 +171,14 @@ fun SceneLoadingScreen(
 
 /** Ventana de computadora antigua, un poco ladeada */
 @Composable
-private fun LoadingWindow(title: String, details: List<String>, modifier: Modifier = Modifier) {
+private fun LoadingWindow(title: String, color: Int?, details: List<String>, modifier: Modifier = Modifier) {
     val turn by rememberInfiniteTransition(label = "LoadingWindow").animateFloat(
         initialValue = 0f, targetValue = 1f, animationSpec = infiniteRepeatable(tween(1800, easing = LinearEasing)), label = "LoadingWindowBar"
     )
     val ink = Color(0xFF17242C)
     Column(modifier.rotate(-1.5f).widthIn(max = 270.dp).shadow(12.dp).background(Color(0xFFDFE7EC)).border(2.dp, Color.White)) {
         Row(
-            modifier = Modifier.fillMaxWidth().background(Brush.horizontalGradient(listOf(Color(0xFFC2483A), Color(0xFFE8943A)))).padding(horizontal = 10.dp, vertical = 4.dp)
+            modifier = Modifier.fillMaxWidth().background(Brush.horizontalGradient(if (color == null) listOf(Color(0xFFC2483A), Color(0xFFE8943A)) else listOf(Color(color), lerp(Color(color), Color.White, 0.3f)))).padding(horizontal = 10.dp, vertical = 4.dp)
         ) { Text(BuildKeys.LAUNCHER_NAME, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 12.sp) }
         Column(Modifier.padding(horizontal = 12.dp, vertical = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Text(stringResource(R.string.scene_loading), color = ink, fontSize = 12.sp)
@@ -158,7 +190,7 @@ private fun LoadingWindow(title: String, details: List<String>, modifier: Modifi
             Canvas(Modifier.padding(vertical = 6.dp).fillMaxWidth().height(14.dp).background(ink)) {
                 val step = size.width / 18f
                 for (i in 0 until 18) if (((i - (turn * 18).toInt() + 18) % 18) < 6) {
-                    drawRect(Color(0xFFFF9A4A), Offset(i * step + step * 0.12f, size.height * 0.2f), Size(step * 0.76f, size.height * 0.6f))
+                    drawRect(if (color == null) Color(0xFFFF9A4A) else lerp(Color(color), Color.White, 0.4f), Offset(i * step + step * 0.12f, size.height * 0.2f), Size(step * 0.76f, size.height * 0.6f))
                 }
             }
             details.forEach { Text(it, color = ink, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis) }

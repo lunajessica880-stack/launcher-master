@@ -66,7 +66,13 @@ if home:
         time.sleep(3); shot("2_estudio")
         tap("Lava"); time.sleep(3); shot("3_estudio_lava")
         for _ in range(3): adb("shell", "input", "swipe", "700", "750", "700", "350", "400"); time.sleep(1)
-        shot("3_estudio_animaciones"); tap("Ataque especial", "Special attack"); time.sleep(1); shot("3_estudio_escena"); tap("Espada", "Sword"); time.sleep(1); shot("3_estudio_espada")
+        shot("3_estudio_animaciones"); tap("Ataque especial", "Special attack"); time.sleep(1); shot("3_estudio_escena"); 
+        for _ in range(4):
+            if tap("Personalizar la entrada", "Customize the loading screen"): break
+            adb("shell", "input", "swipe", "500", "400", "500", "650", "400"); time.sleep(1)
+        time.sleep(3); shot("3_entrada_menu"); print("ver entrada", tap("Ver cómo queda", "See how it looks")); time.sleep(6); shot("3_entrada_prueba")
+        adb("shell", "input", "keyevent", "4"); time.sleep(3); tap("Cerrar"); time.sleep(2)
+        tap("Espada", "Sword"); time.sleep(1); shot("3_estudio_espada")
         tap("Cerrar"); time.sleep(2); shot("4_inicio_lava")
     for i, w in enumerate(["Versiones", "Descargas", "Cuentas", "Ajustes"]):
         ok = tap(w); time.sleep(5); shot(f"{5+i}_{w.lower()}"); print(w, ok)
