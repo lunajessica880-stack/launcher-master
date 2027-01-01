@@ -102,4 +102,22 @@ class AutoModsTest {
             java.util.zip.ZipFile(folder.resolve("$id.zip")).use { zip -> listOf("ysm.json", "models/main.json", "animations/extra.animation.json").forEach { assertNotNull(zip.getEntry(it)) } }
         }
     }
+
+    @Test
+    fun everyLoadingSceneHasItsVideoAndPicture() {
+        LoadingScene.entries.forEach { scene ->
+            listOf("mp4", "webp").forEach { assertEquals(scene.file, true, java.io.File("src/main/assets/escenas/${scene.file}.$it").length() > 2000) }
+            assertNotNull(LoadingAnimation.entries.find { it.scene == scene })
+        }
+    }
+
+    @Test
+    fun theLoadingStyleIsKept() {
+        val style = LoadingStyle(setOf(LoadingScene.Fire), false, "Mi \"mundo\"", 0xFF7C3AED.toInt(), true, listOf("Uno", "Dos"))
+        assertEquals(style, LoadingStyle.fromJson(style.toJson()))
+        assertEquals(LoadingStyle(), LoadingStyle.fromJson(LoadingStyle().toJson()))
+        assertEquals(LoadingStyle(), LoadingStyle.fromJson("otra cosa"))
+        assertEquals(LoadingStyle(), LoadingStyle.fromJson(null))
+        assertEquals(listOf("Uno", "Dos"), LoadingStyle.splitPhrases(" Uno\n\n Dos \n"))
+    }
 }

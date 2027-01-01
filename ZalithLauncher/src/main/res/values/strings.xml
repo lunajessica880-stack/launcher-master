@@ -3448,6 +3448,57 @@
     <string name="loading_crown">Crown</string>
     <string name="loading_blocks">Blocks</string>
     <string name="loading_cube">Cube</string>
+    <string name="scene_mix">Surprise: one each time</string>
+    <string name="scene_portal">The portal</string>
+    <string name="scene_cave">The cave</string>
+    <string name="scene_sky">The sky</string>
+    <string name="scene_attack">Special attack</string>
+    <string name="scene_fire">Fire</string>
+    <string name="scene_shadow">Shadows</string>
+    <string name="scene_lightning">Lightning</string>
+    <string name="scene_ice">Ice</string>
+    <string name="scene_water">Water</string>
+    <string name="scene_wind">Wind</string>
+    <string name="scene_earth">Earth</string>
+    <string name="scene_pack">The pack</string>
+    <string name="scene_own">My own</string>
+    <string name="entry_assistant">Loading screen</string>
+    <string name="entry_open">Customize the loading screen</string>
+    <string name="entry_title">My loading screen</string>
+    <string name="entry_background">Background</string>
+    <string name="entry_own">Use my own video, photo or GIF</string>
+    <string name="entry_saving">Saving…</string>
+    <string name="entry_saved">Done: your background is set.</string>
+    <string name="entry_failed">I could not save that file. Try another video or photo.</string>
+    <string name="entry_mix">Animations that come out in Surprise</string>
+    <string name="entry_window">Loading window</string>
+    <string name="entry_window_title">Title (empty: the name of the animation)</string>
+    <string name="entry_reflections">Phrases below</string>
+    <string name="entry_phrases">My phrases, one per line</string>
+    <string name="entry_phrases_help">If you leave it empty, the included reflections appear.</string>
+    <string name="entry_test">See how it looks</string>
+    <string name="entry_test_details">This is only a test</string>
+    <string name="entry_reset">Back to how it was</string>
+    <string name="scene_loading">Loading</string>
+    <string-array name="loading_reflections">
+        <item>Every journey starts with a single block.</item>
+        <item>What matters is found with patience.</item>
+        <item>Dream high and build even higher.</item>
+        <item>You grow stronger with every try.</item>
+        <item>With friends, the night is not scary.</item>
+        <item>If it falls down, you already know how to build it better.</item>
+        <item>Rest is also part of the adventure.</item>
+        <item>There is no wrong path, only new places to explore.</item>
+        <item>Your pace is fine: the world waits for you.</item>
+        <item>Light one torch and the whole cave changes.</item>
+        <item>What you love gives you light.</item>
+        <item>In the dark you also learn to see.</item>
+        <item>When the moment comes, do it without doubt.</item>
+        <item>Calm is also a strength.</item>
+        <item>Flow, and you will find the way.</item>
+        <item>Let go of what weighs and move on light.</item>
+        <item>Build good foundations and nothing knocks you down.</item>
+    </string-array>
     <string name="models_title">Character models</string>
     <string name="models_explain">I add the Yes Steve Model style models mod for you. I get a version with Fabric, download the mod and leave it ready to play. It already has more than 20 models. I never delete anything of yours.</string>
     <string name="models_choose">For which Minecraft?</string>

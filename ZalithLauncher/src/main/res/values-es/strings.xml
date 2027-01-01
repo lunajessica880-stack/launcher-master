@@ -1212,6 +1212,57 @@
     <string name="loading_crown">Corona</string>
     <string name="loading_blocks">Bloques</string>
     <string name="loading_cube">Cubo</string>
+    <string name="scene_mix">Sorpresa: una cada vez</string>
+    <string name="scene_portal">El portal</string>
+    <string name="scene_cave">La cueva</string>
+    <string name="scene_sky">El cielo</string>
+    <string name="scene_attack">Ataque especial</string>
+    <string name="scene_fire">Fuego</string>
+    <string name="scene_shadow">Sombras</string>
+    <string name="scene_lightning">Rayo</string>
+    <string name="scene_ice">Hielo</string>
+    <string name="scene_water">Agua</string>
+    <string name="scene_wind">Viento</string>
+    <string name="scene_earth">Tierra</string>
+    <string name="scene_pack">La manada</string>
+    <string name="scene_own">La mía</string>
+    <string name="entry_assistant">Animación de entrada</string>
+    <string name="entry_open">Personalizar la entrada</string>
+    <string name="entry_title">Mi pantalla de entrada</string>
+    <string name="entry_background">Fondo</string>
+    <string name="entry_own">Poner mi video, foto o GIF</string>
+    <string name="entry_saving">Guardando…</string>
+    <string name="entry_saved">Listo: ya quedó tu fondo.</string>
+    <string name="entry_failed">No pude guardar ese archivo. Prueba con otro video o foto.</string>
+    <string name="entry_mix">Animaciones que salen en Sorpresa</string>
+    <string name="entry_window">Ventana de Cargando</string>
+    <string name="entry_window_title">Título (vacío: el nombre de la animación)</string>
+    <string name="entry_reflections">Frases de abajo</string>
+    <string name="entry_phrases">Mis frases, una en cada renglón</string>
+    <string name="entry_phrases_help">Si lo dejas vacío, salen las reflexiones que ya vienen.</string>
+    <string name="entry_test">Ver cómo queda</string>
+    <string name="entry_test_details">Es solo una prueba</string>
+    <string name="entry_reset">Dejar como venía</string>
+    <string name="scene_loading">Cargando</string>
+    <string-array name="loading_reflections">
+        <item>Todo viaje empieza con un solo bloque.</item>
+        <item>Lo valioso se encuentra con paciencia.</item>
+        <item>Sueña alto y construye más alto.</item>
+        <item>Tu fuerza crece en cada intento.</item>
+        <item>Con amigos, la noche no da miedo.</item>
+        <item>Si algo se cae, ya sabes construirlo mejor.</item>
+        <item>Descansar también es parte de la aventura.</item>
+        <item>No hay camino equivocado, solo lugares nuevos por explorar.</item>
+        <item>Tu ritmo está bien: el mundo te espera.</item>
+        <item>Enciende una antorcha y cambia toda la cueva.</item>
+        <item>Lo que te apasiona te da luz.</item>
+        <item>También en la oscuridad se aprende a ver.</item>
+        <item>Cuando sea el momento, hazlo sin dudar.</item>
+        <item>La calma también es una fuerza.</item>
+        <item>Fluye, y encontrarás el camino.</item>
+        <item>Suelta lo que pesa y avanza ligero.</item>
+        <item>Pon buenas bases y nada te tumba.</item>
+    </string-array>
     <string name="models_title">Modelos de personaje</string>
     <string name="models_explain">Te pongo el mod de modelos tipo Yes Steve Model. Consigo una versión con Fabric, bajo el mod y lo dejo listo para jugar. Ya trae más de 20 modelos. No borro nada tuyo.</string>
     <string name="models_choose">¿Para qué Minecraft?</string>

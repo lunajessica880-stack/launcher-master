@@ -58,6 +58,7 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -69,7 +70,21 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 /** Animaciones para mientras abre el juego */
-enum class LoadingAnimation(@param:StringRes val nameRes: Int) {
+enum class LoadingAnimation(@param:StringRes val nameRes: Int, val scene: LoadingScene? = null) {
+    Mix(R.string.scene_mix),
+    Own(R.string.scene_own),
+    ScenePortal(R.string.scene_portal, LoadingScene.Portal),
+    SceneCave(R.string.scene_cave, LoadingScene.Cave),
+    SceneSky(R.string.scene_sky, LoadingScene.Sky),
+    SceneAttack(R.string.scene_attack, LoadingScene.Attack),
+    SceneFire(R.string.scene_fire, LoadingScene.Fire),
+    SceneShadow(R.string.scene_shadow, LoadingScene.Shadow),
+    SceneLightning(R.string.scene_lightning, LoadingScene.Lightning),
+    SceneIce(R.string.scene_ice, LoadingScene.Ice),
+    SceneWater(R.string.scene_water, LoadingScene.Water),
+    SceneWind(R.string.scene_wind, LoadingScene.Wind),
+    SceneEarth(R.string.scene_earth, LoadingScene.Earth),
+    ScenePack(R.string.scene_pack, LoadingScene.Pack),
     Portal(R.string.loading_portal),
     Sword(R.string.loading_sword),
     Crown(R.string.loading_crown),
@@ -80,7 +95,7 @@ enum class LoadingAnimation(@param:StringRes val nameRes: Int) {
         private const val SAVED = "master_loading_animation"
 
         /** El juego corre en otro proceso, así que siempre se lee lo guardado */
-        fun chosen(): LoadingAnimation = launcherMMKV().getString(SAVED, null).let { name -> entries.find { it.name == name } } ?: Portal
+        fun chosen(): LoadingAnimation = launcherMMKV().getString(SAVED, null).let { name -> entries.find { it.name == name } } ?: Mix
 
         fun choose(animation: LoadingAnimation) { launcherMMKV().putString(SAVED, animation.name) }
     }
@@ -181,28 +196,44 @@ private fun DrawScope.sparks(turn: Float, neon: Color) {
     }
 }
 
-/** Para escoger la animación, con todas en movimiento */
-@OptIn(ExperimentalLayoutApi::class)
+/** En el Estudio de temas: escoger la animación, y el botón para cambiar lo demás */
 @Composable
 fun LoadingAnimationPicker(modifier: Modifier = Modifier) {
+    val context = LocalContext.current
     var chosen by remember { mutableStateOf(LoadingAnimation.chosen()) }
+    var customizing by remember { mutableStateOf(false) }
+    if (customizing) LoadingStyleDialog(onDismiss = { customizing = false; chosen = LoadingAnimation.chosen() })
     Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(stringResource(R.string.loading_title), fontWeight = FontWeight.Bold)
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            LoadingAnimation.entries.forEach { animation ->
-                val on = animation == chosen
-                Column(
-                    modifier = Modifier
-                        .clip(MasterCardShape)
-                        .background(MaterialTheme.colorScheme.surfaceContainerHigh)
-                        .border(if (on) 2.dp else 1.dp, masterNeon().copy(alpha = if (on) 1f else 0.25f), MasterCardShape)
-                        .clickable { chosen = animation; LoadingAnimation.choose(animation) }
-                        .padding(8.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    MasterLoading(animation, Modifier.size(72.dp))
-                    Text(stringResource(animation.nameRes), style = MaterialTheme.typography.labelMedium)
-                }
+        MasterButton(onClick = { customizing = true }) { Text(stringResource(R.string.entry_open), color = Color.White, fontWeight = FontWeight.Bold) }
+        LoadingAnimationGrid(chosen) { animation ->
+            //Sin un video o foto propia todavía, primero hay que escogerla
+            if (animation == LoadingAnimation.Own && OwnLoading.file(context) == null) customizing = true
+            else { chosen = animation; LoadingAnimation.choose(animation) }
+        }
+    }
+}
+
+/** Todas las animaciones, con su dibujo */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun LoadingAnimationGrid(chosen: LoadingAnimation, onChoose: (LoadingAnimation) -> Unit) {
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        LoadingAnimation.entries.forEach { animation ->
+            val on = animation == chosen
+            Column(
+                modifier = Modifier
+                    .clip(MasterCardShape)
+                    .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                    .border(if (on) 2.dp else 1.dp, masterNeon().copy(alpha = if (on) 1f else 0.25f), MasterCardShape)
+                    .clickable { onChoose(animation) }
+                    .padding(8.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                val scene = animation.scene ?: LoadingScene.Pack.takeIf { animation == LoadingAnimation.Mix || animation == LoadingAnimation.Own }
+                if (scene != null) ScenePicture(scene, Modifier.size(128.dp, 72.dp).clip(MasterCardShape))
+                else MasterLoading(animation, Modifier.size(72.dp))
+                Text(stringResource(animation.nameRes), style = MaterialTheme.typography.labelMedium)
             }
         }
     }

@@ -11,7 +11,7 @@ def tree():
     return adb("shell", "cat", "/sdcard/ui.xml").stdout.decode("utf8", "replace")
 EN = {"Estudio de temas": "Theme studio", "Cerrar": "Close", "Versiones": "Versions", "Descargas": "Downloads", "Cuentas": "Accounts",
       "Ajustes": "Settings", "Inicio": "Home", "Añadir cuenta": "Add Account", "Sin conexión: solo tu nombre": "Offline: just your player name",
-      "Cancelar": "Cancel", "Aceptar": "OK", "Instalar": "Install", "Entendido": "Got it", "Asistente": "Assistant", "Arranque del juego": "Game launch", "Mi teléfono": "My phone", "Guíame para poner mods": "Guide me to add mods", "Llévame": "Take me there", "Poner mods automático": "Add mods automatically", "Hazlo tú": "Do it for me", "Modelos de personaje": "Character models", "Ponlo por mí": "Set it up for me", "Ponlo en mi juego": "Add to my game", "Buscar más modelos en internet": "Find more models online", "Personajes": "Characters", "Mis modelos": "My models", "Poner el mod": "Get the mod", "Pase": "Pass", "Terror": "Horror", "Mi cuenta": "My account", "Crear cuenta": "Create account", "Cerrar la guía": "Close guide"}
+      "Cancelar": "Cancel", "Aceptar": "OK", "Instalar": "Install", "Entendido": "Got it", "Asistente": "Assistant", "Arranque del juego": "Game launch", "Mi teléfono": "My phone", "Guíame para poner mods": "Guide me to add mods", "Llévame": "Take me there", "Poner mods automático": "Add mods automatically", "Hazlo tú": "Do it for me", "Modelos de personaje": "Character models", "Ponlo por mí": "Set it up for me", "Ponlo en mi juego": "Add to my game", "Buscar más modelos en internet": "Find more models online", "Personajes": "Characters", "Crear tema": "Create theme", "Animación de entrada": "Loading screen", "Ver cómo queda": "See how it looks", "Mis modelos": "My models", "Poner el mod": "Get the mod", "Pase": "Pass", "Terror": "Horror", "Mi cuenta": "My account", "Crear cuenta": "Create account", "Cerrar la guía": "Close guide"}
 def tap(*words):
     words = [x for w in words for x in (w, EN.get(w)) if x]
     xml = tree()
@@ -60,13 +60,21 @@ def galeria():
     shot("t_inicio_tema")
     print("cuenta", tap("Mi cuenta")); time.sleep(4); shot("u_cuenta")
     print("crear", tap("Crear cuenta")); time.sleep(3); shot("u_cuenta_crear"); tap("Usuario", "Username"); time.sleep(4); shot("u_cuenta_teclado"); adb("shell", "input", "keyevent", "4"); time.sleep(2); tap("Cerrar"); time.sleep(2)
+entrada_vista = False
+def entrada():
+    global entrada_vista
+    tap("Asistente"); time.sleep(3); print("entrada", tap("Animación de entrada")); time.sleep(4); shot("3_entrada_menu")
+    for n in "bc": adb("shell", "input", "swipe", "1200", "800", "1200", "300", "500"); time.sleep(2); shot("3_entrada_menu_" + n)
+    entrada_vista = tap("Ver cómo queda"); print("ver entrada", entrada_vista); time.sleep(5); shot("3_entrada_prueba"); time.sleep(3); shot("3_entrada_prueba_b")
+    adb("shell", "input", "keyevent", "4"); time.sleep(3); tap("Cerrar"); time.sleep(3); tap("Cerrar"); time.sleep(2)
 if home:
-    galeria()
-    if busca("Estudio de temas"):
+    entrada(); galeria()
+    if tap("Crear tema") or busca("Estudio de temas"):
         time.sleep(3); shot("2_estudio")
         tap("Lava"); time.sleep(3); shot("3_estudio_lava")
         for _ in range(3): adb("shell", "input", "swipe", "700", "750", "700", "350", "400"); time.sleep(1)
-        shot("3_estudio_animaciones"); tap("Espada", "Sword"); time.sleep(1); shot("3_estudio_espada")
+        shot("3_estudio_animaciones"); tap("Ataque especial", "Special attack"); time.sleep(1); shot("3_estudio_escena"); 
+        tap("Espada", "Sword"); time.sleep(1); shot("3_estudio_espada")
         tap("Cerrar"); time.sleep(2); shot("4_inicio_lava")
     for i, w in enumerate(["Versiones", "Descargas", "Cuentas", "Ajustes"]):
         ok = tap(w); time.sleep(5); shot(f"{5+i}_{w.lower()}"); print(w, ok)
@@ -160,3 +168,4 @@ print("inicio:", home, "| cierres:", len(crash))
 if not home or crash: sys.exit("La app no llegó al inicio o se cerró sola")
 if not mod_puesto: sys.exit("El asistente no puso el mod de modelos")
 if paquete != 12: sys.exit("Faltan personajes del paquete: %d de 12" % paquete)
+if not entrada_vista: sys.exit("No se abrió el menú de la animación de entrada")

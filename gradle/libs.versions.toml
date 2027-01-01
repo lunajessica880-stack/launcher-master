@@ -71,6 +71,7 @@ editor-language-textmate = { module = "io.github.rosemoe:language-textmate" }
 fishnet = { module = "io.github.kyant0:fishnet", version.ref = "fishnet" }
 jspecify = { module = "org.jspecify:jspecify", version.ref = "jspecify" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
+org-json = { group = "org.json", name = "json", version = "20240303" }
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
 androidx-espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espressoCore" }
 androidx-constraintlayout-compose = { module = "androidx.constraintlayout:constraintlayout-compose", version.ref = "constraintlayoutCompose" }

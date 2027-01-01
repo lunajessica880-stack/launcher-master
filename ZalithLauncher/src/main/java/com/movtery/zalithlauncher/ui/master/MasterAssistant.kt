@@ -240,6 +240,11 @@ fun MasterAssistantDialog(
     var answers by remember { mutableStateOf<List<AssistantAnswer>>(emptyList()) }
     var findings by remember { mutableStateOf<List<LogFinding>>(emptyList()) }
     var working by remember { mutableStateOf(false) }
+    var customizing by remember { mutableStateOf(false) }
+    if (customizing) {
+        LoadingStyleDialog(onDismiss = { customizing = false })
+        return
+    }
 
     fun check(block: suspend () -> List<AssistantAnswer>) {
         if (working) return
@@ -300,6 +305,7 @@ fun MasterAssistantDialog(
                     }
                     AssistantButton(R.drawable.ic_download_2_filled, R.string.auto_mods_title, onAutoMods)
                     AssistantButton(R.drawable.ic_checkroom, R.string.models_title, onModels)
+                    AssistantButton(R.drawable.ic_format_paint_outlined, R.string.entry_assistant) { customizing = true }
                     AssistantButton(R.drawable.ic_help_outlined, R.string.guide_mods_start, onGuideMods)
                 }
                 if (working) LinearProgressIndicator(Modifier.fillMaxWidth())
