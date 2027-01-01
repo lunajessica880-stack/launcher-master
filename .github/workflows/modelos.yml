@@ -13,7 +13,7 @@ permissions:
 jobs:
   Modelos:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-java@v5
@@ -26,12 +26,25 @@ jobs:
           git fetch -q --depth 1 https://github.com/hongshaoluobotou/ModernYSM "$(cat "$GITHUB_WORKSPACE/modelos/ORIGEN")"
           git checkout -q FETCH_HEAD
           python3 "$GITHUB_WORKSPACE/modelos/aplicar.py" /tmp/ysm
+          git init -q /tmp/ysm261 && cd /tmp/ysm261
+          git fetch -q --depth 1 https://github.com/IsSlashy/OpenYSM-Updated "$(cat "$GITHUB_WORKSPACE/modelos/ORIGEN-26.1")"
+          git checkout -q FETCH_HEAD
+          python3 "$GITHUB_WORKSPACE/modelos/aplicar.py" /tmp/ysm261
       - name: Compilar y probar
         working-directory: /tmp/ysm
         run: |
           bash ./gradlew :fabric-26.4:build --console=plain --stacktrace
           mkdir /tmp/jar && cp fabric-26.4/build/libs/openysm-*.jar /tmp/jar/ && rm -f /tmp/jar/*-sources.jar
-          mv /tmp/jar/*.jar "/tmp/jar/ModelosLauncherMaster-1.0.0+mc26.4.jar"; ls -l /tmp/jar; sha256sum /tmp/jar/*
+          mv /tmp/jar/*.jar "/tmp/jar/ModelosLauncherMaster-1.1.0+mc26.4-26.4.1.jar"; ls -l /tmp/jar; sha256sum /tmp/jar/*
+      - name: Compilar para 26.1, 26.1.1 y 26.1.2
+        working-directory: /tmp/ysm261
+        run: |
+          for v in 26.1 26.1.1 26.1.2; do
+            o=$(python3 -c "import json;print(' '.join(f'-P{k}={v}' for k,v in json.load(open('verification/versions.json'))['$v'].items()))")
+            bash ./gradlew :fabric:build -Pminecraft_version=$v -Pmod_version="2.6.6.0+$v-launchermaster.1" $o --console=plain
+            cp "fabric/build/libs/openysm-fabric-2.6.6.0+$v-launchermaster.1.jar" "/tmp/jar/ModelosLauncherMaster-1.1.0+mc$v.jar"
+            [ $v = 26.1.1 ] && echo "$o" > /tmp/opciones
+          done; ls -l /tmp/jar
       - uses: actions/upload-artifact@v7
         with:
           name: Modelos Launcher Master
@@ -40,6 +53,7 @@ jobs:
         run: |
           sudo apt-get update -q && sudo apt-get install -qy xvfb openbox x11-utils mesa-utils libegl1 libegl-mesa0 libgles2 xdotool imagemagick libgl1-mesa-dri mesa-vulkan-drivers >/dev/null
           bash modelos/prueba.sh /tmp/ysm /tmp/c
+          bash modelos/prueba.sh /tmp/ysm261 /tmp/c/mc26.1.1 fabric "-Pminecraft_version=26.1.1 -Pmod_version=2.6.6.0+26.1.1-launchermaster.1 $(cat /tmp/opciones)"
       - name: Guardar capturas
         if: always()
         run: |
@@ -54,5 +68,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view modelos-v1.0.0 >/dev/null 2>&1; then echo "ya existe"; exit 0; fi
-          gh release create modelos-v1.0.0 /tmp/jar/*.jar --target "$GITHUB_SHA" --latest=false --prerelease --title "Modelos Launcher Master 1.0.0" --notes "Mod de modelos de personaje para Minecraft Java 26.4 y 26.4.1 con Fabric y Fabric API. Versión modificada no oficial de ModernYSM (licencia MIT, créditos incluidos). Los modelos Wine Fox incluidos son CC BY-NC-SA: no se pueden vender."
+          if ! gh release view modelos-v1.1.0 >/dev/null 2>&1; then
+            gh release create modelos-v1.1.0 /tmp/jar/*.jar --target "$GITHUB_SHA" --latest=false --prerelease --title "Modelos Launcher Master 1.1.0" --notes "Mod de modelos de personaje para Minecraft Java 26.1, 26.1.1, 26.1.2, 26.4 y 26.4.1 con Fabric y Fabric API. Baja el archivo de tu versión. Versión modificada no oficial de ModernYSM y OpenYSM-Updated (licencia MIT, créditos incluidos). Los modelos Wine Fox incluidos son CC BY-NC-SA: no se pueden vender."
+          fi
