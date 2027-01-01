@@ -21,6 +21,7 @@ package com.movtery.zalithlauncher.ui.screens.game
 import com.movtery.zalithlauncher.ui.master.LoadingAnimation
 import com.movtery.zalithlauncher.ui.master.MasterCardShape
 import com.movtery.zalithlauncher.ui.master.MasterLoading
+import com.movtery.zalithlauncher.ui.master.SceneLoadingScreen
 import com.movtery.zalithlauncher.ui.master.masterNeon
 import com.movtery.zalithlauncher.ui.master.neon
 import androidx.compose.animation.AnimatedVisibility
@@ -755,7 +756,14 @@ fun GameScreen(
             )
         }
 
-        GameInfoBox(
+        val scene = remember { LoadingAnimation.sceneToShow() }
+        if (scene != null) AnimatedVisibility(visible = showGameInfo, enter = fadeIn(), exit = fadeOut()) {
+            SceneLoadingScreen(
+                scene = scene,
+                details = listOfNotNull(version.getVersionName(), version.rendererInfo?.name),
+                onClose = onInfoBoxClose
+            )
+        } else GameInfoBox(
             modifier = Modifier
                 .align(Alignment.Center)
                 .padding(all = 16.dp),

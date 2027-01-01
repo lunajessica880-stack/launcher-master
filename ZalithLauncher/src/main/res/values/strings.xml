@@ -3448,6 +3448,25 @@
     <string name="loading_crown">Crown</string>
     <string name="loading_blocks">Blocks</string>
     <string name="loading_cube">Cube</string>
+    <string name="scene_mix">Surprise: one each time</string>
+    <string name="scene_portal">The portal</string>
+    <string name="scene_cave">The cave</string>
+    <string name="scene_sky">The sky</string>
+    <string name="scene_attack">Special attack</string>
+    <string name="scene_pack">The pack</string>
+    <string name="scene_loading">Loading</string>
+    <string-array name="loading_reflections">
+        <item>Every journey starts with a single block.</item>
+        <item>What matters is found with patience.</item>
+        <item>Dream high and build even higher.</item>
+        <item>You grow stronger with every try.</item>
+        <item>With friends, the night is not scary.</item>
+        <item>If it falls down, you already know how to build it better.</item>
+        <item>Rest is also part of the adventure.</item>
+        <item>There is no wrong path, only new places to explore.</item>
+        <item>Your pace is fine: the world waits for you.</item>
+        <item>Light one torch and the whole cave changes.</item>
+    </string-array>
     <string name="models_title">Character models</string>
     <string name="models_explain">I add the Yes Steve Model style models mod for you. I get a version with Fabric, download the mod and leave it ready to play. It already has more than 20 models. I never delete anything of yours.</string>
     <string name="models_choose">For which Minecraft?</string>

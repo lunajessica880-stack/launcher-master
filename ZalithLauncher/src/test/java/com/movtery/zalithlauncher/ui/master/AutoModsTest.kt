@@ -102,4 +102,12 @@ class AutoModsTest {
             java.util.zip.ZipFile(folder.resolve("$id.zip")).use { zip -> listOf("ysm.json", "models/main.json", "animations/extra.animation.json").forEach { assertNotNull(zip.getEntry(it)) } }
         }
     }
+
+    @Test
+    fun everyLoadingSceneHasItsVideoAndPicture() {
+        LoadingScene.entries.forEach { scene ->
+            listOf("mp4", "webp").forEach { assertEquals(scene.file, true, java.io.File("src/main/assets/escenas/${scene.file}.$it").length() > 2000) }
+            assertNotNull(LoadingAnimation.entries.find { it.scene == scene })
+        }
+    }
 }

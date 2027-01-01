@@ -69,7 +69,13 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 /** Animaciones para mientras abre el juego */
-enum class LoadingAnimation(@param:StringRes val nameRes: Int) {
+enum class LoadingAnimation(@param:StringRes val nameRes: Int, val scene: LoadingScene? = null) {
+    Mix(R.string.scene_mix),
+    ScenePortal(R.string.scene_portal, LoadingScene.Portal),
+    SceneCave(R.string.scene_cave, LoadingScene.Cave),
+    SceneSky(R.string.scene_sky, LoadingScene.Sky),
+    SceneAttack(R.string.scene_attack, LoadingScene.Attack),
+    ScenePack(R.string.scene_pack, LoadingScene.Pack),
     Portal(R.string.loading_portal),
     Sword(R.string.loading_sword),
     Crown(R.string.loading_crown),
@@ -80,7 +86,10 @@ enum class LoadingAnimation(@param:StringRes val nameRes: Int) {
         private const val SAVED = "master_loading_animation"
 
         /** El juego corre en otro proceso, así que siempre se lee lo guardado */
-        fun chosen(): LoadingAnimation = launcherMMKV().getString(SAVED, null).let { name -> entries.find { it.name == name } } ?: Portal
+        fun chosen(): LoadingAnimation = launcherMMKV().getString(SAVED, null).let { name -> entries.find { it.name == name } } ?: Mix
+
+        /** La escena que toca ahora; null si escogió un dibujo de los chicos */
+        fun sceneToShow(): LoadingScene? = chosen().let { if (it == Mix) LoadingScene.entries.random() else it.scene }
 
         fun choose(animation: LoadingAnimation) { launcherMMKV().putString(SAVED, animation.name) }
     }
@@ -200,7 +209,9 @@ fun LoadingAnimationPicker(modifier: Modifier = Modifier) {
                         .padding(8.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    MasterLoading(animation, Modifier.size(72.dp))
+                    val scene = animation.scene ?: LoadingScene.Pack.takeIf { animation == LoadingAnimation.Mix }
+                    if (scene != null) ScenePicture(scene, Modifier.size(128.dp, 72.dp).clip(MasterCardShape))
+                    else MasterLoading(animation, Modifier.size(72.dp))
                     Text(stringResource(animation.nameRes), style = MaterialTheme.typography.labelMedium)
                 }
             }
