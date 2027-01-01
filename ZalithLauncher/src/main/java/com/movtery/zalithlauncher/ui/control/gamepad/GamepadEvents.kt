@@ -89,7 +89,7 @@ fun SimpleGamepadCapture(
         val listener: (KeyEvent) -> Unit = { event ->
             if (isBinding()) {
                 remapperViewModel.sendEvent(
-                    GamepadRemapperViewModel.Event.Button(event.keyCode, event)
+                    GamepadRemapperViewModel.Event.Button(event.padKeyCode(), event)
                 )
             } else {
                 val deviceName = event.getDeviceName()

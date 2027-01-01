@@ -24,6 +24,7 @@ import android.view.KeyEvent
 import android.view.MotionEvent
 import com.movtery.zalithlauncher.ui.control.gamepad.PadInfo
 import com.movtery.zalithlauncher.ui.control.gamepad.autoRemapper
+import com.movtery.zalithlauncher.ui.control.gamepad.padKeyCode
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
@@ -49,6 +50,13 @@ class PadTest {
         assertNotNull(autoRemapper(PadInfo(face + KeyEvent.KEYCODE_DPAD_UP, emptySet())))
         val keys = autoRemapper(PadInfo(face + KeyEvent.KEYCODE_BACK + KeyEvent.KEYCODE_MENU, left + z))!!.keyMapping
         assertEquals(mapOf(KeyEvent.KEYCODE_BACK to KeyEvent.KEYCODE_BUTTON_SELECT, KeyEvent.KEYCODE_MENU to KeyEvent.KEYCODE_BUTTON_START), keys)
+    }
+
+    @Test
+    fun namelessDpadIsRecognized() {
+        assertEquals(KeyEvent.KEYCODE_DPAD_LEFT, padKeyCode(KeyEvent.KEYCODE_UNKNOWN, 546))
+        assertEquals(KeyEvent.KEYCODE_BUTTON_A, padKeyCode(KeyEvent.KEYCODE_BUTTON_A, 304))
+        assertEquals(KeyEvent.KEYCODE_UNKNOWN, padKeyCode(KeyEvent.KEYCODE_UNKNOWN, 999))
     }
 
     @Test

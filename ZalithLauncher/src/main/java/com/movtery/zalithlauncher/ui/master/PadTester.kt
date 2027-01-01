@@ -74,6 +74,7 @@ import com.movtery.zalithlauncher.ui.control.gamepad.hatSide
 import com.movtery.zalithlauncher.ui.control.gamepad.isGamepadDevice
 import com.movtery.zalithlauncher.ui.control.gamepad.isGamepadEvent
 import com.movtery.zalithlauncher.ui.control.gamepad.isGamepadKeyEvent
+import com.movtery.zalithlauncher.ui.control.gamepad.padKeyCode
 import com.movtery.zalithlauncher.ui.control.gamepad.savedRemapper
 import kotlin.math.hypot
 import kotlin.math.max
@@ -169,9 +170,10 @@ fun PadTesterDialog(onDismiss: () -> Unit) {
     fun onKey(event: KeyEvent): Boolean {
         if (!event.isGamepadKeyEvent()) return false
         changeDevice(event.device)
-        val target = remapper.targetOf(event.keyCode)
+        val keyCode = event.padKeyCode()
+        val target = remapper.targetOf(keyCode)
         val down = event.action != KeyEvent.ACTION_UP
-        PadPart.entries.filter { it.target == target && (it.side == 0f || it.side == hatSide(event.keyCode)) }
+        PadPart.entries.filter { it.target == target && (it.side == 0f || it.side == hatSide(keyCode)) }
             .filterNot { (it.isTrigger || it.side != 0f) && remapper.hasAxis(event.device, it.target) }
             .forEach { state = state.with(it, down) }
         //Atrás sí cierra, si este control no la usa como botón
@@ -196,7 +198,7 @@ fun PadTesterDialog(onDismiss: () -> Unit) {
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         PadEvents(onKey = ::onKey, onMotion = ::onMotion)
         Surface(
-            modifier = Modifier.padding(16.dp).widthIn(max = 680.dp).fillMaxWidth(),
+            modifier = Modifier.padding(16.dp).widthIn(max = 820.dp).fillMaxWidth(),
             shape = MasterCardShape,
             color = MaterialTheme.colorScheme.surfaceContainerLow,
             contentColor = MaterialTheme.colorScheme.onSurface
@@ -229,14 +231,18 @@ fun PadTesterDialog(onDismiss: () -> Unit) {
                         )
                         Text(stringResource(if (saved != null) R.string.pad_by_hand else if (automatic != null) R.string.pad_automatic else R.string.pad_needs_hand))
 
-                        Text(stringResource(R.string.pad_press_all, state.tried.size, PadPart.entries.size), fontWeight = FontWeight.Bold)
-                        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                            PadPart.entries.forEach { part -> PadChip(part.labelFor(pad.vendorId), part in state.pressed, part in state.tried) }
-                        }
-                        Row(horizontalArrangement = Arrangement.spacedBy(20.dp), verticalAlignment = Alignment.CenterVertically) {
-                            StickView(stringResource(R.string.pad_stick_left), state.left)
-                            StickView(stringResource(R.string.pad_stick_right), state.right)
+                        Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                Text(stringResource(R.string.pad_press_all, state.tried.size, PadPart.entries.size), fontWeight = FontWeight.Bold)
+                                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                    PadPart.entries.forEach { part -> PadChip(part.labelFor(pad.vendorId), part in state.pressed, part in state.tried) }
+                                }
+                            }
+                            Column(Modifier.widthIn(max = 230.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                                    StickView(stringResource(R.string.pad_stick_left), state.left)
+                                    StickView(stringResource(R.string.pad_stick_right), state.right)
+                                }
                                 TextButton(onClick = { measuring = true }, enabled = !measuring) { Text(stringResource(R.string.pad_measure)) }
                                 val worst = rest
                                 if (measuring) Text(stringResource(R.string.pad_measuring))

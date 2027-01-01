@@ -107,17 +107,18 @@ data class GamepadRemapper(
         gamepadViewModel: GamepadViewModel
     ): Boolean {
         if (!event.isGamepadKeyEvent()) return false
-        if (event.keyCode == KeyEvent.KEYCODE_UNKNOWN) return false
+        val keyCode = event.padKeyCode()
+        if (keyCode == KeyEvent.KEYCODE_UNKNOWN) return false
         if (event.repeatCount > 0) return false
 
-        val target = targetOf(event.keyCode)
+        val target = targetOf(keyCode)
         val pressed = event.action != KeyEvent.ACTION_UP
         when (target) {
             //Gatillos y cruceta: si el control también los manda como eje, manda el eje; si solo son botones, valen los botones
             MotionEvent.AXIS_LTRIGGER, MotionEvent.AXIS_RTRIGGER ->
                 if (!hasAxis(event.device, target)) gamepadViewModel.updateMotion(target, if (pressed) 1f else 0f)
             MotionEvent.AXIS_HAT_X, MotionEvent.AXIS_HAT_Y ->
-                if (!hasAxis(event.device, target)) gamepadViewModel.updateMotion(target, if (pressed) hatSide(event.keyCode) else 0f)
+                if (!hasAxis(event.device, target)) gamepadViewModel.updateMotion(target, if (pressed) hatSide(keyCode) else 0f)
             else -> {
                 val value = if (pressed) 1f else 0f
                 if (currentKeyValues[target] != value) {
@@ -228,6 +229,17 @@ fun keyAsAxis(keyCode: Int): Int = when (keyCode) {
     KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_DPAD_RIGHT -> MotionEvent.AXIS_HAT_X
     else -> keyCode
 }
+
+/** Muchos Android no le ponen nombre a la cruceta de los controles que la mandan como botones; se reconoce por su número */
+fun padKeyCode(keyCode: Int, scanCode: Int): Int = if (keyCode != KeyEvent.KEYCODE_UNKNOWN) keyCode else when (scanCode) {
+    544 -> KeyEvent.KEYCODE_DPAD_UP
+    545 -> KeyEvent.KEYCODE_DPAD_DOWN
+    546 -> KeyEvent.KEYCODE_DPAD_LEFT
+    547 -> KeyEvent.KEYCODE_DPAD_RIGHT
+    else -> keyCode
+}
+
+fun KeyEvent.padKeyCode(): Int = padKeyCode(keyCode, scanCode)
 
 /** Hacia qué lado de la cruceta va una tecla */
 fun hatSide(keyCode: Int): Float = if (keyCode == KeyEvent.KEYCODE_DPAD_UP || keyCode == KeyEvent.KEYCODE_DPAD_LEFT) -1f else 1f

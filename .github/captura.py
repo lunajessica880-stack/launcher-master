@@ -82,11 +82,12 @@ def mando():
         manda(command="register", name="Control de prueba", vid=0x1234, pid=0x5678, bus="usb",
               configuration=[{"type": 100, "data": [1, 3]}, {"type": 101, "data": teclas}, {"type": 103, "data": [0, 1, 2, 5]}], abs_info=ejes)
         time.sleep(6)
+        print("cruceta en Android:", subprocess.run(["adb", "shell", "grep -E '54[4-7]' /system/usr/keylayout/Generic.kl"], capture_output=True, text=True).stdout.split("\n"))
         tap("Asistente"); time.sleep(3); print("analizar", tap("Analizar mi control")); time.sleep(4); shot("4_control")
         for t in teclas: manda(command="inject", events=[1, t, 1, 0, 0, 0]); time.sleep(.3); manda(command="inject", events=[1, t, 0, 0, 0, 0]); time.sleep(.3)
         manda(command="inject", events=[3, 0, 30000, 3, 1, -16000, 3, 5, 32000, 1, 304, 1, 0, 0, 0]); time.sleep(2); shot("4_control_b")
         xml = tree(); control_visto = "Control de prueba" in xml and xml.count("✓") == 16 and "91 , -49" in xml
-        print("control", control_visto, "botones", xml.count("✓"), re.findall(r'text="(-?\d+ , -?\d+)"', xml))
+        print("control", control_visto, "botones", xml.count("✓"), [t for t in re.findall(r'text="([^"]*✓)"', xml)], re.findall(r'text="(-?\d+ , -?\d+)"', xml))
         manda(command="inject", events=[3, 0, 0, 3, 1, 0, 3, 5, 0, 1, 304, 0, 0, 0, 0]); time.sleep(1)
         tap("Revisar las palancas en reposo"); time.sleep(5); shot("4_control_c")
     except Exception as e: print("control simulado:", e)
