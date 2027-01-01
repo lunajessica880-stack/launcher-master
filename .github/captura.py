@@ -59,7 +59,7 @@ def galeria():
     for _ in range(4): adb("shell", "input", "swipe", "1300", "300", "1300", "850", "400"); time.sleep(1)
     shot("t_inicio_tema")
     print("cuenta", tap("Mi cuenta")); time.sleep(4); shot("u_cuenta")
-    print("crear", tap("Crear cuenta")); time.sleep(3); shot("u_cuenta_crear"); tap("Cerrar"); time.sleep(2)
+    print("crear", tap("Crear cuenta")); time.sleep(3); shot("u_cuenta_crear"); tap("Usuario", "Username"); time.sleep(4); shot("u_cuenta_teclado"); adb("shell", "input", "keyevent", "4"); time.sleep(2); tap("Cerrar"); time.sleep(2)
 if home:
     galeria()
     if busca("Estudio de temas"):

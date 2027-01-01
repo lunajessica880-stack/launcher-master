@@ -29,11 +29,14 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Checkbox
@@ -55,10 +58,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
@@ -85,7 +90,7 @@ fun CloudAccountDialog(onDismiss: () -> Unit) {
     var email by rememberSaveable { mutableStateOf("") }
     var user by rememberSaveable { mutableStateOf("") }
     var factorId by rememberSaveable { mutableStateOf("") }
-    var factor by remember { mutableStateOf<CloudFactor?>(null) }
+    var factor by remember { mutableStateOf(CloudAccount.pendingFactor) }
     var password by remember { mutableStateOf("") }
     var again by remember { mutableStateOf("") }
     var code by remember { mutableStateOf("") }
@@ -134,7 +139,7 @@ fun CloudAccountDialog(onDismiss: () -> Unit) {
                     factorId = active
                     go(CloudStep.TwoStep)
                 } else {
-                    factor = CloudAccount.newFactor()
+                    factor = CloudAccount.pendingFactor ?: CloudAccount.newFactor()
                     go(CloudStep.NewTwoStep)
                 }
             }
@@ -146,11 +151,17 @@ fun CloudAccountDialog(onDismiss: () -> Unit) {
         if (step in setOf(CloudStep.Loading, CloudStep.NewTwoStep, CloudStep.Home, CloudStep.Waiting)) act { continueSession() }
     }
 
-    Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+    Dialog(onDismissRequest = onDismiss, properties = DialogProperties(
+        usePlatformDefaultWidth = false,
+        dismissOnClickOutside = false, //Un toque afuera no debe borrar lo que ya se escribió
+        decorFitsSystemWindows = false
+    )) {
+        //Con el teclado abierto casi no queda lugar: se quita el título para que se vea dónde se escribe
+        val typing = WindowInsets.ime.getBottom(LocalDensity.current) > 0
         Surface(
             modifier = Modifier
-                .imePadding()
-                .padding(16.dp)
+                .safeDrawingPadding()
+                .padding(if (typing) 4.dp else 16.dp)
                 .widthIn(max = 560.dp)
                 .fillMaxWidth(),
             shape = MasterCardShape,
@@ -158,7 +169,7 @@ fun CloudAccountDialog(onDismiss: () -> Unit) {
             contentColor = MaterialTheme.colorScheme.onSurface
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
+                if (!typing) Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         modifier = Modifier.weight(1f),
                         text = stringResource(R.string.cloud_title),
@@ -205,9 +216,11 @@ fun CloudAccountDialog(onDismiss: () -> Unit) {
                         }
                         CloudStep.Confirm -> {
                             Text(stringResource(R.string.cloud_confirm_text, email))
-                            CodeField(R.string.cloud_mail_code, code) { code = it }
-                            Action(R.string.cloud_continue, !busy && code.length >= 6) {
-                                act { CloudAccount.confirm(email, code); continueSession() }
+                            val send = { act { CloudAccount.confirm(email, code); continueSession() } }
+                            CodeField(R.string.cloud_mail_code, code, send) { code = it }
+                            Action(R.string.cloud_continue, !busy && code.length >= 6, send)
+                            TextButton(onClick = { go(CloudStep.SignIn); message = R.string.cloud_link_opened_text }) {
+                                Text(stringResource(R.string.cloud_link_opened))
                             }
                             TextButton(enabled = !busy, onClick = { act { CloudAccount.resend(email); message = R.string.cloud_resent } }) {
                                 Text(stringResource(R.string.cloud_resend))
@@ -215,18 +228,16 @@ fun CloudAccountDialog(onDismiss: () -> Unit) {
                             Back { go(CloudStep.SignIn) }
                         }
                         CloudStep.NewTwoStep -> factor?.let { new ->
-                            TwoStepSetup(new)
-                            CodeField(R.string.cloud_six_digits, code) { code = it }
-                            Action(R.string.cloud_continue, !busy && code.length >= 6) {
-                                act { CloudAccount.verifyFactor(new.id, code); factor = null; go(CloudStep.Home) }
-                            }
+                            val send = { act { CloudAccount.verifyFactor(new.id, code); factor = null; go(CloudStep.Home) } }
+                            CodeField(R.string.cloud_six_digits, code, send) { code = it }
+                            Action(R.string.cloud_continue, !busy && code.length >= 6, send)
+                            if (!typing) TwoStepSetup(new)
                         }
                         CloudStep.TwoStep -> {
                             Text(stringResource(R.string.cloud_two_step_text))
-                            CodeField(R.string.cloud_six_digits, code) { code = it }
-                            Action(R.string.cloud_continue, !busy && code.length >= 6) {
-                                act { CloudAccount.verifyFactor(factorId, code); go(CloudStep.Home) }
-                            }
+                            val send = { act { CloudAccount.verifyFactor(factorId, code); go(CloudStep.Home) } }
+                            CodeField(R.string.cloud_six_digits, code, send) { code = it }
+                            Action(R.string.cloud_continue, !busy && code.length >= 6, send)
                             SignOut(!busy) { act { CloudAccount.signOut(); go(CloudStep.SignIn) } }
                         }
                         CloudStep.Home -> {
@@ -254,7 +265,7 @@ fun CloudAccountDialog(onDismiss: () -> Unit) {
                         }
                         CloudStep.ForgotCode -> {
                             Text(stringResource(R.string.cloud_forgot_code_text, email))
-                            CodeField(R.string.cloud_mail_code, code) { code = it }
+                            CodeField(R.string.cloud_mail_code, code, {}) { code = it }
                             Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -325,9 +336,27 @@ private fun Field(label: Int, value: String, type: KeyboardType, onChange: (Stri
     visualTransformation = if (type == KeyboardType.Password) PasswordVisualTransformation() else VisualTransformation.None
 )
 
+/** Código de números: se puede escribir, pegar con un toque y mandar desde el teclado */
 @Composable
-private fun CodeField(label: Int, value: String, onChange: (String) -> Unit) =
-    Field(label, value, KeyboardType.Number) { text -> onChange(text.filter(Char::isDigit).take(10)) }
+private fun CodeField(label: Int, value: String, onSend: () -> Unit, onChange: (String) -> Unit) {
+    val context = LocalContext.current
+    fun clean(text: String) = text.filter(Char::isDigit).take(10)
+    OutlinedTextField(
+        modifier = Modifier.fillMaxWidth(),
+        value = value,
+        onValueChange = { onChange(clean(it)) },
+        label = { Text(stringResource(label)) },
+        singleLine = true,
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, autoCorrectEnabled = false, imeAction = ImeAction.Done),
+        keyboardActions = KeyboardActions(onDone = { if (value.length >= 6) onSend() }),
+        trailingIcon = {
+            TextButton(onClick = {
+                val clip = context.getSystemService(ClipboardManager::class.java).primaryClip
+                clean(clip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.coerceToText(context)?.toString().orEmpty()).takeIf { it.isNotEmpty() }?.let(onChange)
+            }) { Text(stringResource(R.string.cloud_paste)) }
+        }
+    )
+}
 
 @Composable
 private fun Action(text: Int, enabled: Boolean, onClick: () -> Unit) =

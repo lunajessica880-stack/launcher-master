@@ -75,6 +75,13 @@ object CloudAccount {
     var session: CloudSession? = null
         private set
     private var loaded = false
+
+    /**
+     * La clave que se está agregando a la app de códigos. Se guarda mientras la app siga viva: si al ir por el código
+     * se pidiera otra clave, el código que trae la persona ya no serviría.
+     */
+    var pendingFactor: CloudFactor? = null
+        private set
     private val refreshLock = Mutex()
 
     suspend fun restore(): CloudSession? = withContext(Dispatchers.IO) {
@@ -177,13 +184,14 @@ object CloudAccount {
         val request = JSONObject().put("factor_type", "totp").put("friendly_name", "Launcher").put("issuer", "Launcher Master")
         val json = JSONObject(call("POST", "/auth/v1/factors", request, token()))
         val totp = json.getJSONObject("totp")
-        return CloudFactor(json.getString("id"), totp.getString("secret"), totp.getString("uri"))
+        return CloudFactor(json.getString("id"), totp.getString("secret"), totp.getString("uri")).also { pendingFactor = it }
     }
 
     suspend fun verifyFactor(id: String, code: String) {
         val path = "/auth/v1/factors/" + URLEncoder.encode(id, "UTF-8")
         val challenge = JSONObject(call("POST", "$path/challenge", JSONObject(), token())).getString("id")
         keep(call("POST", "$path/verify", JSONObject().put("challenge_id", challenge).put("code", code), token()))
+        pendingFactor = null
         //Así, al recuperar la cuenta, se sabe si el celular ya era de esta persona
         runCatching {
             val device = JSONObject().put("user_id", session!!.userId).put("device_id", deviceId())
@@ -250,6 +258,7 @@ object CloudAccount {
 
     private fun forget() {
         session = null
+        pendingFactor = null
         launcherMMKV().removeValueForKey(SAVED)
     }
 
