@@ -498,6 +498,7 @@ dependencies {
     implementation(libs.androidx.hilt.navigation.compose)
     //Test
     testImplementation(libs.junit)
+    testImplementation(libs.org.json) // en las pruebas, la de Android viene vacía
     testImplementation(libs.mockwebserver3)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
