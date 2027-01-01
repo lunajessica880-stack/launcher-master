@@ -14,11 +14,12 @@ mkfifo /tmp/ordenes; exec 7<>/tmp/ordenes; di() { echo "$1" >&7; }
 (./gradlew :fabric-26.4:runServer --args=nogui --console=plain < /tmp/ordenes > "$OUT/servidor.txt" 2>&1) &
 for i in $(seq 1 120); do grep -q 'Done (' "$OUT/servidor.txt" && break; sleep 5; done
 grep -E 'Loaded [0-9]+ models|Failed|ERROR' "$OUT/servidor.txt" | head
-export DISPLAY=:99 LIBGL_ALWAYS_SOFTWARE=1; Xvfb :99 -screen 0 1280x720x24 +extension GLX >/dev/null 2>&1 & sleep 3; openbox >/dev/null 2>&1 & sleep 2
+# OpenGL por EGL: así la ventana sí sale en la pantalla de prueba
+export VK_DRIVER_FILES=/dev/null VK_ICD_FILENAMES=/dev/null SDL_VIDEODRIVER=x11 SDL_VIDEO_DRIVER=x11 SDL_VIDEO_FORCE_EGL=1 SDL_VIDEO_X11_FORCE_EGL=1 DISPLAY=:99 LIBGL_ALWAYS_SOFTWARE=1; Xvfb :99 -screen 0 1280x720x24 +extension GLX >/dev/null 2>&1 & sleep 3; openbox >/dev/null 2>&1 & sleep 2
 printf 'lang:es_mx\ntutorialStep:none\nonboardAccessibility:false\nskipMultiplayerWarning:true\npauseOnLostFocus:false\nguiScale:2\nrenderDistance:4\nmaxFps:30\n' > fabric-26.4/run/options.txt
 (./gradlew :fabric-26.4:runClient --args="--username Prueba --width 1280 --height 720 --quickPlayMultiplayer localhost:25565" --console=plain > "$OUT/juego.txt" 2>&1) &
 for i in $(seq 1 100); do grep -q 'joined the game' "$OUT/servidor.txt" && break; sleep 5; done
-sleep 45; W=$(xdotool search --name Minecraft | tail -1); echo "ventana: $W"; xdotool windowactivate --sync "$W"; xdotool windowfocus "$W"; xdotool getwindowname "$(xdotool getwindowfocus)"; F=fabric-26.4/run/screenshots
+sleep 45; xwininfo -root -tree | head -20; glxinfo -B 2>&1 | head -5; W=$(xdotool search --name Minecraft | tail -1); echo "ventana: $W"; xdotool windowactivate --sync "$W"; xdotool windowfocus "$W"; xdotool getwindowname "$(xdotool getwindowfocus)"; F=fabric-26.4/run/screenshots
 # Captura la pantalla y también la foto del propio juego
 foto() { import -window root "$OUT/$1.png"; rm -rf $F; xdotool key --delay 200 F2; sleep 5; cp $F/*.png "$OUT/$1_juego.png" 2>/dev/null; }
 foto 1_mundo; xdotool key F5; sleep 1; xdotool key F5; sleep 2
