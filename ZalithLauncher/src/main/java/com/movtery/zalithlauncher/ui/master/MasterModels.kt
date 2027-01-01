@@ -1,0 +1,354 @@
+/*
+ * Launcher Master - versión modificada no oficial de Zalith Launcher 2
+ * Copyright (C) 2025-2026 MovTery <movtery228@qq.com> and contributors
+ * Modificaciones de Launcher Master, 2026
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ * See the GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/gpl-3.0.txt>.
+ */
+
+
+package com.movtery.zalithlauncher.ui.master
+
+import android.content.Context
+import android.net.Uri
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.movtery.zalithlauncher.R
+import com.movtery.zalithlauncher.context.getFileName
+import com.movtery.zalithlauncher.game.download.engine.DownloadEngine
+import com.movtery.zalithlauncher.game.download.engine.DownloadRequest
+import com.movtery.zalithlauncher.game.version.installed.Version
+import com.movtery.zalithlauncher.game.version.installed.VersionsManager
+import com.movtery.zalithlauncher.game.version.mod.DISABLED_MOD_SUFFIX
+import com.movtery.zalithlauncher.path.GLOBAL_CLIENT
+import com.movtery.zalithlauncher.ui.master.update.UpdateRules
+import com.movtery.zalithlauncher.ui.master.update.sha256
+import com.movtery.zalithlauncher.utils.logging.Logger
+import com.movtery.zalithlauncher.utils.network.isUsingMobileData
+import com.movtery.zalithlauncher.utils.network.safeBodyAsText
+import com.movtery.zalithlauncher.viewmodel.ErrorViewModel
+import io.ktor.client.request.get
+import java.io.File
+import java.util.zip.ZipFile
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
+import org.json.JSONArray
+import org.json.JSONObject
+
+private const val TAG = "MasterModels"
+private const val MOD_ID = "yes_steve_model"
+private const val DOWNLOAD_LIMIT_MILLIS = 20 * 60 * 1000L
+
+/** El mod de modelos para un Minecraft exacto */
+data class ModelModFile(val minecraft: String, val name: String, val url: String, val size: Long, val sha256: String)
+
+/** Los Minecraft que dice el nombre del archivo: "…+mc26.4-26.4.1.jar" sirve para 26.4 y 26.4.1 */
+fun modelModVersions(fileName: String): List<String> =
+    Regex("""\+mc(\d+(?:\.\d+)+(?:-\d+(?:\.\d+)+)*)\.jar$""").find(fileName)?.groupValues?.get(1)?.split('-').orEmpty()
+
+object MasterModels {
+    /** Busca la publicación más nueva del mod en el repositorio de Launcher Master */
+    suspend fun find(): List<ModelModFile> = withContext(Dispatchers.IO) {
+        parse(GLOBAL_CLIENT.get("https://api.github.com/repos/${UpdateRules.REPO_PATH}/releases?per_page=50").safeBodyAsText())
+    }
+
+    private fun parse(text: String): List<ModelModFile> {
+        val releases = JSONArray(text)
+        var version = ""
+        var found: List<ModelModFile> = emptyList()
+        for (i in 0 until releases.length()) {
+            val release = releases.getJSONObject(i)
+            val tag = release.getString("tag_name").takeIf { it.startsWith("modelos-v") }?.removePrefix("modelos-v") ?: continue
+            if (found.isNotEmpty() && !UpdateRules.isNewer(tag, version)) continue
+            val files = release.getJSONArray("assets").let { assets -> List(assets.length(), assets::getJSONObject) }.flatMap { it.toFiles() }
+            if (files.isNotEmpty()) { version = tag; found = files }
+        }
+        return found.sortedWith { a, b -> if (UpdateRules.isNewer(a.minecraft, b.minecraft)) -1 else if (a.minecraft == b.minecraft) 0 else 1 }
+    }
+
+    private fun JSONObject.toFiles(): List<ModelModFile> {
+        val name = getString("name")
+        val url = getString("browser_download_url")
+        val sha256 = optString("digest").removePrefix("sha256:").lowercase()
+        if (!UpdateRules.isTrusted(url, sha256)) return emptyList()
+        return modelModVersions(name).map { ModelModFile(it, name, url, getLong("size"), sha256) }
+    }
+
+    /** Baja el mod, comprueba que llegó completo y solo entonces lo pone. Otras copias del mismo mod se desactivan, no se borran. */
+    suspend fun install(file: ModelModFile, mods: File, onPercent: (Int) -> Unit) = withContext(Dispatchers.IO) {
+        mods.mkdirs()
+        val target = File(mods, file.name)
+        if (!target.isFile || target.sha256() != file.sha256) {
+            val part = File(mods, file.name + ".part")
+            var received = 0L
+            try {
+                withTimeoutOrNull(DOWNLOAD_LIMIT_MILLIS) {
+                    DownloadEngine.download(DownloadRequest(listOf(file.url), part), sizeCallback = { bytes ->
+                        received += bytes
+                        onPercent((received * 100 / file.size.coerceAtLeast(1)).toInt().coerceIn(0, 100))
+                    })
+                } ?: error("The download took too long")
+                check(part.sha256() == file.sha256) { "The downloaded mod does not match its checksum" }
+                target.delete()
+                check(part.renameTo(target)) { "The mod could not be saved" }
+            } finally {
+                part.delete()
+            }
+        }
+        mods.listFiles { jar -> jar.isFile && jar != target && jar.extension.equals("jar", ignoreCase = true) }.orEmpty()
+            .filter { it.fabricId() == MOD_ID }
+            .forEach { it.renameTo(File(mods, it.name + DISABLED_MOD_SUFFIX)) }
+    }
+
+    private fun File.fabricId(): String? = runCatching {
+        ZipFile(this).use { zip -> zip.getEntry("fabric.mod.json")?.let { JSONObject(zip.getInputStream(it).bufferedReader().readText()).optString("id") } }
+    }.getOrNull()
+
+    fun hasMod(version: Version, id: String = MOD_ID): Boolean =
+        File(version.getGameDir(), "mods").listFiles { jar -> jar.extension.equals("jar", ignoreCase = true) }.orEmpty().any { it.fabricId() == id }
+
+    /** Copia un modelo del teléfono a la carpeta del mod. Devuelve su nombre, o null si no es un modelo. */
+    fun add(context: Context, uri: Uri, version: Version): String? {
+        val name = context.getFileName(uri) ?: return null
+        return place(name, version) { part ->
+            context.contentResolver.openInputStream(uri)!!.use { input -> part.outputStream().use(input::copyTo) }
+        }
+    }
+
+    /** Baja un modelo de la página y lo deja en la carpeta del mod */
+    suspend fun download(link: ModelLink, version: Version): String? = withContext(Dispatchers.IO) {
+        place(link.fileName, version) { part ->
+            withTimeoutOrNull(DOWNLOAD_LIMIT_MILLIS) { DownloadEngine.download(DownloadRequest(listOf(link.url), part)) } ?: error("The download took too long")
+        }
+    }
+
+    private inline fun place(fileName: String, version: Version, fill: (File) -> Unit): String? {
+        val name = fileName.replace(Regex("""[/\\:*?"<>|]"""), "_")
+        val extension = name.substringAfterLast('.', "").lowercase()
+        if (extension != "ysm" && extension != "zip") return null
+        val folder = File(version.getGameDir(), "config/$MOD_ID/custom").apply { mkdirs() }
+        val part = File(folder, "$name.part")
+        try {
+            fill(part)
+            if (!isModel(part, extension)) return null
+            val target = File(folder, name)
+            target.delete()
+            return if (part.renameTo(target)) name else null
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Logger.warning(TAG, "Could not add the model", e)
+            return null
+        } finally {
+            part.delete()
+        }
+    }
+
+    private fun isModel(file: File, extension: String): Boolean {
+        if (file.length() == 0L) return false
+        //Si la página devolvió un aviso en vez del modelo, empieza como una página web
+        val start = file.inputStream().use { input -> ByteArray(64).let { it.copyOf(input.read(it).coerceAtLeast(0)) } }.decodeToString().trimStart()
+        if (start.startsWith("<!doctype", ignoreCase = true) || start.startsWith("<html", ignoreCase = true)) return false
+        return extension == "ysm" || ZipFile(file).use { zip ->
+            zip.entries().asSequence().any { it.name.substringAfterLast('/').lowercase().let { n -> n == "ysm.json" || n == "main.json" || n.endsWith(".ysm") } }
+        }
+    }
+}
+
+/** Ventana para poner el mod de modelos y agregar modelos propios */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun MasterModelsDialog(
+    onDismiss: () -> Unit,
+    submitError: (ErrorViewModel.ThrowableMessage) -> Unit
+) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val state by AutoMods.state.collectAsStateWithLifecycle()
+    val current by VersionsManager.currentVersion.collectAsStateWithLifecycle()
+    var files by remember { mutableStateOf<List<ModelModFile>?>(null) }
+    var offline by remember { mutableStateOf(false) }
+    var attempt by remember { mutableIntStateOf(0) }
+    var chosen by rememberSaveable { mutableStateOf<String?>(null) }
+    var message by remember { mutableStateOf<String?>(null) }
+    var browsing by rememberSaveable { mutableStateOf(false) }
+    val close = {
+        AutoMods.reset()
+        onDismiss()
+    }
+
+    val player = current
+    if (browsing && player != null) {
+        ModelPageDialog(version = player, onDismiss = { browsing = false })
+        return
+    }
+
+    LaunchedEffect(attempt) {
+        offline = false
+        try {
+            val found = MasterModels.find()
+            files = found
+            offline = found.isEmpty()
+            val mine = current?.getVersionInfo()?.minecraftVersion
+            if (chosen == null) chosen = (found.find { it.minecraft == mine } ?: found.firstOrNull())?.minecraft
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Logger.warning(TAG, "Could not look for the models mod", e)
+            offline = true
+        }
+    }
+
+    val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
+        val version = current
+        if (uris.isNotEmpty() && version != null) scope.launch {
+            val results = withContext(Dispatchers.IO) { uris.map { uri -> uri to MasterModels.add(context, uri, version) } }
+            val good = results.mapNotNull { it.second }
+            val bad = results.filter { it.second == null }.map { context.getFileName(it.first).orEmpty() }
+            message = listOfNotNull(
+                good.takeIf { it.isNotEmpty() }?.let { context.getString(R.string.models_added, it.joinToString(", "), version.getVersionName()) },
+                bad.takeIf { it.isNotEmpty() }?.let { context.getString(R.string.models_add_failed, it.joinToString(", ")) }
+            ).joinToString("\n")
+        }
+    }
+
+    Dialog(onDismissRequest = close, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        Surface(
+            modifier = Modifier
+                .padding(16.dp)
+                .widthIn(max = 640.dp)
+                .fillMaxWidth(),
+            shape = MasterCardShape,
+            color = MaterialTheme.colorScheme.surfaceContainerLow,
+            contentColor = MaterialTheme.colorScheme.onSurface
+        ) {
+            Column(modifier = Modifier.padding(16.dp)) {
+                Text(stringResource(R.string.models_title), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                Column(
+                    modifier = Modifier
+                        .weight(1f, fill = false)
+                        .verticalScroll(rememberScrollState())
+                        .padding(vertical = 10.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    when (val now = state) {
+                        AutoModsState.Idle -> {
+                            Text(stringResource(R.string.models_explain), style = MaterialTheme.typography.bodyMedium)
+                            val list = files
+                            when {
+                                offline -> Text(stringResource(R.string.models_offline), color = MaterialTheme.colorScheme.error)
+                                list == null -> {
+                                    Text(stringResource(R.string.models_loading))
+                                    LinearProgressIndicator(Modifier.fillMaxWidth())
+                                }
+                                else -> {
+                                    Text(stringResource(R.string.models_choose), fontWeight = FontWeight.Bold)
+                                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        list.forEach { file ->
+                                            FilterChip(selected = chosen == file.minecraft, onClick = { chosen = file.minecraft }, label = { Text(file.minecraft) })
+                                        }
+                                    }
+                                }
+                            }
+                            if (isUsingMobileData(context)) Text(
+                                text = stringResource(R.string.download_install_warning_mobile_data),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.error
+                            )
+                            TextButton(onClick = {
+                                scope.launch {
+                                    val version = current
+                                    if (version != null && withContext(Dispatchers.IO) { MasterModels.hasMod(version) }) picker.launch(arrayOf("*/*"))
+                                    else message = context.getString(R.string.models_need_version)
+                                }
+                            }) { Text(stringResource(R.string.models_add)) }
+                            TextButton(onClick = {
+                                scope.launch {
+                                    val version = current
+                                    if (version != null && withContext(Dispatchers.IO) { MasterModels.hasMod(version) }) browsing = true
+                                    else message = context.getString(R.string.models_need_version)
+                                }
+                            }) { Text(stringResource(R.string.models_more)) }
+                            Text(stringResource(R.string.models_more_note), style = MaterialTheme.typography.bodySmall)
+                            message?.let { Text(it, color = MaterialTheme.colorScheme.primary) }
+                        }
+                        is AutoModsState.Working -> {
+                            Text(stringResource(now.textRes, now.value))
+                            LinearProgressIndicator(Modifier.fillMaxWidth())
+                            Text(stringResource(R.string.auto_mods_can_close), style = MaterialTheme.typography.bodySmall)
+                        }
+                        is AutoModsState.Done -> {
+                            now.lines.forEach { Text(stringResource(it.textRes, it.value)) }
+                            Text(stringResource(R.string.models_done_play), fontWeight = FontWeight.Bold)
+                        }
+                        is AutoModsState.Failed -> Text(stringResource(now.textRes, now.value))
+                    }
+                }
+                Row(
+                    modifier = Modifier.align(Alignment.End),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    TextButton(onClick = close) { Text(stringResource(R.string.generic_close)) }
+                    if (state == AutoModsState.Idle) {
+                        val file = files?.find { it.minecraft == chosen }
+                        if (file != null) MasterButton(onClick = { AutoMods.startModels(context, file, submitError) }) {
+                            Text(stringResource(R.string.models_start), color = Color.White, fontWeight = FontWeight.Bold)
+                        } else if (offline) MasterButton(onClick = { attempt++ }) {
+                            Text(stringResource(R.string.generic_retry), color = Color.White, fontWeight = FontWeight.Bold)
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

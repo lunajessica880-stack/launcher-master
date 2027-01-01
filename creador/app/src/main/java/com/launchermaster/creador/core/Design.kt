@@ -4,7 +4,7 @@ import kotlin.random.Random
 
 /** Cada parte del modelo que se puede elegir. [colors] dice cuántos colores usa. */
 enum class Part(val title: String, val options: List<String>, val colors: Int) {
-    Body("Cuerpo", listOf("Normal", "Brazos delgados"), 1),
+    Body("Cuerpo", listOf("Normal", "Brazos delgados", "Detallado", "Detallado con curvas", "Detallado musculoso"), 1),
     Eyes("Ojos", listOf("Grandes", "Felinos", "Serios", "Estrella", "Dos colores", "Robot", "Ninguno"), 2),
     Mouth("Boca", listOf("Sonrisa", "Colmillo", "Seria", "Abierta", "Gatito", "Ninguna"), 0),
     Cheeks("Mejillas", listOf("Nada", "Rubor", "Pecas", "Cicatriz", "Marcas"), 1),

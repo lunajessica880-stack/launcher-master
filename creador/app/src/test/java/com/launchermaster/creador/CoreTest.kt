@@ -10,7 +10,7 @@ import org.junit.Test
 
 class CoreTest {
     @Test fun todasLasOpcionesSeArman() {
-        for (p in Part.entries) for (i in p.options.indices) for (body in 0..1) assertTrue(Builder.build(Design().with(p, i).with(Part.Body, body)).bones.size > 40)
+        for (p in Part.entries) for (i in p.options.indices) for (body in Part.Body.options.indices) assertTrue(Builder.build(Design().with(p, i).with(Part.Body, body)).bones.size > 40)
         repeat(400) { Builder.build(Design.random("x", Random(it))) }
     }
 
@@ -26,6 +26,12 @@ class CoreTest {
         assertEquals(setOf("ysm.json", "models/main.json", "models/arm.json", "animations/main.animation.json", "animations/tac.animation.json", "textures/modelo.png"), names.keys)
         assertTrue(names.getValue("ysm.json").decodeToString().contains("Con \\\"comillas\\\""))
         assertTrue(names.getValue("animations/main.animation.json").decodeToString().contains("parallel0"))
+    }
+
+    @Test fun losModelosListosTienenFotoArchivoYLicencia() {
+        val dir = java.io.File("src/main/assets/listos"); val all = Ready.parse(java.io.File(dir, "lista.txt").readText())
+        assertEquals(23, all.size)
+        for (r in all) { assertTrue(r.id, java.io.File(dir, r.id + ".webp").isFile && java.io.File(dir, r.id + ".zip").isFile); assertTrue(r.license.startsWith("CC")) }
     }
 
     @Test fun nombresDeArchivo() { assertEquals("dragon_guardian.zip", Export.fileName("Dragón guardián!")); assertEquals("modelo.zip", Export.fileName("¿?")) }

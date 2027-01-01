@@ -1,0 +1,23 @@
+default	Chica de Yes Steve Model	CC 0	0	哥斯拉, 端木一动不动, 甜粽子, 星屑海螺, 蓝玫瑰, 艾雷克亚
+1_alex	Aventurera de gorra	CC 0	0	哥斯拉, 端木一动不动, 甜粽子
+2_steve	Chico de chaleco	CC 0	0	哥斯拉, 端木一动不动, 甜粽子
+3_default_boy	Chico de Yes Steve Model	CC 0	0	哥斯拉, 端木一动不动
+01_taisho_maid	Wine Fox	CC BY-NC-SA 4.0	0	完美冻结, 星屑海螺, 哥斯拉（映素团队）, 白帆小喵, 蓝玫瑰, 墨染逝羽, Maks怜悯, 浅陌菌, 祸御神, 羊毛
+02_new_year	Wine Fox de Año Nuevo	CC BY-NC-SA 4.0	0	就叫纸板, 星屑海螺
+03_astronaut	Wine Fox astronauta	CC BY-NC-SA 4.0	0	完全冻结, 星屑海螺, 哥斯拉（映素团队）, 祸御神
+04_kongfu	Wine Fox kung-fu	CC BY-NC-SA 4.0	0	哥斯拉（映素团队）
+05_magical	Wine Fox mágica	CC BY-NC-SA 4.0	1	星海境, 伊蕾娜教代行教皇
+06_hanfu	Wine Fox de hanfu	CC BY-NC-SA 4.0	0	就叫纸板
+07_jk	Wine Fox de uniforme	CC BY-NC-SA 4.0	0	伊蕾娜家的咸鱼, 浅陌菌, 星屑海螺, 墨染逝羽
+08_sta	Sta	CC BY-NC-SA 4.0	1	哥斯拉, 斯塔, 映素
+11_salesperson	Wine Fox vendedora	CC BY-NC-SA 4.0	0	圣起司
+12_little	Little Wine Fox	CC BY-NC-SA 4.0	0	柔_荑, 完美冻结, 星屑海螺
+13_matured	Wine Fox mayor	CC BY-NC-SA 4.0	0	受不了老师
+14_momo	Momo Wine Fox	CC BY-NC-SA 4.0	0	再来几斤小莫莫, Tex_offcial
+15_kluonoa	Kluonoa	CC BY-NC-SA 4.0	1	Sangjam, nona, 星屑海螺, 咖啡鱼, 雅音宫羽, Dumnheint, 秋风, 12ssssss, Maks怜悯, TKYHJ, 自动服务网络, K螺诺亚
+16_tactics	Wine Fox táctica	CC BY-NC-SA 4.0	0	汽水弹珠Pixel, 完美冻结, 星屑海螺
+18_wedding	Wine Fox de boda	CC BY-NC-SA 4.0	1	哥斯拉, 星屑海螺, 浅陌菌, 祸御神, 羊毛, 蓝玫瑰
+19_nine_tailed	Wine Fox de nueve colas	CC BY-NC-SA 4.0	0	完美冻结, 星屑海螺, 哥斯拉（映素团队）, 白帆小喵, 蓝玫瑰, 墨染逝羽, Maks怜悯, 浅陌菌, 祸御神, 羊毛, 星海境
+20_survivor	Wine Fox sobreviviente	CC BY-NC-SA 4.0	1	玫间霂绒
+21_saint	Wine Fox santa	CC BY-NC-SA 4.0	0	星海境, 缇可拉
+22_elf	Wine Fox elfa	CC BY-NC-SA 4.0	0	星海境, 缇可拉

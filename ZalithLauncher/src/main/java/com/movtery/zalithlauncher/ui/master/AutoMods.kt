@@ -100,14 +100,45 @@ object AutoMods {
         if (_state.value !is AutoModsState.Working) _state.value = AutoModsState.Idle
     }
 
-    fun start(context: Context, names: List<String>, submitError: (ErrorViewModel.ThrowableMessage) -> Unit) {
+    fun start(context: Context, names: List<String>, submitError: (ErrorViewModel.ThrowableMessage) -> Unit) =
+        launchWork(context) { run(it, names, submitError) }
+
+    /** Deja una versión con Fabric y el mod de modelos ya puesto, aunque la persona no tenga ese Minecraft */
+    fun startModels(context: Context, file: ModelModFile, submitError: (ErrorViewModel.ThrowableMessage) -> Unit) = launchWork(context) { app ->
+        val origin = VersionsManager.currentVersion.value?.takeIf { it.isValid() && it.getVersionInfo()?.minecraftVersion == file.minecraft }
+        val lines = mutableListOf<AutoModsLine>()
+        fun Version.hasFabric() = getVersionInfo()?.primaryLoader?.loader == ModLoader.FABRIC
+        val target = origin?.takeIf { it.hasFabric() }
+            ?: VersionsManager.versions.value.firstOrNull { it.isValid() && it.getVersionInfo()?.minecraftVersion == file.minecraft && it.hasFabric() }
+            ?: installFabric(app, file.minecraft)
+        lines += AutoModsLine(R.string.auto_mods_done_version, target.getVersionName())
+        if (origin != null && origin.getVersionName() != target.getVersionName()) {
+            _state.value = AutoModsState.Working(R.string.auto_mods_copying)
+            val worlds = withContext(Dispatchers.IO) { copyWorlds(origin, target) }
+            if (worlds.isNotEmpty()) lines += AutoModsLine(R.string.auto_mods_done_worlds, worlds.joinToString(", "))
+        }
+        _state.value = AutoModsState.Working(R.string.models_downloading)
+        MasterModels.install(file, target.folder(VersionFolders.MOD)) { percent ->
+            _state.value = AutoModsState.Working(R.string.models_downloading_percent, percent.toString())
+        }
+        lines += AutoModsLine(R.string.models_done_mod, file.name)
+        //Una versión con Fabric hecha a mano puede no tener Fabric API, y el mod la necesita
+        if (!withContext(Dispatchers.IO) { MasterModels.hasMod(target, "fabric-api") }) {
+            val title = downloadByName("Fabric API", file.minecraft, ModrinthModLoaderCategory.FABRIC, target, submitError)
+            lines += if (title == null) AutoModsLine(R.string.auto_mods_done_missing, "Fabric API") else AutoModsLine(R.string.auto_mods_done_downloading, title)
+        }
+        VersionsManager.saveVersion(target)
+        lines
+    }
+
+    private fun launchWork(context: Context, work: suspend (Context) -> List<AutoModsLine>) {
         if (_state.value is AutoModsState.Working) return
         if (TaskSystem.toastIfConflictingFlow(context, TaskFlowType.GAME_INSTALL)) return
         _state.value = AutoModsState.Working(R.string.auto_mods_preparing)
         val app = context.applicationContext
         TaskSystem.applicationScope.launch(Dispatchers.Main) {
             _state.value = try {
-                AutoModsState.Done(run(app, names, submitError))
+                AutoModsState.Done(work(app))
             } catch (e: Stop) {
                 AutoModsState.Failed(e.textRes, e.value)
             } catch (e: CancellationException) {
@@ -155,28 +186,36 @@ object AutoMods {
         }
         val missing = mutableListOf<String>()
         names.forEach { name ->
-            _state.value = AutoModsState.Working(R.string.auto_mods_searching, name)
-            val hits = withContext(Dispatchers.IO) {
-                mirroredPlatformSearcher(searchers = mirroredModrinthSource(), printLog = false) { searcher ->
-                    searcher.searchAddons(
-                        query = name,
-                        searchFilter = PlatformSearchFilter(searchName = name, gameVersion = minecraft, modloader = filter),
-                        platformClasses = PlatformClasses.MOD
-                    )
-                }.getAddonPage(PlatformClasses.MOD).data.map { it.first }
-            }
-            val request = pickModTitle(name, hits.map { it.platformTitle() })
-                ?.let { hits[it].toQuickDownloadRequest(PlatformClasses.MOD) }
-            if (request == null) {
-                missing += name
-            } else {
-                //La descarga también trae los mods que este necesita; se ve en el menú de tareas
-                downloadQuickForVersions(request, listOf(target), submitError)
-                lines += AutoModsLine(R.string.auto_mods_done_downloading, request.title)
-            }
+            val title = downloadByName(name, minecraft, filter, target, submitError)
+            if (title == null) missing += name else lines += AutoModsLine(R.string.auto_mods_done_downloading, title)
         }
         if (missing.isNotEmpty()) lines += AutoModsLine(R.string.auto_mods_done_missing, missing.joinToString(", "))
         return lines
+    }
+
+    /** Busca un mod por su nombre en Modrinth y empieza a bajarlo. Devuelve el título encontrado, o null. */
+    private suspend fun downloadByName(
+        name: String,
+        minecraft: String,
+        filter: ModrinthModLoaderCategory?,
+        target: Version,
+        submitError: (ErrorViewModel.ThrowableMessage) -> Unit
+    ): String? {
+        _state.value = AutoModsState.Working(R.string.auto_mods_searching, name)
+        val hits = withContext(Dispatchers.IO) {
+            mirroredPlatformSearcher(searchers = mirroredModrinthSource(), printLog = false) { searcher ->
+                searcher.searchAddons(
+                    query = name,
+                    searchFilter = PlatformSearchFilter(searchName = name, gameVersion = minecraft, modloader = filter),
+                    platformClasses = PlatformClasses.MOD
+                )
+            }.getAddonPage(PlatformClasses.MOD).data.map { it.first }
+        }
+        val request = pickModTitle(name, hits.map { it.platformTitle() })
+            ?.let { hits[it].toQuickDownloadRequest(PlatformClasses.MOD) } ?: return null
+        //La descarga también trae los mods que este necesita; se ve en el menú de tareas
+        downloadQuickForVersions(request, listOf(target), submitError)
+        return request.title
     }
 
     private suspend fun installFabric(context: Context, minecraft: String): Version {

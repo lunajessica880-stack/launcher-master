@@ -160,7 +160,7 @@ class Parts(private val m: Model, private val d: Design) {
     }
 
     private fun clothes() {
-        val c = d.color(Part.Top); val s2 = d.second(Part.Top); val aw = if (d.pick(Part.Body) == 1) 3f else 4f
+        val c = d.color(Part.Top); val s2 = d.second(Part.Top); val aw = if (d.pick(Part.Body) in 1..3) 3f else 4f
         val upper = m.bone("RopaTorso", "UpperBody", 0f, 24f, 0f)
         when (d.pick(Part.Top)) {
             1 -> { m.box(upper, -3.8f, 21.8f, 1.8f, 7.6f, 3f, 2.6f, plain(shade(c, 0.92f)), rot(-14f)); for (s in listOf(1, -1)) m.box(upper, side(s, 3f, 1.4f), 22.8f, -2.5f, 1.4f, 1.6f, 4.8f, plain(shade(c, 0.95f))) }
@@ -267,6 +267,7 @@ object Builder {
     fun build(d: Design, skin: IntArray? = null): Model {
         val m = Model(Pixels(TEX, TEX_H)); m.readBase(base("${kind(d)}.txt"))
         if (skin == null) Painter(m.pixels, d).paint() else for (y in 0 until 64) for (x in 0 until 64) m.pixels[x, y] = skin[y * 64 + x]
+        if (d.pick(Part.Body) >= 2) Sculpt(m, d).build()
         Parts(m, d).build()
         return m
     }
