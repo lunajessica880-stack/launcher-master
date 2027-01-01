@@ -1,0 +1,12 @@
+zorra_morada	Zorra morada
+gato_neon	Gato neón
+dragon_rojo	Dragón rojo
+guerrera_de_plata	Guerrera de plata
+mago_de_estrellas	Mago de estrellas
+chica_robot	Chica robot
+angel_del_cielo	Ángel del cielo
+murcielago_nocturno	Murciélago nocturno
+conejita_rosa	Conejita rosa
+ninja_de_sombra	Ninja de sombra
+zorro_de_nueve_colas	Zorro de nueve colas
+elfa_del_bosque	Elfa del bosque

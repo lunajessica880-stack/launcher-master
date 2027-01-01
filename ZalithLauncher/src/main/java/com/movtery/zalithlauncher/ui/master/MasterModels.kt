@@ -34,10 +34,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -94,6 +97,16 @@ data class ModelModFile(val minecraft: String, val name: String, val url: String
 /** Los Minecraft que dice el nombre del archivo: "…+mc26.4-26.4.1.jar" sirve para 26.4 y 26.4.1 */
 fun modelModVersions(fileName: String): List<String> =
     Regex("""\+mc(\d+(?:\.\d+)+(?:-\d+(?:\.\d+)+)*)\.jar$""").find(fileName)?.groupValues?.get(1)?.split('-').orEmpty()
+
+/** Reconoce un modelo por sus primeros bytes, sin fiarse de su nombre */
+fun modelKind(start: ByteArray): String? {
+    val text = String(start, Charsets.ISO_8859_1)
+    return when {
+        text.startsWith("PK\u0003\u0004") -> "zip"
+        "YSGP" in text.take(8) -> "ysm"
+        else -> null
+    }
+}
 
 object MasterModels {
     /**
@@ -199,10 +212,12 @@ object MasterModels {
         val part = File(folder, "$name.part")
         try {
             fill(part)
-            if (!isModel(part, extension)) return null
-            val target = File(folder, name)
+            //Algunos modelos están publicados con la terminación equivocada: manda lo que traen adentro
+            val real = kindOf(part) ?: return null
+            val finalName = if (real == extension) name else name.substringBeforeLast('.') + "." + real
+            val target = File(folder, finalName)
             target.delete()
-            return if (part.renameTo(target)) name else null
+            return if (part.renameTo(target)) finalName else null
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
@@ -213,19 +228,23 @@ object MasterModels {
         }
     }
 
-    private fun isModel(file: File, extension: String): Boolean {
-        if (file.length() == 0L) return false
-        //Si la página devolvió un aviso en vez del modelo, empieza como una página web
-        val start = file.inputStream().use { input -> ByteArray(64).let { it.copyOf(input.read(it).coerceAtLeast(0)) } }.decodeToString().trimStart()
-        if (start.startsWith("<!doctype", ignoreCase = true) || start.startsWith("<html", ignoreCase = true)) return false
-        return extension == "ysm" || ZipFile(file).use { zip ->
-            zip.entries().asSequence().any { it.name.substringAfterLast('/').lowercase().let { n -> n == "ysm.json" || n == "main.json" || n.endsWith(".ysm") } }
+    /** "ysm" o "zip" según el contenido del archivo; null si no es un modelo */
+    private fun kindOf(file: File): String? {
+        val start = file.inputStream().use { input -> ByteArray(16).let { it.copyOf(input.read(it).coerceAtLeast(0)) } }
+        return when (modelKind(start)) {
+            "ysm" -> "ysm"
+            "zip" -> "zip".takeIf {
+                ZipFile(file).use { zip ->
+                    zip.entries().asSequence().any { it.name.substringAfterLast('/').lowercase().let { n -> n == "ysm.json" || n == "main.json" || n.endsWith(".ysm") } }
+                }
+            }
+            else -> null
         }
     }
 }
 
 /** Ventana para poner el mod de modelos y agregar modelos propios */
-@OptIn(ExperimentalLayoutApi::class)
+@OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3Api::class)
 @Composable
 fun MasterModelsDialog(
     onDismiss: () -> Unit,
@@ -241,12 +260,22 @@ fun MasterModelsDialog(
     var chosen by rememberSaveable { mutableStateOf<String?>(null) }
     var message by remember { mutableStateOf<String?>(null) }
     var browsing by rememberSaveable { mutableStateOf(false) }
+    var tab by rememberSaveable { mutableIntStateOf(0) }
+    var added by remember { mutableIntStateOf(0) }
+    //Donde van los modelos: una versión que ya tenga el mod, aunque no sea la escogida
+    var home by remember { mutableStateOf<Version?>(null) }
+    var looked by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(current, state) {
+        home = ModelLibrary.target(current)
+        if (!looked && home != null) tab = 1
+        looked = true
+    }
     val close = {
         AutoMods.reset()
         onDismiss()
     }
 
-    val player = current
+    val player = home
     if (browsing && player != null) {
         ModelPageDialog(version = player, onDismiss = { browsing = false })
         return
@@ -269,9 +298,10 @@ fun MasterModelsDialog(
     }
 
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
-        val version = current
+        val version = home
         if (uris.isNotEmpty() && version != null) scope.launch {
             val results = withContext(Dispatchers.IO) { uris.map { uri -> uri to MasterModels.add(context, uri, version) } }
+            added++
             val good = results.mapNotNull { it.second }
             val bad = results.filter { it.second == null }.map { context.getFileName(it.first).orEmpty() }
             message = listOfNotNull(
@@ -293,6 +323,11 @@ fun MasterModelsDialog(
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
                 Text(stringResource(R.string.models_title), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                if (state == AutoModsState.Idle) PrimaryTabRow(selectedTabIndex = tab, containerColor = Color.Transparent) {
+                    listOf(R.string.models_tab_mod, R.string.models_tab_pack, R.string.models_tab_own).forEachIndexed { index, title ->
+                        Tab(selected = tab == index, onClick = { tab = index }, text = { Text(stringResource(title), maxLines = 1) })
+                    }
+                }
                 Column(
                     modifier = Modifier
                         .weight(1f, fill = false)
@@ -301,7 +336,22 @@ fun MasterModelsDialog(
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     when (val now = state) {
-                        AutoModsState.Idle -> {
+                        AutoModsState.Idle -> if (tab == 1) CharacterPackSection(version = home, onNeedMod = { tab = 0 }) else if (tab == 2) {
+                            val version = home
+                            if (version == null) {
+                                Text(stringResource(R.string.models_need_version))
+                                MasterButton(onClick = { tab = 0 }) { Text(stringResource(R.string.pack_need_mod), color = Color.White, fontWeight = FontWeight.Bold) }
+                            } else {
+                                Text(stringResource(R.string.own_models_explain), style = MaterialTheme.typography.bodyMedium)
+                                MasterButton(onClick = { picker.launch(arrayOf("*/*")) }) {
+                                    Text(stringResource(R.string.models_add), color = Color.White, fontWeight = FontWeight.Bold)
+                                }
+                                TextButton(onClick = { browsing = true }) { Text(stringResource(R.string.models_more)) }
+                                Text(stringResource(R.string.models_more_note), style = MaterialTheme.typography.bodySmall)
+                                message?.let { Text(it, color = MaterialTheme.colorScheme.primary) }
+                                OwnModelsSection(version = version, refresh = added)
+                            }
+                        } else {
                             Text(stringResource(R.string.models_explain), style = MaterialTheme.typography.bodyMedium)
                             val list = files
                             when {
@@ -324,22 +374,6 @@ fun MasterModelsDialog(
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.error
                             )
-                            TextButton(onClick = {
-                                scope.launch {
-                                    val version = current
-                                    if (version != null && withContext(Dispatchers.IO) { MasterModels.hasMod(version) }) picker.launch(arrayOf("*/*"))
-                                    else message = context.getString(R.string.models_need_version)
-                                }
-                            }) { Text(stringResource(R.string.models_add)) }
-                            TextButton(onClick = {
-                                scope.launch {
-                                    val version = current
-                                    if (version != null && withContext(Dispatchers.IO) { MasterModels.hasMod(version) }) browsing = true
-                                    else message = context.getString(R.string.models_need_version)
-                                }
-                            }) { Text(stringResource(R.string.models_more)) }
-                            Text(stringResource(R.string.models_more_note), style = MaterialTheme.typography.bodySmall)
-                            message?.let { Text(it, color = MaterialTheme.colorScheme.primary) }
                         }
                         is AutoModsState.Working -> {
                             Text(stringResource(now.textRes, now.value))
@@ -359,7 +393,7 @@ fun MasterModelsDialog(
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     TextButton(onClick = close) { Text(stringResource(R.string.generic_close)) }
-                    if (state == AutoModsState.Idle) {
+                    if (state == AutoModsState.Idle && tab == 0) {
                         val file = files?.find { it.minecraft == chosen }
                         if (file != null) MasterButton(onClick = { AutoMods.startModels(context, file, submitError) }) {
                             Text(stringResource(R.string.models_start), color = Color.White, fontWeight = FontWeight.Bold)

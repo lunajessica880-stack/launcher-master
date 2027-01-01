@@ -11,7 +11,7 @@ def tree():
     return adb("shell", "cat", "/sdcard/ui.xml").stdout.decode("utf8", "replace")
 EN = {"Estudio de temas": "Theme studio", "Cerrar": "Close", "Versiones": "Versions", "Descargas": "Downloads", "Cuentas": "Accounts",
       "Ajustes": "Settings", "Inicio": "Home", "Añadir cuenta": "Add Account", "Sin conexión: solo tu nombre": "Offline: just your player name",
-      "Cancelar": "Cancel", "Aceptar": "OK", "Instalar": "Install", "Entendido": "Got it", "Asistente": "Assistant", "Arranque del juego": "Game launch", "Mi teléfono": "My phone", "Guíame para poner mods": "Guide me to add mods", "Llévame": "Take me there", "Poner mods automático": "Add mods automatically", "Hazlo tú": "Do it for me", "Modelos de personaje": "Character models", "Ponlo por mí": "Set it up for me", "Ponlo en mi juego": "Add to my game", "Buscar más modelos en internet": "Find more models online", "Pase": "Pass", "Terror": "Horror", "Mi cuenta": "My account", "Crear cuenta": "Create account", "Cerrar la guía": "Close guide"}
+      "Cancelar": "Cancel", "Aceptar": "OK", "Instalar": "Install", "Entendido": "Got it", "Asistente": "Assistant", "Arranque del juego": "Game launch", "Mi teléfono": "My phone", "Guíame para poner mods": "Guide me to add mods", "Llévame": "Take me there", "Poner mods automático": "Add mods automatically", "Hazlo tú": "Do it for me", "Modelos de personaje": "Character models", "Ponlo por mí": "Set it up for me", "Ponlo en mi juego": "Add to my game", "Buscar más modelos en internet": "Find more models online", "Personajes": "Characters", "Mis modelos": "My models", "Poner el mod": "Get the mod", "Pase": "Pass", "Terror": "Horror", "Mi cuenta": "My account", "Crear cuenta": "Create account", "Cerrar la guía": "Close guide"}
 def tap(*words):
     words = [x for w in words for x in (w, EN.get(w)) if x]
     xml = tree()
@@ -65,6 +65,8 @@ if home:
     if busca("Estudio de temas"):
         time.sleep(3); shot("2_estudio")
         tap("Lava"); time.sleep(3); shot("3_estudio_lava")
+        for _ in range(3): adb("shell", "input", "swipe", "700", "750", "700", "350", "400"); time.sleep(1)
+        shot("3_estudio_animaciones"); tap("Espada", "Sword"); time.sleep(1); shot("3_estudio_espada")
         tap("Cerrar"); time.sleep(2); shot("4_inicio_lava")
     for i, w in enumerate(["Versiones", "Descargas", "Cuentas", "Ajustes"]):
         ok = tap(w); time.sleep(5); shot(f"{5+i}_{w.lower()}"); print(w, ok)
@@ -117,7 +119,7 @@ def automatico():
     print(adb("shell", "find /sdcard/Android/data/%s -path '*mods*' -name '*.jar'" % PKG).stdout.decode())
     tap("Asistente"); time.sleep(3); tap("Mods"); time.sleep(6); shot("q_revision_mods")
 # El mod de modelos en un Minecraft que no está instalado: 26.1.1
-mod_puesto = False
+mod_puesto = False; paquete = 0
 def modelos():
     tap("Cerrar"); tap("Inicio"); time.sleep(3); tap("Asistente"); time.sleep(3); print("modelos", tap("Modelos de personaje")); time.sleep(10); shot("t_modelos")
     print("26.1.1", tap("26.1.1")); time.sleep(2); print("ponlo", tap("Ponlo por mí")); time.sleep(10); shot("u_modelos_trabajando")
@@ -128,6 +130,8 @@ def modelos():
     jars = adb("shell", "find /sdcard/Android/data/%s -path '*26.1.1*mods*' -name '*.jar'" % PKG).stdout.decode(); print(jars)
     mod_puesto = "ModelosLauncherMaster" in jars and "fabric-api" in jars
     tap("Cerrar"); time.sleep(3); tap("Asistente"); time.sleep(3); tap("Modelos de personaje"); time.sleep(8)
+    tap("Personajes"); time.sleep(4); shot("v2_personajes"); tap("Mis modelos"); time.sleep(4); shot("v3_mis_modelos")
+    global paquete; paquete = adb("shell", "find /sdcard/Android/data/%s -path '*custom/launcher_master/*.zip'" % PKG).stdout.decode().count(".zip"); print("personajes puestos", paquete)
     print("página", tap("Buscar más modelos en internet")); time.sleep(25); shot("w_pagina_modelos")
     for _ in range(4):
         if tap("Uncategorized", "Uncategorized, (Directory)"): break
@@ -155,3 +159,4 @@ open("capturas/errores.txt", "w").write(("\n".join(crash) or "sin cierres inespe
 print("inicio:", home, "| cierres:", len(crash))
 if not home or crash: sys.exit("La app no llegó al inicio o se cerró sola")
 if not mod_puesto: sys.exit("El asistente no puso el mod de modelos")
+if paquete != 12: sys.exit("Faltan personajes del paquete: %d de 12" % paquete)

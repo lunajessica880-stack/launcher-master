@@ -18,10 +18,15 @@
 
 package com.movtery.zalithlauncher.ui.screens.game
 
-import com.movtery.zalithlauncher.ui.master.MasterLoadingCube
+import com.movtery.zalithlauncher.ui.master.LoadingAnimation
+import com.movtery.zalithlauncher.ui.master.MasterCardShape
+import com.movtery.zalithlauncher.ui.master.MasterLoading
+import com.movtery.zalithlauncher.ui.master.masterNeon
+import com.movtery.zalithlauncher.ui.master.neon
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -920,9 +925,11 @@ private fun GameInfoBox(
         modifier = modifier
     ) {
         BackgroundCard(
-            modifier = modifier,
+            modifier = modifier
+                .neon(masterNeon(), MasterCardShape)
+                .border(1.5.dp, masterNeon(), MasterCardShape),
             influencedByBackground = false,
-            shape = MaterialTheme.shapes.extraLarge
+            shape = MasterCardShape
         ) {
             Row {
                 Row(
@@ -932,10 +939,11 @@ private fun GameInfoBox(
                         .padding(start = 16.dp),
                     horizontalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
-                    MasterLoadingCube(
+                    MasterLoading(
+                        animation = remember { LoadingAnimation.chosen() },
                         modifier = Modifier
                             .align(Alignment.CenterVertically)
-                            .size(96.dp)
+                            .size(112.dp)
                     )
 
                     //提示信息

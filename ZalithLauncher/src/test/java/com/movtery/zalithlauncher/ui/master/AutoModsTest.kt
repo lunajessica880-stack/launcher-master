@@ -19,7 +19,11 @@
 
 package com.movtery.zalithlauncher.ui.master
 
+import com.movtery.layer_controller.layout.ButtonIcons
+import com.movtery.layer_controller.layout.loadLayoutFromString
+import java.util.Locale
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Test
 
@@ -59,5 +63,43 @@ class AutoModsTest {
         assertNull(ModelLink.from("$page/tree/main/_Folder"))
         assertNull(ModelLink.from("https://github.com/otro/repo/blob/main/a.ysm"))
         assertNull(ModelLink.from("https://github.com.malo.com/Elaina69/Yes-Steve-Model-Repo/blob/main/a.ysm"))
+    }
+
+    @Test
+    fun recognizesAModelByItsContent() {
+        assertEquals("zip", modelKind(byteArrayOf(0x50, 0x4B, 3, 4, 20, 0)))
+        assertEquals("ysm", modelKind(byteArrayOf(0xEF.toByte(), 0xBB.toByte(), 0xBF.toByte()) + "YSGP\r\n".toByteArray()))
+        assertEquals("ysm", modelKind("YSGP".toByteArray()))
+        assertNull(modelKind("<!doctype html>".toByteArray()))
+        assertNull(modelKind(ByteArray(0)))
+    }
+
+    @Test
+    fun theButtonsWithPicturesLoad() {
+        assertEquals(18, loadLayoutFromString(java.io.File("src/main/assets/master_layout_small.json").readText()).layers.sumOf { it.normalButtons.size })
+        val layout = loadLayoutFromString(java.io.File("src/main/assets/master_layout.json").readText())
+        val buttons = layout.layers.flatMap { it.normalButtons }
+        assertEquals(18, buttons.size)
+        buttons.forEach { button -> listOf(Locale.ENGLISH, Locale.forLanguageTag("es-MX")).forEach { assertNotNull(ButtonIcons.parse(button.text.translate(it))) } }
+        assertEquals("Atacar", buttons.firstNotNullOf { b -> ButtonIcons.parse(b.text.translate(Locale.forLanguageTag("es-MX")))?.second?.takeIf { it == "Atacar" } })
+        assertNull(ButtonIcons.parse("Esc"))
+    }
+
+    @Test
+    fun readsTheNameInsideAModel() {
+        assertEquals("Ellen", ysmTitle("YSGP\r\n<name> Ellen\r\n<author> \r\n    <name> otra"))
+        assertEquals("艾莲", ysmTitle("<name> 艾莲\n"))
+        assertNull(ysmTitle("YSGP\n<name> .\n"))
+    }
+
+    @Test
+    fun theCharacterPackIsComplete() {
+        val folder = java.io.File("src/main/assets/personajes")
+        val ids = folder.resolve("lista.txt").readLines().map { it.substringBefore('\t') }
+        assertEquals(12, ids.size)
+        ids.forEach { id ->
+            assertEquals(true, folder.resolve("$id.webp").isFile)
+            java.util.zip.ZipFile(folder.resolve("$id.zip")).use { zip -> listOf("ysm.json", "models/main.json", "animations/extra.animation.json").forEach { assertNotNull(zip.getEntry(it)) } }
+        }
     }
 }

@@ -23,6 +23,7 @@ import com.movtery.zalithlauncher.ui.master.AssistantWelcome
 import com.movtery.zalithlauncher.ui.master.AutoModsDialog
 import com.movtery.zalithlauncher.ui.master.MasterAssistantDialog
 import com.movtery.zalithlauncher.ui.master.MasterModelsDialog
+import com.movtery.zalithlauncher.ui.master.ModelLibrary
 import com.movtery.zalithlauncher.ui.master.MasterMenuItem
 import com.movtery.zalithlauncher.ui.master.MasterModGuideBar
 import com.movtery.zalithlauncher.ui.master.MasterSideMenu
@@ -215,7 +216,12 @@ fun MainScreen(
         var showAssistant by remember { mutableStateOf(false) }
         //Después de actualizar, el asistente sale solo una vez para enseñar lo nuevo
         val appContext = LocalContext.current.applicationContext
-        LaunchedEffect(Unit) { if (AssistantWelcome.shouldOpen(appContext)) showAssistant = true }
+        LaunchedEffect(Unit) { 
+            if (AssistantWelcome.shouldOpen(appContext)) {
+                showAssistant = true
+                ModelLibrary.placePackWhereMissing(appContext)
+            }
+        }
         var showModGuide by rememberSaveable { mutableStateOf(false) }
         var showModels by rememberSaveable { mutableStateOf(false) }
         var showAutoMods by rememberSaveable { mutableStateOf(false) }

@@ -61,7 +61,7 @@ object Export {
     fun info(d: Design, author: String): String {
         val height = listOf("0.85", "1", "1.1")[d.height.coerceIn(0, 2)]
         return """{"spec":2,"metadata":{"name":${quote(d.name)},"tips":"Hecho con Launcher Master Creador","authors":[{"name":${quote(author.ifBlank { "Yo" })},"role":"Modelo"}]},""" +
-            """"properties":{"height_scale":$height,"width_scale":$height,"free":true,"default_texture":"modelo"},"files":{"player":{"model":{"main":"models/main.json","arm":"models/arm.json"},"animation":{"main":"animations/main.animation.json","tac":"animations/tac.animation.json"},"texture":["textures/modelo.png"]}}}"""
+            """"properties":{"height_scale":$height,"width_scale":$height,"free":true,"default_texture":"modelo","extra_animation":${Gestures.names()}},"files":{"player":{"model":{"main":"models/main.json","arm":"models/arm.json"},"animation":{"main":"animations/main.animation.json","tac":"animations/tac.animation.json","extra":"animations/extra.animation.json"},"texture":["textures/modelo.png"]}}}"""
     }
 
     fun zip(d: Design, author: String, skin: IntArray?, to: OutputStream) {
@@ -70,7 +70,7 @@ object Export {
         ZipOutputStream(to).use { z ->
             fun put(name: String, data: ByteArray) { z.putNextEntry(ZipEntry(name)); z.write(data); z.closeEntry() }
             put("ysm.json", info(d, author).toByteArray()); put("models/main.json", geometry(m).toByteArray()); put("models/arm.json", Builder.base("$kind.arm.json").toByteArray())
-            put("animations/main.animation.json", anim.toByteArray()); put("animations/tac.animation.json", Builder.base("$kind.tac.json").toByteArray()); put("textures/modelo.png", png(m.pixels))
+            put("animations/main.animation.json", anim.toByteArray()); put("animations/tac.animation.json", Builder.base("$kind.tac.json").toByteArray()); put("animations/extra.animation.json", Gestures.file().toByteArray()); put("textures/modelo.png", png(m.pixels))
         }
     }
 }

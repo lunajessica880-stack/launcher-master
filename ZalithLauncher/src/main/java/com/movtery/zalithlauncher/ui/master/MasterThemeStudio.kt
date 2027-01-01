@@ -170,6 +170,7 @@ fun MasterThemeStudio(onDismiss: () -> Unit) {
                         StudioSlider(stringResource(R.string.master_theme_hue), hue, 0f..360f, { hue = it }, ::commitColor)
                         StudioSlider(stringResource(R.string.master_theme_saturation), saturation, 0f..1f, { saturation = it }, ::commitColor)
                         StudioSlider(stringResource(R.string.master_theme_brightness), brightness, 0.3f..1f, { brightness = it }, ::commitColor)
+                        LoadingAnimationPicker()
                     }
 
                     Box(

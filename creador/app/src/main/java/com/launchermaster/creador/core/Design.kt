@@ -70,7 +70,25 @@ data class Design(
             Design("Gato neón", choice = mapOf(Part.Body to 2, Part.Hair to 1, Part.Ears to 1, Part.Tail to 1, Part.Top to 2),
                 colors = mapOf(Part.Hair to (0x2B2F8F to 0x4CC9FF), Part.Ears to (0x2B2F8F to 0xFF7FB2), Part.Tail to (0x2B2F8F to 0x4CC9FF), Part.Top to (0x1F7BFF to 0xFFFFFF), Part.Eyes to (0x4CC9FF to 0))),
             Design("Dragón rojo", choice = mapOf(Part.Body to 4, Part.Hair to 6, Part.Head to 1, Part.Wings to 4, Part.Tail to 5, Part.Shoes to 1, Part.Eyes to 2),
-                colors = mapOf(Part.Hair to (0x15171F to 0x8E1330), Part.Head to (0x3A3F4C to 0xE0263C), Part.Wings to (0x3A3F4C to 0xE0263C), Part.Tail to (0x8E1330 to 0xFFA62B), Part.Top to (0x8E1330 to 0xFFA62B), Part.Eyes to (0xFFA62B to 0), Part.Shoes to (0x15171F to 0xFFA62B)))
+                colors = mapOf(Part.Hair to (0x15171F to 0x8E1330), Part.Head to (0x3A3F4C to 0xE0263C), Part.Wings to (0x3A3F4C to 0xE0263C), Part.Tail to (0x8E1330 to 0xFFA62B), Part.Top to (0x8E1330 to 0xFFA62B), Part.Eyes to (0xFFA62B to 0), Part.Shoes to (0x15171F to 0xFFA62B))),
+            Design("Guerrera de plata", choice = mapOf(Part.Body to 3, Part.Hair to 4, Part.Top to 3, Part.Legs to 5, Part.Shoes to 1, Part.Extra to 4, Part.Mouth to 2),
+                colors = mapOf(Part.Hair to (0xC9CED9 to 0xFFFFFF), Part.Top to (0xC9CED9 to 0xFFE14D), Part.Legs to (0x7B8394 to 0xFFE14D), Part.Shoes to (0x3A3F4C to 0xFFE14D), Part.Eyes to (0x4CC9FF to 0), Part.Extra to (0x1F7BFF to 0xFFE14D))),
+            Design("Mago de estrellas", choice = mapOf(Part.Body to 2, Part.Hair to 2, Part.Eyes to 3, Part.Head to 6, Part.Top to 7, Part.Shoes to 1),
+                colors = mapOf(Part.Hair to (0xC9B4F2 to 0xB55CFF), Part.Head to (0x2B2F8F to 0xFFE14D), Part.Top to (0x2B2F8F to 0xFFE14D), Part.Eyes to (0xB55CFF to 0), Part.Shoes to (0x5A3825 to 0xFFE14D))),
+            Design("Chica robot", choice = mapOf(Part.Body to 3, Part.Hair to 5, Part.Eyes to 5, Part.Mouth to 5, Part.Head to 8, Part.Top to 3, Part.Legs to 5, Part.Shoes to 1),
+                colors = mapOf(Part.Hair to (0x19D3C5 to 0x4CC9FF), Part.Head to (0x3A3F4C to 0x19D3C5), Part.Top to (0xFFFFFF to 0x19D3C5), Part.Legs to (0xC9CED9 to 0x19D3C5), Part.Shoes to (0x3A3F4C to 0x19D3C5), Part.Eyes to (0x19D3C5 to 0))),
+            Design("Ángel del cielo", choice = mapOf(Part.Body to 3, Part.Hair to 3, Part.Cheeks to 1, Part.Head to 5, Part.Wings to 1, Part.Top to 7, Part.Shoes to 2),
+                colors = mapOf(Part.Hair to (0xF2D08A to 0xFFFFFF), Part.Head to (0xFFE14D to 0xFFFFFF), Part.Wings to (0xFFFFFF to 0xBFE6FF), Part.Top to (0xFFFFFF to 0xFFE14D), Part.Shoes to (0xFFE14D to 0xFFFFFF), Part.Eyes to (0x1F7BFF to 0))),
+            Design("Murciélago nocturno", choice = mapOf(Part.Body to 2, Part.Hair to 1, Part.Eyes to 1, Part.Mouth to 1, Part.Ears to 6, Part.Wings to 2, Part.Top to 5, Part.Shoes to 1),
+                colors = mapOf(Part.Body to (0xFFE3CF to 0), Part.Hair to (0x15171F to 0x6A35D9), Part.Wings to (0x3A3F4C to 0x6A35D9), Part.Top to (0x8E1330 to 0xFFFFFF), Part.Legs to (0x15171F to 0x8E1330), Part.Shoes to (0x15171F to 0x8E1330), Part.Eyes to (0xE0263C to 0))),
+            Design("Conejita rosa", choice = mapOf(Part.Body to 2, Part.Hair to 2, Part.Mouth to 4, Part.Cheeks to 1, Part.Ears to 3, Part.Tail to 4, Part.Top to 1, Part.Extra to 2),
+                colors = mapOf(Part.Hair to (0xFF7FB2 to 0xFFFFFF), Part.Ears to (0xFFFFFF to 0xFF7FB2), Part.Tail to (0xFFFFFF to 0xFF7FB2), Part.Top to (0xFF7FB2 to 0xFFFFFF), Part.Legs to (0xFFFFFF to 0xFF7FB2), Part.Shoes to (0xF23D9B to 0xFFFFFF), Part.Eyes to (0xF23D9B to 0), Part.Extra to (0xFFFFFF to 0xF23D9B))),
+            Design("Ninja de sombra", choice = mapOf(Part.Body to 4, Part.Hair to 6, Part.Eyes to 2, Part.Mouth to 2, Part.Cheeks to 3, Part.Top to 4, Part.Shoes to 1, Part.Extra to 2),
+                colors = mapOf(Part.Hair to (0x3A3F4C to 0x7B8394), Part.Top to (0x15171F to 0xE0263C), Part.Legs to (0x15171F to 0xE0263C), Part.Shoes to (0x3A3F4C to 0xE0263C), Part.Eyes to (0xE0263C to 0), Part.Extra to (0xE0263C to 0x8E1330))),
+            Design("Zorro de nueve colas", choice = mapOf(Part.Body to 3, Part.Hair to 3, Part.Eyes to 1, Part.Mouth to 1, Part.Cheeks to 4, Part.Ears to 2, Part.Tail to 6, Part.Top to 4, Part.Legs to 4, Part.Shoes to 2),
+                colors = mapOf(Part.Hair to (0xFFFFFF to 0xF2622E), Part.Ears to (0xFFFFFF to 0xF2622E), Part.Tail to (0xFFFFFF to 0xF2622E), Part.Cheeks to (0xE0263C to 0), Part.Top to (0xFFFFFF to 0xE0263C), Part.Legs to (0xE0263C to 0xFFE14D), Part.Shoes to (0x8C5A32 to 0xE0263C), Part.Eyes to (0xFFA62B to 0))),
+            Design("Elfa del bosque", choice = mapOf(Part.Body to 3, Part.Hair to 10, Part.Cheeks to 2, Part.Ears to 6, Part.Head to 9, Part.Top to 7, Part.Shoes to 1, Part.Extra to 1),
+                colors = mapOf(Part.Hair to (0x36E06A to 0xF2D08A), Part.Head to (0xFFE14D to 0xFF7FB2), Part.Top to (0x5E7A2A to 0xF2D08A), Part.Shoes to (0x5A3825 to 0xF2D08A), Part.Eyes to (0x36E06A to 0), Part.Extra to (0x1D8A48 to 0xF2D08A)))
         )
 
         fun load(text: String): Design? {
