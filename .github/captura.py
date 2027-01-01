@@ -143,6 +143,10 @@ try:
 except Exception as e: print("PARO", repr(e))
 log = adb("logcat", "-d", "-v", "brief").stdout.decode("utf8", "replace")
 crash = [l for l in log.splitlines() if l.startswith("E/AndroidRuntime") or "ANR in " + PKG in l]
+# El lector de pantalla de la prueba (uiautomator) a veces se cierra solo: esos no son cierres de la app
+pid = lambda l: (re.search(r"\(\s*(\d+)\)", l) or [None, None])[1]
+ajenos = {pid(l) for l in crash if "com.android.commands.uiautomator" in l}
+crash = [l for l in crash if "ANR in " in l or pid(l) not in ajenos]
 errs = [l for l in log.splitlines() if l.startswith("E/AppLog")][:200]
 open("capturas/errores.txt", "w").write(("\n".join(crash) or "sin cierres inesperados") + "\n--- errores de la app\n" + "\n".join(errs) + "\n")
 print("inicio:", home, "| cierres:", len(crash))
