@@ -1226,16 +1226,15 @@
     <string name="scene_earth">Tierra</string>
     <string name="scene_pack">La manada</string>
     <string name="scene_own">La mía</string>
+    <string name="entry_assistant">Animación de entrada</string>
     <string name="entry_open">Personalizar la entrada</string>
     <string name="entry_title">Mi pantalla de entrada</string>
     <string name="entry_background">Fondo</string>
     <string name="entry_own">Poner mi video, foto o GIF</string>
-    <string name="entry_use_own">Volver a usar la mía</string>
     <string name="entry_saving">Guardando…</string>
     <string name="entry_saved">Listo: ya quedó tu fondo.</string>
     <string name="entry_failed">No pude guardar ese archivo. Prueba con otro video o foto.</string>
     <string name="entry_mix">Animaciones que salen en Sorpresa</string>
-    <string name="entry_use_mix">Usar Sorpresa</string>
     <string name="entry_window">Ventana de Cargando</string>
     <string name="entry_window_title">Título (vacío: el nombre de la animación)</string>
     <string name="entry_reflections">Frases de abajo</string>

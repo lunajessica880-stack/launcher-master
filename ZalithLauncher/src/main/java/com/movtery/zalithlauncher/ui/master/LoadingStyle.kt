@@ -172,6 +172,8 @@ fun LoadingStyleDialog(onDismiss: () -> Unit) {
         }
     }
 
+    val pick = { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageAndVideo)) }
+
     testing?.let { background ->
         Dialog(onDismissRequest = { testing = null }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
             SceneLoadingScreen(background, style, listOf(stringResource(R.string.entry_test_details)), onClose = { testing = null })
@@ -193,14 +195,14 @@ fun LoadingStyleDialog(onDismiss: () -> Unit) {
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     Text(stringResource(R.string.entry_background), fontWeight = FontWeight.Bold)
-                    MasterButton(onClick = { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageAndVideo)) }) {
+                    MasterButton(onClick = pick) {
                         Text(stringResource(R.string.entry_own), color = Color.White, fontWeight = FontWeight.Bold)
                     }
                     message?.let { Text(it, color = MaterialTheme.colorScheme.primary) }
-                    if (own != null && animation != LoadingAnimation.Own) TextButton(onClick = {
-                        animation = LoadingAnimation.Own
-                        LoadingAnimation.choose(LoadingAnimation.Own)
-                    }) { Text(stringResource(R.string.entry_use_own)) }
+                    LoadingAnimationGrid(animation) { new ->
+                        if (new == LoadingAnimation.Own && own == null) pick()
+                        else { animation = new; LoadingAnimation.choose(new) }
+                    }
 
                     Text(stringResource(R.string.entry_mix), fontWeight = FontWeight.Bold)
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -214,11 +216,6 @@ fun LoadingStyleDialog(onDismiss: () -> Unit) {
                             )
                         }
                     }
-                    if (animation != LoadingAnimation.Mix) TextButton(onClick = {
-                        animation = LoadingAnimation.Mix
-                        LoadingAnimation.choose(LoadingAnimation.Mix)
-                    }) { Text(stringResource(R.string.entry_use_mix)) }
-
                     StyleSwitch(stringResource(R.string.entry_window), style.window) { change(style.copy(window = it)) }
                     if (style.window) {
                         OutlinedTextField(

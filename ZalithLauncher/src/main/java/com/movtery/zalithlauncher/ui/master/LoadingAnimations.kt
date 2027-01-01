@@ -196,8 +196,7 @@ private fun DrawScope.sparks(turn: Float, neon: Color) {
     }
 }
 
-/** Para escoger la animación, con todas en movimiento */
-@OptIn(ExperimentalLayoutApi::class)
+/** En el Estudio de temas: escoger la animación, y el botón para cambiar lo demás */
 @Composable
 fun LoadingAnimationPicker(modifier: Modifier = Modifier) {
     val context = LocalContext.current
@@ -207,27 +206,34 @@ fun LoadingAnimationPicker(modifier: Modifier = Modifier) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(stringResource(R.string.loading_title), fontWeight = FontWeight.Bold)
         MasterButton(onClick = { customizing = true }) { Text(stringResource(R.string.entry_open), color = Color.White, fontWeight = FontWeight.Bold) }
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            LoadingAnimation.entries.forEach { animation ->
-                val on = animation == chosen
-                Column(
-                    modifier = Modifier
-                        .clip(MasterCardShape)
-                        .background(MaterialTheme.colorScheme.surfaceContainerHigh)
-                        .border(if (on) 2.dp else 1.dp, masterNeon().copy(alpha = if (on) 1f else 0.25f), MasterCardShape)
-                        .clickable {
-                            //Sin un video o foto propia todavía, primero hay que escogerla
-                            if (animation == LoadingAnimation.Own && OwnLoading.file(context) == null) customizing = true
-                            else { chosen = animation; LoadingAnimation.choose(animation) }
-                        }
-                        .padding(8.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    val scene = animation.scene ?: LoadingScene.Pack.takeIf { animation == LoadingAnimation.Mix || animation == LoadingAnimation.Own }
-                    if (scene != null) ScenePicture(scene, Modifier.size(128.dp, 72.dp).clip(MasterCardShape))
-                    else MasterLoading(animation, Modifier.size(72.dp))
-                    Text(stringResource(animation.nameRes), style = MaterialTheme.typography.labelMedium)
-                }
+        LoadingAnimationGrid(chosen) { animation ->
+            //Sin un video o foto propia todavía, primero hay que escogerla
+            if (animation == LoadingAnimation.Own && OwnLoading.file(context) == null) customizing = true
+            else { chosen = animation; LoadingAnimation.choose(animation) }
+        }
+    }
+}
+
+/** Todas las animaciones, con su dibujo */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun LoadingAnimationGrid(chosen: LoadingAnimation, onChoose: (LoadingAnimation) -> Unit) {
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        LoadingAnimation.entries.forEach { animation ->
+            val on = animation == chosen
+            Column(
+                modifier = Modifier
+                    .clip(MasterCardShape)
+                    .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                    .border(if (on) 2.dp else 1.dp, masterNeon().copy(alpha = if (on) 1f else 0.25f), MasterCardShape)
+                    .clickable { onChoose(animation) }
+                    .padding(8.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                val scene = animation.scene ?: LoadingScene.Pack.takeIf { animation == LoadingAnimation.Mix || animation == LoadingAnimation.Own }
+                if (scene != null) ScenePicture(scene, Modifier.size(128.dp, 72.dp).clip(MasterCardShape))
+                else MasterLoading(animation, Modifier.size(72.dp))
+                Text(stringResource(animation.nameRes), style = MaterialTheme.typography.labelMedium)
             }
         }
     }
