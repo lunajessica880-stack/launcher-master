@@ -76,12 +76,30 @@ class AutoModsTest {
 
     @Test
     fun theButtonsWithPicturesLoad() {
-        assertEquals(16, loadLayoutFromString(java.io.File("src/main/assets/master_layout_small.json").readText()).layers.sumOf { it.normalButtons.size })
+        assertEquals(18, loadLayoutFromString(java.io.File("src/main/assets/master_layout_small.json").readText()).layers.sumOf { it.normalButtons.size })
         val layout = loadLayoutFromString(java.io.File("src/main/assets/master_layout.json").readText())
         val buttons = layout.layers.flatMap { it.normalButtons }
-        assertEquals(16, buttons.size)
+        assertEquals(18, buttons.size)
         buttons.forEach { button -> listOf(Locale.ENGLISH, Locale.forLanguageTag("es-MX")).forEach { assertNotNull(ButtonIcons.parse(button.text.translate(it))) } }
         assertEquals("Atacar", buttons.firstNotNullOf { b -> ButtonIcons.parse(b.text.translate(Locale.forLanguageTag("es-MX")))?.second?.takeIf { it == "Atacar" } })
         assertNull(ButtonIcons.parse("Esc"))
+    }
+
+    @Test
+    fun readsTheNameInsideAModel() {
+        assertEquals("Ellen", ysmTitle("YSGP\r\n<name> Ellen\r\n<author> \r\n    <name> otra"))
+        assertEquals("艾莲", ysmTitle("<name> 艾莲\n"))
+        assertNull(ysmTitle("YSGP\n<name> .\n"))
+    }
+
+    @Test
+    fun theCharacterPackIsComplete() {
+        val folder = java.io.File("src/main/assets/personajes")
+        val ids = folder.resolve("lista.txt").readLines().map { it.substringBefore('\t') }
+        assertEquals(12, ids.size)
+        ids.forEach { id ->
+            assertEquals(true, folder.resolve("$id.webp").isFile)
+            java.util.zip.ZipFile(folder.resolve("$id.zip")).use { zip -> listOf("ysm.json", "models/main.json", "animations/extra.animation.json").forEach { assertNotNull(zip.getEntry(it)) } }
+        }
     }
 }

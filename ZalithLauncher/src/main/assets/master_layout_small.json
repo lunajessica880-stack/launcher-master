@@ -37,7 +37,7 @@
        }
       ]
      },
-     "uuid": "584d8c4fa2815d2802",
+     "uuid": "569969e58b081006f7",
      "position": {
       "x": 10000,
       "y": 0
@@ -377,6 +377,78 @@
     },
     {
      "text": {
+      "default": ":personaje: Character",
+      "matchQueue": [
+       {
+        "language_tag": "es",
+        "value": ":personaje: Personaje"
+       }
+      ]
+     },
+     "uuid": "6f5da2cec255404e4f",
+     "position": {
+      "x": 1498,
+      "y": 1150
+     },
+     "buttonSize": {
+      "type": "percentage",
+      "widthDp": 50.0,
+      "heightDp": 50.0,
+      "widthPercentage": 975,
+      "heightPercentage": 975,
+      "widthReference": "screen_height",
+      "heightReference": "screen_height"
+     },
+     "buttonStyle": "a4c123b1612d",
+     "visibilityType": "always",
+     "clickEvents": [
+      {
+       "type": "key",
+       "key": "GLFW_KEY_Y"
+      }
+     ],
+     "isSwipple": false,
+     "isPenetrable": false,
+     "isToggleable": false
+    },
+    {
+     "text": {
+      "default": ":gestos: Moves",
+      "matchQueue": [
+       {
+        "language_tag": "es",
+        "value": ":gestos: Gestos"
+       }
+      ]
+     },
+     "uuid": "b440034d6608697a8d",
+     "position": {
+      "x": 1997,
+      "y": 1150
+     },
+     "buttonSize": {
+      "type": "percentage",
+      "widthDp": 50.0,
+      "heightDp": 50.0,
+      "widthPercentage": 975,
+      "heightPercentage": 975,
+      "widthReference": "screen_height",
+      "heightReference": "screen_height"
+     },
+     "buttonStyle": "a4c123b1612d",
+     "visibilityType": "always",
+     "clickEvents": [
+      {
+       "type": "key",
+       "key": "GLFW_KEY_Z"
+      }
+     ],
+     "isSwipple": false,
+     "isPenetrable": false,
+     "isToggleable": false
+    },
+    {
+     "text": {
       "default": ":correr: Sprint",
       "matchQueue": [
        {
@@ -385,7 +457,7 @@
        }
       ]
      },
-     "uuid": "6f5da2cec255404e4f",
+     "uuid": "41bed440e50454f31a",
      "position": {
       "x": 250,
       "y": 4300
@@ -421,7 +493,7 @@
        }
       ]
      },
-     "uuid": "b440034d6608697a8d",
+     "uuid": "f3176813e02ea68ef7",
      "position": {
       "x": 7330,
       "y": 8800
@@ -457,7 +529,7 @@
        }
       ]
      },
-     "uuid": "41bed440e50454f31a",
+     "uuid": "86e4d3cea27d26934b",
      "position": {
       "x": 7330,
       "y": 7600
@@ -493,7 +565,7 @@
        }
       ]
      },
-     "uuid": "f3176813e02ea68ef7",
+     "uuid": "484e73cf575dcad6ba",
      "position": {
       "x": 8850,
       "y": 6350
@@ -529,7 +601,7 @@
        }
       ]
      },
-     "uuid": "86e4d3cea27d26934b",
+     "uuid": "2b0aee0ca923732881",
      "position": {
       "x": 9800,
       "y": 6350
@@ -565,7 +637,7 @@
        }
       ]
      },
-     "uuid": "484e73cf575dcad6ba",
+     "uuid": "584d8c4fa2815d2802",
      "position": {
       "x": 8850,
       "y": 8800
@@ -601,7 +673,7 @@
        }
       ]
      },
-     "uuid": "2b0aee0ca923732881",
+     "uuid": "827283e0ad84173581",
      "position": {
       "x": 9800,
       "y": 8800
@@ -636,7 +708,7 @@
    "visibilityType": "in_game",
    "joystickButtons": [
     {
-     "uuid": "827283e0ad84173581",
+     "uuid": "e3dfc967a64cb14028",
      "position": {
       "x": 1121,
       "y": 8300

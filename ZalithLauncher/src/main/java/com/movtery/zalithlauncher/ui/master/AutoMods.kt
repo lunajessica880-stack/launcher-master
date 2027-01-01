@@ -122,6 +122,8 @@ object AutoMods {
             _state.value = AutoModsState.Working(R.string.models_downloading_percent, percent.toString())
         }
         lines += AutoModsLine(R.string.models_done_mod, file.name)
+        withContext(Dispatchers.IO) { ModelLibrary.placePack(app, target) }
+        lines += AutoModsLine(R.string.pack_done, ModelLibrary.characters(app).size.toString())
         //Una versión con Fabric hecha a mano puede no tener Fabric API, y el mod la necesita
         if (!withContext(Dispatchers.IO) { MasterModels.hasMod(target, "fabric-api") }) {
             val title = downloadByName("Fabric API", file.minecraft, ModrinthModLoaderCategory.FABRIC, target, submitError)

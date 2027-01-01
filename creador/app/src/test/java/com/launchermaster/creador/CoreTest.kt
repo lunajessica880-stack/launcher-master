@@ -38,4 +38,9 @@ class CoreTest {
     @Test fun nombresDeArchivo() { assertEquals("dragon_guardian.zip", Export.fileName("Dragón guardián!")); assertEquals("modelo.zip", Export.fileName("¿?")) }
 
     @Test fun elModeloSeVe() { val r = Renderer(200, 260); r.draw(Builder.build(Design()), 25f, 8f); assertTrue(r.out.count { it != 0 } > 5000) }
+
+    @Test fun losGestosMuevenPartesQueExisten() {
+        Design.examples.forEach { d -> val bones = Builder.build(d).bones.keys; Gestures.all.forEach { g -> g.moves.forEach { assertTrue(it.bone in bones) } } }
+        assertTrue(Gestures.all.all { g -> g.moves.all { m -> m.keys.last().first <= g.seconds } })
+    }
 }
