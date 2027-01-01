@@ -39,6 +39,8 @@ for i in range(45):
     if vacios == 4:
         vacios = 0; print("sin textos, se abre otra vez"); adb("shell", "am", "force-stop", PKG); time.sleep(3)
         adb("shell", "monkey", "-p", PKG, "-c", "android.intent.category.LAUNCHER", "1"); time.sleep(15); continue
+    # Si al terminar de instalar se tocó un botón de la pantalla nueva, se regresa al inicio
+    if 'content-desc="Home"' in xml or 'content-desc="Inicio"' in xml: tap("Inicio"); time.sleep(6); continue
     tap("Aceptar", "Allow", "Permitir", "Cerrar", "Entendido", "Iniciar", "Comenzar", "Empezar", "Start", "Instalar", "Siguiente", "Retry", "Reintentar", "Wait")
     time.sleep(8); shot(f"paso_{i:02d}") if i % 5 == 0 else None
 time.sleep(4); shot("1_inicio")
