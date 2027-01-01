@@ -15,7 +15,7 @@ def sub(path, old, new):
 sub(base / "NativeLibLoader.java", "        return isAndroid;", '        return isAndroid || !StringUtil.isNullOrEmpty(System.getenv("MOD_ANDROID_RUNTIME"));')
 sub(base / "client/gui/OpenModelFolderScreen.java",
     '        addRenderableWidget(Button.builder(Component.translatable("gui.yes_steve_model.open_model_folder.open"), button -> {',
-    '        if (!PauseScreenButtonBuilder.isAndroid()) addRenderableWidget(Button.builder(Component.translatable("gui.yes_steve_model.open_model_folder.open"), button -> {')
+    '        if (!com.elfmcys.yesstevemodel.YesSteveModel.isOnAndroid()) addRenderableWidget(Button.builder(Component.translatable("gui.yes_steve_model.open_model_folder.open"), button -> {')
 if viejo:
     sub(base / "model/ServerModelManager.java", '!fileName.endsWith(".ysm")', '!fileName.toLowerCase(Locale.ROOT).endsWith(".ysm")')
 else:
