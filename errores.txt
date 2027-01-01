@@ -1,0 +1,4 @@
+sin cierres inesperados
+--- errores de la app
+E/AppLog  ( 5549): [19:19:06.881] [LocalUtils/ERROR] Failed to make EGL context current
+E/AppLog  ( 5549): [19:25:30.364] [LocalUtils/ERROR] Failed to make EGL context current
