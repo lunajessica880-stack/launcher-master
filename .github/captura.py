@@ -30,10 +30,15 @@ time.sleep(40)
 adb("logcat", "-c")
 adb("shell", "monkey", "-p", PKG, "-c", "android.intent.category.LAUNCHER", "1")
 time.sleep(15); shot("0_bienvenida")
-home = False
+home = False; vacios = 0
 for i in range(45):
     xml = tree()
     if any(x in xml for x in ("Opciones", "Options")): home = True; break
+    # A veces el emulador deja de dar los textos de la pantalla aunque la app siga bien: se vuelve a abrir
+    vacios = 0 if re.search(r'(text|content-desc)="[^"]', xml) else vacios + 1
+    if vacios == 4:
+        vacios = 0; print("sin textos, se abre otra vez"); adb("shell", "am", "force-stop", PKG); time.sleep(3)
+        adb("shell", "monkey", "-p", PKG, "-c", "android.intent.category.LAUNCHER", "1"); time.sleep(15); continue
     tap("Aceptar", "Allow", "Permitir", "Cerrar", "Entendido", "Iniciar", "Comenzar", "Empezar", "Start", "Instalar", "Siguiente", "Retry", "Reintentar", "Wait")
     time.sleep(8); shot(f"paso_{i:02d}") if i % 5 == 0 else None
 time.sleep(4); shot("1_inicio")
