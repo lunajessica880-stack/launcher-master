@@ -10,6 +10,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
+import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
@@ -64,7 +65,7 @@ private val Cut = CutCornerShape(10.dp)
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        enableEdgeToEdge(SystemBarStyle.dark(0), SystemBarStyle.dark(0))
         val shelf = Shelf(File(filesDir, "modelos"))
         setContent {
             MaterialTheme(darkColorScheme(primary = Neon, onPrimary = Color.White, background = Night, surface = Panel, onSurface = Color.White, onSurfaceVariant = Soft, onBackground = Color.White)) {
@@ -232,7 +233,7 @@ private fun Send(onDismiss: () -> Unit, onSave: () -> Unit, onShare: () -> Unit)
             Text("1. Necesitas el mod Modelos Launcher Master en tu versión de Minecraft.")
             Text("2. Toca Guardar archivo y elige Launcher Master en el menú de carpetas.")
             Text("3. Entra a la carpeta de tu juego y luego a config, yes_steve_model, custom. Esa carpeta aparece después de abrir el juego una vez con el mod.")
-            Text("4. En el juego, pausa y abre Modelos.")
+            Text("4. En el juego, pausa, toca Cambiar modelo y elige el tuyo. La primera vez te pide aceptar las condiciones del mod.")
         }
     })
 }
