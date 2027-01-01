@@ -100,7 +100,7 @@ def automatico():
     for i in range(70):
         if time.time() > fin_t: break
         if has("Installation Successful", "Instalación exitosa", "successfully installed", "se ha instalado"): listo = True; break
-        tap("Usar de cualquier forma", "Anyway", "Proceed Anyway", "Ignore", "Ignorar"); time.sleep(7)
+        tap("Usar de cualquier forma", "Anyway", "Use Anyway", "Proceed Anyway", "Ignore", "Ignorar"); time.sleep(7)
         if i % 15 == 0: shot(f"k_instalando_{i:02d}")
     print("vanilla lista", listo); shot("l_vanilla"); tap("Confirm", "Confirmar", "Entendido"); time.sleep(3)
     tap("Inicio"); time.sleep(4); tap("Asistente"); time.sleep(3); tap("Poner mods automático"); time.sleep(3)
@@ -117,13 +117,16 @@ def automatico():
     print(adb("shell", "find /sdcard/Android/data/%s -path '*mods*' -name '*.jar'" % PKG).stdout.decode())
     tap("Asistente"); time.sleep(3); tap("Mods"); time.sleep(6); shot("q_revision_mods")
 # El mod de modelos en un Minecraft que no está instalado: 26.1.1
+mod_puesto = False
 def modelos():
     tap("Cerrar"); tap("Inicio"); time.sleep(3); tap("Asistente"); time.sleep(3); print("modelos", tap("Modelos de personaje")); time.sleep(10); shot("t_modelos")
     print("26.1.1", tap("26.1.1")); time.sleep(2); print("ponlo", tap("Ponlo por mí")); time.sleep(10); shot("u_modelos_trabajando")
     fin = False; fin_t = time.time() + 14 * 60
     while time.time() < fin_t and not fin: time.sleep(7); fin = has("Version ready", "Versión lista", "I could not finish", "No pude terminar")
     shot("v_modelos_resultado"); print("modelos terminó", fin)
-    print(adb("shell", "find /sdcard/Android/data/%s -path '*26.1.1*mods*' -name '*.jar'" % PKG).stdout.decode())
+    global mod_puesto
+    jars = adb("shell", "find /sdcard/Android/data/%s -path '*26.1.1*mods*' -name '*.jar'" % PKG).stdout.decode(); print(jars)
+    mod_puesto = "ModelosLauncherMaster" in jars and "fabric-api" in jars
     tap("Cerrar"); time.sleep(3); tap("Asistente"); time.sleep(3); tap("Modelos de personaje"); time.sleep(8)
     print("página", tap("Buscar más modelos en internet")); time.sleep(25); shot("w_pagina_modelos")
     for _ in range(4):
@@ -151,3 +154,4 @@ errs = [l for l in log.splitlines() if l.startswith("E/AppLog")][:200]
 open("capturas/errores.txt", "w").write(("\n".join(crash) or "sin cierres inesperados") + "\n--- errores de la app\n" + "\n".join(errs) + "\n")
 print("inicio:", home, "| cierres:", len(crash))
 if not home or crash: sys.exit("La app no llegó al inicio o se cerró sola")
+if not mod_puesto: sys.exit("El asistente no puso el mod de modelos")

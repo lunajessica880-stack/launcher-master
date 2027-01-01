@@ -96,10 +96,31 @@ fun modelModVersions(fileName: String): List<String> =
     Regex("""\+mc(\d+(?:\.\d+)+(?:-\d+(?:\.\d+)+)*)\.jar$""").find(fileName)?.groupValues?.get(1)?.split('-').orEmpty()
 
 object MasterModels {
-    /** Busca la publicación más nueva del mod en el repositorio de Launcher Master */
+    /**
+     * Lee la lista del mod de un archivo del repositorio. La API de GitHub solo deja 60 consultas por hora en cada
+     * conexión, y con datos móviles mucha gente comparte la misma: por eso queda solo como respaldo.
+     */
     suspend fun find(): List<ModelModFile> = withContext(Dispatchers.IO) {
-        parse(GLOBAL_CLIENT.get("https://api.github.com/repos/${UpdateRules.REPO_PATH}/releases?per_page=50").safeBodyAsText())
+        try {
+            parseCatalog(GLOBAL_CLIENT.get("https://raw.githubusercontent.com/${UpdateRules.REPO_PATH}/main/modelos/catalogo.json").safeBodyAsText())
+                .ifEmpty { error("The catalog is empty") }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Logger.warning(TAG, "Could not read the catalog, trying the GitHub API", e)
+            parse(GLOBAL_CLIENT.get("https://api.github.com/repos/${UpdateRules.REPO_PATH}/releases?per_page=50").safeBodyAsText())
+        }
     }
+
+    private fun parseCatalog(text: String): List<ModelModFile> {
+        val files = JSONObject(text).getJSONArray("files")
+        return List(files.length(), files::getJSONObject)
+            .flatMap { toFiles(it.getString("name"), it.getString("url"), it.getLong("size"), it.getString("sha256")) }
+            .newestFirst()
+    }
+
+    private fun List<ModelModFile>.newestFirst() =
+        sortedWith { a, b -> if (a.minecraft == b.minecraft) 0 else if (UpdateRules.isNewer(a.minecraft, b.minecraft)) -1 else 1 }
 
     private fun parse(text: String): List<ModelModFile> {
         val releases = JSONArray(text)
@@ -112,16 +133,15 @@ object MasterModels {
             val files = release.getJSONArray("assets").let { assets -> List(assets.length(), assets::getJSONObject) }.flatMap { it.toFiles() }
             if (files.isNotEmpty()) { version = tag; found = files }
         }
-        return found.sortedWith { a, b -> if (UpdateRules.isNewer(a.minecraft, b.minecraft)) -1 else if (a.minecraft == b.minecraft) 0 else 1 }
+        return found.newestFirst()
     }
 
-    private fun JSONObject.toFiles(): List<ModelModFile> {
-        val name = getString("name")
-        val url = getString("browser_download_url")
-        val sha256 = optString("digest").removePrefix("sha256:").lowercase()
-        if (!UpdateRules.isTrusted(url, sha256)) return emptyList()
-        return modelModVersions(name).map { ModelModFile(it, name, url, getLong("size"), sha256) }
-    }
+    private fun JSONObject.toFiles() =
+        toFiles(getString("name"), getString("browser_download_url"), getLong("size"), optString("digest").removePrefix("sha256:").lowercase())
+
+    private fun toFiles(name: String, url: String, size: Long, sha256: String): List<ModelModFile> =
+        if (!UpdateRules.isTrusted(url, sha256)) emptyList()
+        else modelModVersions(name).map { ModelModFile(it, name, url, size, sha256) }
 
     /** Baja el mod, comprueba que llegó completo y solo entonces lo pone. Otras copias del mismo mod se desactivan, no se borran. */
     suspend fun install(file: ModelModFile, mods: File, onPercent: (Int) -> Unit) = withContext(Dispatchers.IO) {
