@@ -9,18 +9,24 @@ def foto(nombre):
 def ventana():
     v = [w for w in g.getAllWindows() if "Launcher Master" in w.title and w.width > 300 and "xplorer" not in w.title]
     return v[0] if v else None
-subprocess.Popen([exe], cwd=os.path.dirname(exe))
-for _ in range(60):
-    time.sleep(2)
-    if ventana(): break
-time.sleep(12); foto("inicio")
-v = ventana()
-if not v: sys.exit("No abrió la ventana")
-print("ventana", v.title, v.left, v.top, v.width, v.height)
-def toca(x, y, nombre, espera=4):
-    """x, y: parte de la ventana, de 0 a 1"""
-    g.click(v.left + int(v.width * x), v.top + int(v.height * y)); time.sleep(espera); foto(nombre)
-for linea in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "pasos.txt"), encoding="utf8"):
-    if linea.strip() and linea[0] != "#":
-        x, y, nombre = linea.split(); toca(float(x), float(y), nombre)
-if not ventana(): sys.exit("El programa se cerró solo")
+AQUI = os.path.dirname(os.path.abspath(__file__))
+def vuelta(pasos):
+    """Abre el programa, hace los toques de la lista y lo cierra"""
+    p = subprocess.Popen([exe], cwd=os.path.dirname(exe))
+    for _ in range(60):
+        time.sleep(2)
+        if ventana(): break
+    time.sleep(12); foto("inicio")
+    v = ventana()
+    if not v: sys.exit("No abrió la ventana")
+    print("ventana", v.title, v.left, v.top, v.width, v.height)
+    for linea in open(os.path.join(AQUI, pasos), encoding="utf8"):
+        if linea.strip() and linea[0] != "#":
+            x, y, nombre = linea.split()
+            g.click(v.left + int(v.width * float(x)), v.top + int(v.height * float(y))); time.sleep(4); foto(nombre)
+    if not ventana(): sys.exit("El programa se cerró solo")
+    ventana().close(); time.sleep(6)
+vuelta("pasos.txt"); vuelta("pasos2.txt")
+guardado = os.path.join(os.environ["APPDATA"], ".launcher-master", "rendimiento.txt")
+print("perfil guardado:", open(guardado).read() if os.path.exists(guardado) else None)
+if not os.path.exists(guardado) or open(guardado).read() != "N4_H4": sys.exit("No se guardó el perfil de 4 núcleos")

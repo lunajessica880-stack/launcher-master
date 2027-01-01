@@ -69,9 +69,19 @@ X = {
  "apply.subtitle": ("Changes only the video settings and keeps a copy of the old ones. Close the game first.", "Solo cambia los ajustes de video y guarda una copia de los anteriores. Cierra el juego antes."),
  "apply.done": ("Done in %d versions.", "Listo en %d versiones."), "apply.none": ("There are no versions with saved settings yet. New ones get it by themselves.", "Todavía no hay versiones con ajustes guardados. Las nuevas lo reciben solas."),
 }
+PROPIAS = dict(l.split("=", 1) for l in lee(AQUI + "/es.txt").split("\n") if "=" in l)
+# En inglés solo cambian los dos avisos que mandaban a descargar HMCL
+AVISOS = {"account.methods.microsoft.snapshot": "Microsoft sign-in is not enabled yet in this version of Launcher Master.", "account.methods.microsoft.snapshot.tooltip": "Microsoft sign-in is not enabled yet in this version of Launcher Master.", "unofficial.hint": "Launcher Master is an independent launcher, not made by Mojang or Microsoft."}
 for f, i in (("I18N.properties", 0), ("I18N_es.properties", 1)):
     p = R + "lang/" + f
     # El nombre cambia en los textos, pero no en la autoría, en los acuerdos ni en los enlaces
     lineas = [l if l.startswith(("about.", "contact", "help", "logwindow.help", "#")) or "http" in l else re.sub(r"(?<![\w./-])HMCL(?![\w/-]|\.\w)|Hello Minecraft! Launcher", "Launcher Master", l) for l in lee(p).split("\n")]
+    mias = PROPIAS if i else AVISOS
+    limpias, quitando = [], False
+    for l in lineas:
+        nueva = l.split("=", 1)[0].strip() in mias if not quitando else True
+        quitando = nueva and l.endswith("\\")
+        if not nueva: limpias.append(l)
+    lineas = limpias + [f"{k}={v}" for k, v in mias.items()]
     escribe(p, "\n".join(lineas).rstrip("\n") + "\n" + "".join(f"master.{k}={v[i]}\n" for k, v in X.items()))
 print("Launcher Master para PC: listo")

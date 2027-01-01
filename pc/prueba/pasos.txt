@@ -1,5 +1,4 @@
 # x y nombre
 0.624 0.575 aceptar
-0.13 0.725 ajustes
-0.13 0.215 rendimiento
-0.90 0.42 perfiles
+0.13 0.237 cuentas
+0.13 0.215 microsoft
