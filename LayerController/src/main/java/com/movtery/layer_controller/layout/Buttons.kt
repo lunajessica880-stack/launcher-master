@@ -25,6 +25,7 @@ import androidx.compose.material3.LocalTextStyle
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
@@ -153,18 +154,24 @@ internal fun TextButton(
                 )
                 else -> error("Unknown widget type")
             }
-            RtLText(
-                text = buttonTextStyle.text.translate(locale),
-                color = color,
-                fontSize = fontSize.sp,
-                textAlign = buttonTextStyle.textAlignment.textAlign,
-                fontWeight = if (buttonTextStyle.textBold) FontWeight.Bold else null,
-                fontStyle = if (buttonTextStyle.textItalic) FontStyle.Italic else null,
-                textDecoration = if (buttonTextStyle.textUnderline) TextDecoration.Underline else null,
-                style = LocalTextStyle.current.copy(
-                    lineHeight = (fontSize * 1.1).sp
+            val label = buttonTextStyle.text.translate(locale)
+            val icon = remember(label) { ButtonIcons.parse(label) }
+            if (icon != null) {
+                IconWithLabel(icon.first, icon.second, color)
+            } else {
+                RtLText(
+                    text = label,
+                    color = color,
+                    fontSize = fontSize.sp,
+                    textAlign = buttonTextStyle.textAlignment.textAlign,
+                    fontWeight = if (buttonTextStyle.textBold) FontWeight.Bold else null,
+                    fontStyle = if (buttonTextStyle.textItalic) FontStyle.Italic else null,
+                    textDecoration = if (buttonTextStyle.textUnderline) TextDecoration.Underline else null,
+                    style = LocalTextStyle.current.copy(
+                        lineHeight = (fontSize * 1.1).sp
+                    )
                 )
-            )
+            }
 
             DisposableEffect(Unit) {
                 data.onCompositionStart(eventHandler)
@@ -202,7 +209,9 @@ fun RendererStyleBox(
     ) {
         val color by buttonContentColorAsState(style = style, isDark = isDark, isPressed = isPressed)
         val fontSize by buttonFontSizeAsState(style = style, isDark = isDark, isPressed = isPressed)
-        RtLText(
+        val icon = remember(text) { ButtonIcons.parse(text) }
+        if (icon != null) IconWithLabel(icon.first, icon.second, color)
+        else RtLText(
             text = text,
             color = color,
             fontSize = fontSize.sp

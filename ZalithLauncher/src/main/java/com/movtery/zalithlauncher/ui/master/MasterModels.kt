@@ -95,6 +95,16 @@ data class ModelModFile(val minecraft: String, val name: String, val url: String
 fun modelModVersions(fileName: String): List<String> =
     Regex("""\+mc(\d+(?:\.\d+)+(?:-\d+(?:\.\d+)+)*)\.jar$""").find(fileName)?.groupValues?.get(1)?.split('-').orEmpty()
 
+/** Reconoce un modelo por sus primeros bytes, sin fiarse de su nombre */
+fun modelKind(start: ByteArray): String? {
+    val text = String(start, Charsets.ISO_8859_1)
+    return when {
+        text.startsWith("PK\u0003\u0004") -> "zip"
+        "YSGP" in text.take(8) -> "ysm"
+        else -> null
+    }
+}
+
 object MasterModels {
     /**
      * Lee la lista del mod de un archivo del repositorio. La API de GitHub solo deja 60 consultas por hora en cada
@@ -199,10 +209,12 @@ object MasterModels {
         val part = File(folder, "$name.part")
         try {
             fill(part)
-            if (!isModel(part, extension)) return null
-            val target = File(folder, name)
+            //Algunos modelos están publicados con la terminación equivocada: manda lo que traen adentro
+            val real = kindOf(part) ?: return null
+            val finalName = if (real == extension) name else name.substringBeforeLast('.') + "." + real
+            val target = File(folder, finalName)
             target.delete()
-            return if (part.renameTo(target)) name else null
+            return if (part.renameTo(target)) finalName else null
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
@@ -213,13 +225,17 @@ object MasterModels {
         }
     }
 
-    private fun isModel(file: File, extension: String): Boolean {
-        if (file.length() == 0L) return false
-        //Si la página devolvió un aviso en vez del modelo, empieza como una página web
-        val start = file.inputStream().use { input -> ByteArray(64).let { it.copyOf(input.read(it).coerceAtLeast(0)) } }.decodeToString().trimStart()
-        if (start.startsWith("<!doctype", ignoreCase = true) || start.startsWith("<html", ignoreCase = true)) return false
-        return extension == "ysm" || ZipFile(file).use { zip ->
-            zip.entries().asSequence().any { it.name.substringAfterLast('/').lowercase().let { n -> n == "ysm.json" || n == "main.json" || n.endsWith(".ysm") } }
+    /** "ysm" o "zip" según el contenido del archivo; null si no es un modelo */
+    private fun kindOf(file: File): String? {
+        val start = file.inputStream().use { input -> ByteArray(16).let { it.copyOf(input.read(it).coerceAtLeast(0)) } }
+        return when (modelKind(start)) {
+            "ysm" -> "ysm"
+            "zip" -> "zip".takeIf {
+                ZipFile(file).use { zip ->
+                    zip.entries().asSequence().any { it.name.substringAfterLast('/').lowercase().let { n -> n == "ysm.json" || n == "main.json" || n.endsWith(".ysm") } }
+                }
+            }
+            else -> null
         }
     }
 }

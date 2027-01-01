@@ -29,6 +29,7 @@ import com.movtery.layer_controller.utils.saveToFile
 import com.movtery.zalithlauncher.context.copyAssetFile
 import com.movtery.zalithlauncher.path.PathManager
 import com.movtery.zalithlauncher.setting.ControlSettings
+import com.movtery.zalithlauncher.setting.launcherMMKV
 import com.movtery.zalithlauncher.utils.file.readString
 import com.movtery.zalithlauncher.utils.logging.Logger
 import kotlinx.coroutines.CoroutineScope
@@ -83,7 +84,29 @@ object ControlManager {
             if (files.isEmpty()) {
                 unpackDefaultControl(context)
             }
+            addMasterControlsOnce(context)
             refresh()
+        }
+    }
+
+    /**
+     * Agrega una sola vez los botones con dibujos. Se ponen solos si se usaban los de siempre;
+     * si la persona escogió otros, los suyos se quedan y estos solo aparecen en la lista.
+     */
+    private fun addMasterControlsOnce(context: Context) {
+        val store = launcherMMKV()
+        if (store.getBoolean("master_controls_added", false)) return
+        try {
+            val file = getNewRandomFile()
+            context.copyAssetFile(fileName = "master_layout.json", output = file, overwrite = false)
+            val current = File(PathManager.DIR_CONTROL_LAYOUTS, ControlSettings.controlLayout.getValue())
+            val info = current.takeIf { it.isFile }?.let { runCatching { loadLayoutFromFileUncheck(it).info }.getOrNull() }
+            if (info == null || (info.name.default == "default" && info.author.default == "MovTery")) {
+                ControlSettings.controlLayout.save(file.name)
+            }
+            store.putBoolean("master_controls_added", true)
+        } catch (e: Exception) {
+            Logger.warning(TAG, "Failed to add the buttons with pictures", e)
         }
     }
 

@@ -3442,6 +3442,12 @@
     <string name="auto_mods_no_fabric">Fabric is not available for Minecraft %s.</string>
     <string name="auto_mods_cancelled">It was cancelled.</string>
     <string name="auto_mods_failed">I could not finish. %s</string>
+    <string name="loading_title">Animation while the game opens</string>
+    <string name="loading_portal">Portal</string>
+    <string name="loading_sword">Sword</string>
+    <string name="loading_crown">Crown</string>
+    <string name="loading_blocks">Blocks</string>
+    <string name="loading_cube">Cube</string>
     <string name="models_title">Character models</string>
     <string name="models_explain">I add the Yes Steve Model style models mod for you. I get a version with Fabric, download the mod and leave it ready to play. It already has more than 20 models. I never delete anything of yours.</string>
     <string name="models_choose">For which Minecraft?</string>
