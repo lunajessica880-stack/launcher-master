@@ -1,0 +1,92 @@
+B Root - 0 0 0 0 0 0
+B MAllBody Root 0 12 0 0 0 0
+B AllBody MAllBody 0 12 0 0 0 0
+B UpBody AllBody 0 12 0 0 0 0
+C -4 12 -2 8 6 4 0.25 0 0 0 0 0 0 20 42 8 6 16 42 4 6 32 42 8 6 28 42 4 6 56 44 8 4 28 36 8 -4
+C -4 12 -2 8 6 4 0 0 0 0 0 0 0 20 26 8 6 16 26 4 6 32 26 8 6 28 26 4 6 28 16 8 4 28 20 8 -4
+B UpperBody UpBody 0 18 0 0 0 0
+C -4 18 -2 8 6 4 0 0 0 0 0 0 0 20 20 8 6 16 20 4 6 32 20 8 6 28 20 4 6 20 16 8 4 28 20 8 -4
+B RightWaistLocator UpperBody -4 13 0 -5 0 0
+B AllHead UpperBody 0 24 0 0 0 0
+B MHead AllHead 0 24 0 0 0 0
+B Head MHead 0 24 0 0 0 0
+C -4 24 -4 8 8 8 0 0 0 0 0 0 0 8 8 8 8 0 8 8 8 24 8 8 8 16 8 8 8 8 0 8 8 16 8 8 -8
+B Hat Head 0 24 0 0 0 0
+C -4 24 -4 8 8 8 0.5 0 0 0 0 0 0 40 8 8 8 32 8 8 8 56 8 8 8 48 8 8 8 40 0 8 8 48 8 8 -8
+B Face Head 0 24 0 0 0 0
+B Eyes Face 0 26.95 2.5 0 0 0
+B Eyelid Eyes 0 26.95 2.5 0 0 0
+B RightEyelid Eyelid -1.5 26.15 -0.525 0 0 0
+B RightEyelidBase RightEyelid -1.325 26.95 -0.575 0 0 0
+B RightPupil RightEyelidBase -1.3275 26.9375 -0.6075 0 0 0
+B RightEyesDot RightEyelidBase -3.82 26.7925 -0.9925 0 0 0
+B LeftEyelid Eyelid 1.5 26.15 -0.525 0 0 0
+B LeftEyelidBase LeftEyelid 1.325 26.95 -0.575 0 0 0
+B LeftPupil LeftEyelidBase 1.3275 26.9375 -0.6075 0 0 0
+B LeftEyesDot LeftEyelidBase 1.5675 26.7925 -0.9925 0 0 0
+B LeftEyebrow Eyes 1.875 27.75 -0.7 0 0 0
+B RightEyebrow Eyes -1.875 27.75 -0.7 0 0 0
+B Jacket UpperBody 0 24 0 0 0 0
+C -4 18 -2 8 6 4 0.25 0 0 0 0 0 0 20 36 8 6 16 36 4 6 32 36 8 6 28 36 4 6 20 32 8 4 56 44 8 -4
+B cape UpperBody 0 24 -3 0 0 0
+B Arm UpperBody 0 22 0 0 0 0
+B RightArm Arm -5 21.5 0 0 0 0
+C -7 17.5 -2 3 6 4 0 0 0 0 0 0 0 44 20 3 6 40 20 4 6 51 20 3 6 47 20 4 6 44 16 3 4 47 20 3 -4
+C -6.975 16.625 -1.45 2.95 2.3 2.525 0 0 17.925 0.1375 45 0 0 44 24 3 2 40 24 4 2 51 24 3 2 47 24 4 2 44 24 3 2 47 26 3 -2
+B RightSleeve RightArm -5 21.5 0 0 0 0
+C -7 17.5 -2 3 6 4 0.25 0 0 0 0 0 0 44 36 3 6 40 36 4 6 51 36 3 6 47 36 4 6 44 32 3 4 50 36 3 -4
+B RightForeArm RightArm -6 17.5 0 0 0 0
+C -7 11.5 -2 3 6 4 0 0 0 0 0 0 0 44 26 3 6 40 26 4 6 51 26 3 6 47 26 4 6 47 16 3 4 47 20 3 -4
+B rightForeSleeve RightForeArm -5 15 0 0 0 0
+C -7 11 -2 3 6 4 0.25 0 0 0 0 0 0 44 42 3 6 40 42 4 6 51 42 3 6 47 42 4 6 41 32 3 4 47 36 3 -4
+B RightHand RightForeArm -5.5 12.5 0 0 0 0
+C -6 12 -1 1 1 2 0.25 0 0 0 0 0 0 59 2 1 1 57 2 2 1 62 2 1 1 60 2 2 1 59 0 1 2 60 3 1 -2
+B RightHandLocator RightHand -5.5 12.5 0 0 0 0
+B BladeLocator RightHand -5.5 12.5 0 0 0 0
+B RightItem RightArm -6 14.5 1 0 0 0
+B LeftArm Arm 5 21.5 0 0 0 0
+C 4 17.5 -2 3 6 4 0 0 0 0 0 0 0 36 52 3 6 32 52 4 6 43 52 3 6 39 52 4 6 36 48 3 4 39 52 3 -4
+C 4.025 16.625 -1.45 2.95 2.3 2.525 0 0 17.925 0.1375 45 0 0 36 56 3 2 32 56 4 2 43 56 3 2 39 56 4 2 36 56 3 2 39 58 3 -2
+C 4 17.5 -2 3 6 4 0 0 0 0 0 0 0 36 52 3 6 32 52 4 6 43 52 3 6 39 52 4 6 36 48 3 4 39 52 3 -4
+B LeftSleeve LeftArm 5 21.5 0 0 0 0
+C 4 17.5 -2 3 6 4 0.25 0 0 0 0 0 0 52 52 3 6 48 52 4 6 59 52 3 6 55 52 4 6 52 48 3 4 58 52 3 -4
+B LeftForeArm LeftArm 6 17.5 0 0 0 0
+C 4 11.5 -2 3 6 4 0 0 0 0 0 0 0 36 58 3 6 32 58 4 6 43 58 3 6 39 58 4 6 39 48 3 4 39 52 3 -4
+B LeftHand LeftForeArm 5.5 12.5 0 0 0 0
+C 5 12 -1 1 1 2 0.25 0 0 0 0 0 0 59 2 1 1 57 2 2 1 62 2 1 1 60 2 2 1 59 0 1 2 60 3 1 -2
+B LeftHandLocator LeftHand 5.5 12.5 0 0 0 0
+B SheathLocator LeftHand 5.5 12.5 0 0 0 0
+B LeftWaistLocator LeftHand 5.5 12.5 0 0 0 0
+B LeftForeSleeve LeftForeArm 5 15 0 0 0 0
+C 4 11 -2 3 6 4 0.25 0 0 0 0 0 0 52 58 3 6 48 58 4 6 59 58 3 6 55 58 4 6 49 48 3 4 55 52 3 -4
+B LeftItem LeftArm 6 14.5 1 0 0 0
+B BackpackLocator UpperBody 0 22 0 0 0 0
+B ElytraLocator UpperBody 0 23 2 0 0 0
+B RifleLocator UpperBody 0 18 2 0 0 45
+B PistolLocator UpperBody -4 15 0 -30 0 0
+B LeftShoulderLocator UpperBody 5.5 23.5 0 0 0 0
+B RightShoulderLocator UpperBody -5.5 23.5 0 0 0 0
+B DownBody AllBody -1.9 12 0 0 0 0
+B LeftLeg DownBody 1.9 12.0794 -0.0032 0 0 0
+C -0.1 6.0794 -2.0032 4 6 4 0 0 0 0 0 0 0 20 52 4 6 16 52 4 6 28 52 4 6 24 52 4 6 20 48 4 4 20 52 4 -4
+C -0.075 5.4294 -1.5282 3.95 2 3 0 0 6.4294 0.4718 30 0 0 20 55 4 2 16 55 4 2 28 55 4 2 24 55 4 2 20 55 4 2 20 57 4 -2
+B LeftLowerPants LeftLeg 2 12.0794 -0.0032 0 0 0
+C -0.1 6.0794 -2.0032 4 6 4 0.25 0 0 0 0 0 0 4 52 4 6 0 52 4 6 12 52 4 6 8 52 4 6 4 48 4 4 12 52 4 -4
+B LeftLowerLeg LeftLeg 2 6.0794 -0.0032 0 0 0
+C -0.1 0.0794 -2.0032 4 6 4 0 0 0 0 0 0 0 20 58 4 6 16 58 4 6 28 58 4 6 24 58 4 6 20 48 4 4 24 52 4 -4
+B LeftPants LeftLowerLeg 2 6.0794 -0.0032 0 0 0
+C -0.1 0.0794 -2.0032 4 6 4 0.25 0 0 0 0 0 0 4 58 4 6 0 58 4 6 12 58 4 6 8 58 4 6 0 48 4 4 8 52 4 -4
+B LeftFoot LeftLowerLeg 2 1.0794 -0.0032 0 0 0
+C 1 1.0794 -1.0032 2 2 2 0 0 0 0 0 0 0 58 2 2 2 56 2 2 2 62 2 2 2 60 2 2 2 58 0 2 2 60 2 2 -2
+B RightLeg DownBody -1.9 12.0794 -0.0032 0 0 0
+C -3.9 6.0794 -2.0032 4 6 4 0 0 0 0 0 0 0 4 20 4 6 0 20 4 6 12 20 4 6 8 20 4 6 4 16 4 4 4 20 4 -4
+C -3.875 5.4294 -1.5282 3.95 2 3 0 0 6.4294 0.4718 30 0 0 4 23 4 2 0 23 4 2 12 23 4 2 8 23 4 2 4 23 4 2 4 25 4 -2
+B RightLowerPants RightLeg -2 12.0794 -0.0032 0 0 0
+C -3.9 6.0794 -2.0032 4 6 4 0.25 0 0 0 0 0 0 4 36 4 6 0 36 4 6 12 36 4 6 8 36 4 6 4 32 4 4 12 36 4 -4
+B RightLowerLeg RightLeg -2 6.0794 -0.0032 0 0 0
+C -3.9 0.0794 -2.0032 4 6 4 0 0 0 0 0 0 0 4 26 4 6 0 26 4 6 12 26 4 6 8 26 4 6 4 16 4 4 8 20 4 -4
+B RightPants RightLowerLeg -2 6.0794 -0.0032 0 0 0
+C -3.9 0.0794 -2.0032 4 6 4 0.25 0 0 0 0 0 0 4 42 4 6 0 42 4 6 12 42 4 6 8 42 4 6 0 32 4 4 8 36 4 -4
+B RightFoot RightLowerLeg -2 1.0794 -0.0032 0 0 0
+C -3 1.0794 -1.0032 2 2 2 0 0 0 0 0 0 0 58 2 2 2 56 2 2 2 62 2 2 2 60 2 2 2 58 0 2 2 60 2 2 -2
+B molang - 0 0 0 0 0 0
