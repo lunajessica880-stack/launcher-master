@@ -53,7 +53,7 @@ fun MasterUpdateBar(modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val state by MasterUpdater.state.collectAsStateWithLifecycle()
     LaunchedEffect(Unit) {
-        //Busca al abrir y, si la app se queda abierta, otra vez cada cuatro horas
+        //Busca al abrir y, si la app se queda abierta, otra vez cada hora
         while (true) {
             TaskSystem.applicationScope.launch { MasterUpdater.checkOnStart(context.applicationContext) }
             delay(CHECK_EVERY_MILLIS + 60_000)
