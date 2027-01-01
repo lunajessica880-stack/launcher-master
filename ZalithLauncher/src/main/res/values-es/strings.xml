@@ -1331,8 +1331,11 @@
     <string name="cloud_again">Escríbela otra vez</string>
     <string name="cloud_back">Regresar</string>
     <string name="cloud_continue">Continuar</string>
-    <string name="cloud_confirm_text">Te mandé un correo a %s. Escribe aquí su código. Si trae un enlace, ábrelo y luego entra.</string>
+    <string name="cloud_confirm_text">Te mandé un correo a %s. Si trae un código, escríbelo aquí. Si trae un enlace, ábrelo y luego toca Ya abrí el enlace.</string>
     <string name="cloud_mail_code">Código del correo</string>
+    <string name="cloud_paste">Pegar</string>
+    <string name="cloud_link_opened">Ya abrí el enlace</string>
+    <string name="cloud_link_opened_text">Entra con tu correo y tu contraseña. Si el enlace te mostró una página que no abre, prueba de todos modos: casi siempre el correo sí quedó confirmado.</string>
     <string name="cloud_resend">Mandar otra vez</string>
     <string name="cloud_resent">Te mandé otro correo.</string>
     <string name="cloud_six_digits">Código de 6 números</string>
@@ -1355,7 +1358,7 @@
     <string name="cloud_approved">Aprobado. Escoge tu contraseña nueva.</string>
     <string name="cloud_change">Cambiar contraseña</string>
     <string name="cloud_changed">Contraseña cambiada. Entra con la nueva.</string>
-    <string name="cloud_setup_text">1. Instala una app de códigos, como Google Authenticator.\n2. Toca el botón para agregar tu cuenta.\n3. Escribe aquí los 6 números que te dé.</string>
+    <string name="cloud_setup_text">1. Instala una app de códigos, como Google Authenticator.\n2. Toca el botón para agregar tu cuenta.\n3. Regresa y escribe arriba los 6 números que te dé. Cambian cada 30 segundos.</string>
     <string name="cloud_setup_add">Agregar a mi app de códigos</string>
     <string name="cloud_setup_no_app">No encontré una app de códigos. Instala una, o copia la clave.</string>
     <string name="cloud_setup_manual">Si la agregas a mano, esta es la clave. No se la pases a nadie.</string>
